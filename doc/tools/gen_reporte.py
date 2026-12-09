@@ -89,7 +89,7 @@ CU = [
   "El sistema calcula la probabilidad de inasistencia de las citas del día siguiente y el personal envía un recordatorio o libera el cupo.",
   ["Existen citas programadas para mañana."],
   [("Pulsa Calcular", "Calcula la probabilidad de cada cita", "Lista ordenada de mayor a menor riesgo"),
-   ("Revisa la cita #3", "84 \\%, nivel ALTO", "Sin confirmar, temprano y con 46 días de anticipación"),
+   ("Revisa la cita \\#3", "84 \\%, nivel ALTO", "Sin confirmar, temprano y con 46 días de anticipación"),
    ("Pulsa Recordatorio", "Acción RECORDATORIO y auditoría", "Queda registrada"),
    ("Libera una cita confirmada", "Responde 409", "No se libera")],
   "El modelo ordena las citas por riesgo y las acciones quedan auditadas.",
