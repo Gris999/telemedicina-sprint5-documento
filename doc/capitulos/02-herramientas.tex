@@ -1,27 +1,94 @@
 \chapter{HERRAMIENTAS TECNOLÓGICAS PARA EL DESARROLLO}
+
 \section{Lenguaje de programación (web, móvil, backend)}
-\textit{(Sección en desarrollo.)}
+
+\subsection{Desarrollo web y backend}
+\begin{itemize}[leftmargin=*]
+\item \textbf{TypeScript:} superconjunto de JavaScript con tipado estático, utilizado en el ecosistema de Angular.
+\item \textbf{Python:} lenguaje multiparadigma y legible, base de la API. En el Sprint 5 también es el lenguaje de los modelos de inteligencia artificial (scikit-learn, librosa, DeepFace, Ultralytics).
+\end{itemize}
+
+\subsection{Desarrollo móvil}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Dart:} lenguaje optimizado por Google para interfaces de usuario, con compilación AOT y JIT; base de Flutter.
+\end{itemize}
+
 \section{Frameworks y entornos de ejecución}
-\textit{(Sección en desarrollo.)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Angular:} framework web basado en componentes para aplicaciones de una sola página (SPA).
+\item \textbf{FastAPI:} framework de alto rendimiento para construir APIs con Python, con validación automática (Pydantic) y documentación OpenAPI.
+\item \textbf{Flutter:} SDK de Google para compilar aplicaciones nativas Android e iOS desde una sola base de código.
+\end{itemize}
+
 \section{Sistema gestor de base de datos}
-\textit{(Sección en desarrollo.)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{PostgreSQL (Neon):} gestor relacional de código abierto, robusto y extensible. El proyecto utiliza una base compartida con aislamiento lógico por entidad de salud (\texttt{id\_clinica}) y migraciones versionadas con Alembic.
+\end{itemize}
+
 \section{Lenguaje de modelado de software (UML 2.5 y Modelo C4)}
-\textit{(Sección en desarrollo.)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{UML 2.5:} lenguaje estándar de la OMG para especificar, visualizar y documentar sistemas de software. En el Sprint 5 se usan diagramas de casos de uso, secuencia, estado, tiempo, clases, paquetes y despliegue.
+\item \textbf{Modelo C4 (\textit{Context, Container, Component, Code}):} enfoque de modelado arquitectónico en cuatro niveles de abstracción, desde el contexto del sistema hasta el código.
+\end{itemize}
+
 \section{Herramienta de diseño y modelado (Enterprise Architect)}
-\textit{(Sección en desarrollo.)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Enterprise Architect (Sparx Systems):} plataforma de modelado basada en UML 2.5 que permite gestionar requerimientos, trazar la arquitectura y generar documentación. Los diagramas UML del Sprint 5 se modelan en esta herramienta.
+\item \textbf{\LaTeX{} y TikZ:} sistema de composición tipográfica con el que se redacta este documento y se dibujan los diagramas del Modelo C4.
+\end{itemize}
+
 \section{Entorno de desarrollo}
-\textit{(Sección en desarrollo.)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Visual Studio Code:} editor de código con terminal integrada y soporte para Git, usado en el backend y el frontend web.
+\item \textbf{Android Studio y Xcode:} herramientas de depuración y emuladores para la aplicación móvil.
+\item \textbf{Google Colab:} entorno de cuadernos de Python con GPU gratuita, utilizado para entrenar los modelos de detección de medicamentos y de clasificación de tos.
+\end{itemize}
+
 \section{Infraestructura de software (IaaS)}
-\textit{(Sección en desarrollo.)}
+
+La Infraestructura como Servicio provee recursos informáticos virtualizados a través de internet, sin necesidad de administrar centros de datos físicos. Sus ventajas son la escalabilidad bajo demanda, el pago por consumo, el control sobre sistemas operativos y aplicaciones, y la resiliencia ante fallos.
+
 \section{Servicio en la nube (Cloud Computing)}
-\textit{(Sección en desarrollo.)}
+
+El \textit{cloud computing} ofrece servidores, almacenamiento, bases de datos y redes a través de internet en los modelos IaaS, PaaS y SaaS. El proyecto despliega el backend en \textbf{Render} (PaaS), el frontend web en \textbf{Vercel} y la base de datos en \textbf{Neon}. Los archivos clínicos se almacenan en un servicio de objetos compatible con S3 (Cloudflare R2).
+
 \section{SaaS (Software as a Service)}
-\textit{(Sección en desarrollo.)}
+
+En el modelo SaaS, el proveedor aloja la aplicación y la ofrece por suscripción. La plataforma de telemedicina es en sí misma un SaaS multitenant: cada entidad de salud contrata un plan (CU34 al CU36) y opera de forma aislada sobre la misma infraestructura. Sus beneficios son la implementación inmediata, el mantenimiento delegado, el acceso desde cualquier dispositivo y los costos previsibles.
+
 \section{Herramientas colaborativas para seguimiento de proyectos}
-\textit{(Sección en desarrollo.)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{GitHub Projects:} tablero Kanban integrado al repositorio, utilizado como Scrum TaskBoard del Sprint 5.
+\item \textbf{Trello y Jira:} alternativas para la gestión visual de tareas y el seguimiento de incidencias.
+\end{itemize}
+
 \section{Sistema de control de versiones de código (Git)}
-\textit{(Sección en desarrollo.)}
+
+Git es el estándar de control de versiones distribuido. Conserva el historial completo de cambios con su autor y fecha, permite fusionar trabajo de forma segura y otorga a cada desarrollador una copia completa del repositorio.
+
 \section{Herramientas de gestión de código en la nube (GitHub)}
-\textit{(Sección en desarrollo.)}
+
+GitHub aloja el repositorio individual del Sprint 5, derivado del monorepo grupal \texttt{Telemmedicina\-SDD}. Ofrece \textit{pull requests} para revisar cambios, integración continua mediante GitHub Actions para ejecutar las pruebas en cada cambio y gestión de \textit{issues}.
+
 \section{Herramientas de inteligencia artificial y visión por computadora}
-\textit{(Sección en desarrollo.)}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{3.2cm}|p{6.8cm}|p{3.8cm}|}
+\hline
+\textbf{Herramienta} & \textbf{Uso en el Sprint 5} & \textbf{Casos de uso} \\ \hline
+MediaPipe (Google) & Detección de rostro y estimación de pose en el navegador. & CU40, CU42 \\ \hline
+ML Kit (Google) & Detección de rostro, prueba de vida y estimación de pose en el teléfono. & CU39, CU42 \\ \hline
+DeepFace & Comparación de rostros entre la selfie y el documento de identidad. & CU39 \\ \hline
+NumPy y SciPy & Procesamiento de la señal de color (algoritmo POS) y análisis de frecuencia. & CU40 \\ \hline
+ONNX Runtime & Ejecución del clasificador de lesiones de piel (MobileNetV2, ISIC). & CU43 \\ \hline
+librosa y scikit-learn & Extracción de MFCC y clasificación de tos (COUGHVID). & CU44 \\ \hline
+Ultralytics YOLO y Roboflow & Etiquetado de imágenes y detección de medicamentos. & CU45 \\ \hline
+scikit-learn & Regresión logística para predecir inasistencias. & CU46 \\ \hline
+fhir.resources y HAPI FHIR & Construcción, validación y prueba de recursos HL7 FHIR R4. & CU48 \\ \hline
+\end{tabular}
+\caption{Herramientas de inteligencia artificial e interoperabilidad}
+\end{table}
+
+Todos los resultados de los modelos se presentan como \textbf{apoyo a la decisión clínica} y no como diagnóstico, en cumplimiento del requisito RNF-19.

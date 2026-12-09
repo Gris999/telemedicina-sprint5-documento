@@ -1,3 +1,53 @@
-\chapter{INCREMENTO BASE DEL PROYECTO (SPRINTS 0 AL 4)}
-\section{Resumen de los sprints anteriores} \textit{(Sección en desarrollo.)}
-\section{Estado del sistema al iniciar el Sprint 5} \textit{(Sección en desarrollo.)}
+\chapter{INCREMENTO BASE (SPRINTS 0 AL 4)}
+
+El Sprint 5 no parte de cero: se construye sobre el incremento que el Grupo 3 entregó en los Sprints 0 al 4. Este capítulo resume ese punto de partida. El detalle de cada sprint (historias de usuario, diseño, pruebas y eventos) se encuentra en el documento del proyecto grupal.
+
+\section{Resumen de los sprints anteriores}
+
+\begin{longtable}{|p{1.6cm}|p{5.6cm}|p{7cm}|}
+\caption{Casos de uso entregados por sprint}\\ \hline
+\textbf{Sprint} & \textbf{Objetivo} & \textbf{Casos de uso} \\ \hline
+\endfirsthead
+\hline \textbf{Sprint} & \textbf{Objetivo} & \textbf{Casos de uso} \\ \hline
+\endhead
+Sprint 0 & Gestión de usuarios y acceso seguro & CU01 Inicio de sesión; CU02 Gestionar usuarios; CU03 Perfil de pacientes; CU04 Perfil de médicos; CU23 Recuperar acceso; CU24 Cierre de sesión; CU26 Roles y permisos. \\ \hline
+Sprint 1 & Agenda, fichas y expediente clínico & CU05 Agenda médica; CU09 Gestionar fichas; CU12 Documentos clínicos; CU21 Bitácora de auditoría; CU25 Gestionar consulta médica; CU28 Historia clínica electrónica. \\ \hline
+Sprint 2 & Atención clínica y comunicación & CU08 Tiempos de espera (Live Queue); CU10 Solicitudes de laboratorio; CU13 Triaje con IA; CU15 Chat y mensajería; CU16 Recetas digitales; CU22 Reportes; CU27 Exportar documentos. \\ \hline
+Sprint 3 & Teleconsulta, tratamientos y modelo SaaS & CU06 Buscar especialistas; CU14 Teleconsulta WebRTC; CU17 Tratamientos; CU18 Asistencia inteligente de tratamiento; CU19 Pagos; CU31 Pagar suscripción; CU34 Catálogo de planes; CU35 Cambiar o cancelar suscripción. \\ \hline
+Sprint 4 & Integraciones y gestión de entidades & CU07 Lista de espera; CU11 Resultados de laboratorio; CU20 Notificaciones multicanal; CU29 Vincular médico a la entidad; CU33 Configurar entidad; CU36 Consumo y excedentes. \\ \hline
+\end{longtable}
+
+Los casos de uso CU30 (Gestionar tenant) y CU32 (Solicitar alta y baja de entidad de salud) completan el módulo multitenant de administración de entidades de salud.
+
+\section{Estado del sistema al iniciar el Sprint 5}
+
+Al 2 de diciembre de 2026, el sistema se encuentra organizado como un \textbf{monorepo} con tres clientes sobre una única API:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Backend} (\texttt{backend\_Telemedicina}): FastAPI, SQLAlchemy 2.0, Alembic y Pydantic v2. Organizado en módulos por dominio (\texttt{auth}, \texttt{tenants}, \texttt{appointments}, \texttt{medical\_records}, \texttt{communications}, \texttt{payments}, \texttt{notificaciones}, \texttt{analytics}, \texttt{ai\_assistant}, \texttt{backup} y \texttt{auditoria}), con alrededor de ochenta archivos de pruebas automatizadas por caso de uso.
+\item \textbf{Frontend web} (\texttt{frontend\_Telemedicina}): Angular 21 con componentes \textit{standalone}, Signals y Tailwind; pruebas con Vitest y Cypress.
+\item \textbf{Aplicación móvil} (\texttt{mobile\_telemedicina}): Flutter con arquitectura limpia por funcionalidad (\texttt{data}, \texttt{domain} y \texttt{presentation}).
+\item \textbf{Especificaciones} (\texttt{openspec/}): contratos de API por dominio y cambios gestionados con OpenSpec.
+\end{itemize}
+
+Las piezas que el Sprint 5 reutiliza directamente son las siguientes:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{4.6cm}|p{5.4cm}|p{4.2cm}|}
+\hline
+\textbf{Funcionalidad existente} & \textbf{Uso en el Sprint 5} & \textbf{CU nuevos} \\ \hline
+Teleconsulta WebRTC (CU14) & Se agregan consentimiento, sala de espera, signos vitales, anotaciones y medición articular. & CU37, CU38, CU40, CU41, CU42 \\ \hline
+Perfil del paciente (CU03) & Se registra el estado de verificación de identidad. & CU39 \\ \hline
+Fichas y HCE (CU09, CU28) & Se guardan mediciones, capturas anotadas y se exporta la HCE en FHIR. & CU41, CU42, CU48 \\ \hline
+Tratamientos (CU17) & Se registra la toma verificada por cámara. & CU45 \\ \hline
+Lista de espera y notificaciones (CU07, CU20) & Se reasignan turnos y se refuerzan recordatorios. & CU46 \\ \hline
+Chat y documentos (CU12, CU15) & Base para la consulta asíncrona con fotografías. & CU43 \\ \hline
+Reportes y bitácora (CU21, CU22) & Base para la vigilancia epidemiológica y la auditoría de las nuevas acciones. & CU47 \\ \hline
+Multitenancy (\texttt{id\_clinica}) & Todas las tablas nuevas se aíslan por entidad de salud. & Todos \\ \hline
+\end{tabular}
+\caption{Funcionalidades existentes reutilizadas por el Sprint 5}
+\end{table}
+
+El incremento del Sprint 5 se desarrolla en un repositorio individual derivado del monorepo grupal, siguiendo las mismas reglas del proyecto: especificación SDD antes del código, consultas con \texttt{select()} de SQLAlchemy, códigos HTTP semánticos y filtrado por entidad de salud en toda consulta.

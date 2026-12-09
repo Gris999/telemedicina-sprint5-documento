@@ -24,6 +24,7 @@
 \usepackage{pgfgantt}
 
 \onehalfspacing
+\setlength{\emergencystretch}{3em}
 \setlength{\parskip}{6pt}
 
 % Numeración de página abajo a la derecha (como el ejemplo)
@@ -34,7 +35,7 @@
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 % Títulos de capítulo compactos, en negrita y mayúsculas
-\titleformat{\chapter}[block]{\bfseries\fontsize{16}{20}\selectfont}{CAPÍTULO \thechapter:}{0.5em}{\MakeUppercase}
+\titleformat{\chapter}[hang]{\bfseries\fontsize{16}{20}\selectfont}{CAPÍTULO \thechapter:}{0.5em}{\MakeUppercase}
 \titlespacing*{\chapter}{0pt}{0pt}{18pt}
 \titleformat{\section}{\bfseries\fontsize{14}{17}\selectfont}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\bfseries\fontsize{12}{15}\selectfont}{\thesubsection}{0.6em}{}

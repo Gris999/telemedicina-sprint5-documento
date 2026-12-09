@@ -1,11 +1,85 @@
 \chapter{MARCO TEÓRICO}
+
 \section{Marco referencial}
-\subsection{Fundamentos} \textit{(Sección en desarrollo.)}
-\subsection{Generalidades} \textit{(Sección en desarrollo.)}
-\subsection{Conceptos específicos del rubro} \textit{(Sección en desarrollo.)}
+
+\subsection{Fundamentos}
+
+La transformación digital del sector salud impulsó el desarrollo de plataformas de telemedicina que integran procesos clínicos y administrativos en un mismo sistema. El proyecto del Grupo 3 responde a esa necesidad con una plataforma web y móvil para el Hospital San Juan de Dios que centraliza el agendamiento, la historia clínica electrónica, la comunicación entre médicos y pacientes, la integración de laboratorios y la emisión de recetas digitales.
+
+El Sprint 5 parte de un fundamento adicional: una teleconsulta de calidad no termina en la videollamada. Para ser equivalente a la atención presencial, debe respaldar legalmente el acto médico, asegurar la identidad del paciente y permitir que el médico obtenga datos objetivos de su estado. Los avances recientes en visión por computadora, procesamiento de audio y aprendizaje automático permiten hacerlo con la cámara y el micrófono de un teléfono común, sin equipos especializados.
+
+\subsection{Generalidades}
+
+La telemedicina utiliza tecnologías de la información y la comunicación para prestar servicios de salud a distancia. Las plataformas modernas integran gestión de usuarios por roles, agendamiento inteligente, historia clínica electrónica, videoconsulta mediante WebRTC, integración de laboratorios, recetas digitales y reportes.
+
+En los últimos años, a estas funciones se agregó una nueva generación de capacidades:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Telemedicina aumentada:} herramientas que convierten la cámara en un instrumento de medición (signos vitales, movilidad) y la videollamada en un espacio interactivo (anotaciones en vivo).
+\item \textbf{Apoyo a la decisión clínica:} modelos de inteligencia artificial que priorizan casos o sugieren hallazgos, dejando siempre la decisión final al profesional.
+\item \textbf{Analítica predictiva y poblacional:} modelos que anticipan inasistencias y detectan brotes a partir de los datos que la propia plataforma ya registra.
+\item \textbf{Interoperabilidad:} estándares como HL7 FHIR que permiten intercambiar información clínica entre instituciones.
+\end{itemize}
+
+\subsection{Conceptos específicos del rubro}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Telemedicina:} prestación de servicios médicos a distancia mediante tecnologías digitales.
+\item \textbf{Historia Clínica Electrónica (HCE):} expediente digital con los antecedentes, diagnósticos, tratamientos y resultados del paciente.
+\item \textbf{Teleconsulta:} consulta médica por videollamada, sin desplazamiento físico.
+\item \textbf{WebRTC:} tecnología de comunicación en tiempo real de audio, video y datos entre navegadores y aplicaciones. Su \textit{DataChannel} permite enviar datos arbitrarios, como los trazos de una anotación, dentro de la misma sesión.
+\item \textbf{Consentimiento informado:} documento mediante el cual el paciente acepta, de forma libre y documentada, las condiciones de su atención. En telemedicina incluye la aceptación de la modalidad a distancia y del tratamiento de sus datos.
+\item \textbf{Verificación biométrica:} comprobación de identidad mediante rasgos físicos. En este proyecto se compara el rostro de una selfie con la fotografía del documento de identidad, junto con una prueba de vida.
+\item \textbf{Fotopletismografía remota (rPPG):} cada latido modifica levemente el volumen de sangre en la piel del rostro y, con él, su color. Algoritmos como POS (\textit{Plane-Orthogonal-to-Skin}) separan esa señal del ruido y obtienen la frecuencia cardiaca a partir de su frecuencia dominante.
+\item \textbf{Goniometría:} medición de los ángulos de movimiento de las articulaciones. Con estimación de pose, el ángulo se calcula a partir de tres puntos del cuerpo (por ejemplo, cadera, hombro y codo).
+\item \textbf{Teleconsulta asíncrona (\textit{store-and-forward}):} el paciente envía fotografías y datos, y el médico los revisa después. Es común en dermatología.
+\item \textbf{Ausentismo (\textit{no-show}):} inasistencia del paciente a una cita sin aviso previo.
+\item \textbf{Vigilancia epidemiológica:} seguimiento sistemático de la frecuencia de enfermedades para detectar brotes y actuar a tiempo.
+\item \textbf{HL7 FHIR:} estándar internacional que representa la información clínica como \textit{recursos} (Patient, Encounter, Condition, Observation, entre otros) intercambiables mediante una API REST.
+\end{itemize}
+
 \section{Marco de trabajo ágil SCRUM}
-\subsection{Fundamentos de SCRUM} \textit{(Sección en desarrollo.)}
-\subsection{Roles en SCRUM} \textit{(Sección en desarrollo.)}
-\subsection{Artefactos en SCRUM} \textit{(Sección en desarrollo.)}
-\subsection{Eventos en SCRUM} \textit{(Sección en desarrollo.)}
-\subsection{Beneficios de SCRUM en el proyecto} \textit{(Sección en desarrollo.)}
+
+\subsection{Fundamentos de SCRUM}
+
+SCRUM es un marco de trabajo ágil que gestiona proyectos de software de forma iterativa e incremental, entregando valor en pequeños incrementos funcionales. El proyecto grupal aplicó SCRUM en cinco sprints (0 al 4). El Sprint 5 mantiene el mismo marco en un contexto individual, conservando sus eventos y artefactos.
+
+\subsection{Roles en SCRUM}
+
+\textbf{Product Owner:} prioriza el Product Backlog según el valor para el hospital, los médicos y los pacientes.
+
+\textbf{Scrum Master:} facilita la aplicación de SCRUM, organiza los eventos y elimina impedimentos.
+
+\textbf{Developers:} diseñan, implementan y prueban el incremento.
+
+En el Sprint 5, los tres roles los asume una sola persona. Para conservar la disciplina del marco, cada evento se registra igual que en los sprints grupales.
+
+\subsection{Artefactos en SCRUM}
+
+\textbf{Product Backlog:} lista priorizada de funcionalidades; el Sprint 5 agrega los ítems I-133 en adelante.
+
+\textbf{Sprint Backlog:} tareas seleccionadas para el sprint, organizadas por caso de uso y capa (backend, web y móvil).
+
+\textbf{Incremento:} versión funcional del sistema al finalizar el sprint, con los casos de uso CU37 al CU48.
+
+\subsection{Eventos en SCRUM}
+
+\textbf{Sprint:} periodo de trabajo con un objetivo definido; el Sprint 5 dura siete días, del 3 al 9 de diciembre de 2026.
+
+\textbf{Sprint Planning:} selección de los ítems del Product Backlog y definición del objetivo.
+
+\textbf{Daily Scrum:} revisión diaria de lo realizado, lo planificado y los impedimentos.
+
+\textbf{Sprint Review:} presentación del incremento a los interesados.
+
+\textbf{Sprint Retrospective:} análisis del proceso para mejorar los siguientes sprints.
+
+\subsection{Beneficios de SCRUM en el proyecto}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Incremento sobre una base estable:} el sprint agrega funcionalidades sin alterar los casos de uso ya entregados.
+\item \textbf{Entrega temprana de valor:} cada paquete del sprint puede demostrarse por separado.
+\item \textbf{Control del riesgo técnico:} los casos de uso con inteligencia artificial se planifican después de los de menor riesgo, lo que permite ajustar el alcance si un modelo no alcanza la precisión esperada.
+\item \textbf{Mejora continua:} la retrospectiva deja recomendaciones concretas para futuros sprints.
+\item \textbf{Trazabilidad con SDD:} cada ítem del backlog se vincula a una especificación y un contrato en OpenSpec antes de implementarse.
+\end{itemize}
