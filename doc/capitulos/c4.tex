@@ -37,14 +37,14 @@ Muestra la plataforma como una caja negra, sus usuarios y los sistemas externos 
 \node[externo, below right=1.8cm and 0.4cm of sis] (fhir) {\cfour{Servidor HL7 FHIR}{Sistema externo}{Otra institución (HAPI FHIR).}};
 \node[externo, right=0.6cm of fhir] (r2) {\cfour{Almacenamiento R2}{Sistema externo}{Imágenes, audios y capturas.}};
 \node[externo, below=1.8cm of sis] (os) {\cfour{Biometría del dispositivo}{Sistema externo}{Huella o rostro (Android / iOS).}};
-\draw[rel] (pac) -- node[left, pos=0.4]{Usa (HTTPS)} (sis);
-\draw[rel] (med) -- node[right]{Usa (HTTPS)} (sis);
-\draw[rel] (adm) -- node[right, pos=0.4]{Usa (HTTPS)} (sis);
-\draw[rel] (sis) -- node[left]{Envía avisos} (notif);
-\draw[rel] (sis) -- node[left]{ICE} (stun);
-\draw[rel] (sis) -- node[right]{Intercambia FHIR} (fhir);
-\draw[rel] (sis) -- node[right]{Guarda archivos} (r2);
-\draw[rel] (sis) -- node[right]{Confirma firma} (os);
+\draw[rel] (pac.south) |- node[pos=0.25,left]{Usa (HTTPS :443)} (sis.west);
+\draw[rel] (med.south) -- node[right]{Usa (HTTPS :443)} (sis.north);
+\draw[rel] (adm.south) |- node[pos=0.25,right]{Usa (HTTPS :443)} (sis.east);
+\draw[rel] (sis.south) -- node[right,pos=0.7]{Confirma firma (API del SO)} (os.north);
+\draw[rel] ($(sis.south)+(-1.2,0)$) -- ++(0,-0.6) -| node[pos=0.75,left]{Envía avisos (HTTPS)} (notif.north);
+\draw[rel] ($(sis.south)+(-0.8,0)$) -- ++(0,-0.9) -| node[pos=0.75,right]{ICE (UDP :3478)} (stun.north);
+\draw[rel] ($(sis.south)+(0.8,0)$) -- ++(0,-0.9) -| node[pos=0.75,left]{FHIR (HTTPS)} (fhir.north);
+\draw[rel] ($(sis.south)+(1.2,0)$) -- ++(0,-0.6) -| node[pos=0.75,right]{Archivos (HTTPS)} (r2.north);
 \end{tikzpicture}}
 \caption{C4 nivel 1: contexto del sistema}
 \end{figure}
@@ -70,16 +70,16 @@ Descompone la plataforma en sus aplicaciones y almacenes de datos. En el Sprint 
 \node[limite, fit=(movil)(web)(api)(ia)(job)(db)] (lim) {};
 \end{scope}
 \node[etiq] at (lim.north west) {Plataforma de Telemedicina [Sistema de software]};
-\draw[rel] (pac) -- node[left]{Usa} (movil);
-\draw[rel] (med) -- node[right]{Usa} (web);
-\draw[rel] (movil) -- node[left]{REST / WSS} (api);
-\draw[rel] (web) -- node[right]{REST / WSS} (api);
-\draw[rel, <->] (movil) -- node[above]{WebRTC (video y DataChannel)} (web);
-\draw[rel] (api) -- node[above]{Inferencia} (ia);
-\draw[rel] (job) -- node[above]{Usa} (api);
-\draw[rel] (api) -- node[right]{SQL} (db);
-\draw[rel] (api) -- (r2);
-\draw[rel] (api) -- (fhir);
+\draw[rel] (pac.south) -- node[left]{Usa} (movil.north);
+\draw[rel] (med.south) -- node[right]{Usa} (web.north);
+\draw[rel] (movil.south) -- ++(0,-0.5) -| node[pos=0.3,above]{REST / WSS :443} ($(api.north)+(-1,0)$);
+\draw[rel] (web.south) -- ++(0,-0.5) -| node[pos=0.3,above]{REST / WSS :443} ($(api.north)+(1,0)$);
+\draw[rel, <->] (movil.east) -- node[above]{WebRTC (SRTP/UDP)} (web.west);
+\draw[rel] (api.east) -- node[above]{Inferencia} (ia.west);
+\draw[rel] (job.east) -- node[above]{Usa} (api.west);
+\draw[rel] (api.south) -- node[right]{SQL :5432} (db.north);
+\draw[rel] ($(api.south)+(1.7,0)$) |- node[pos=0.75,above]{HTTPS :443} (r2.west);
+\draw[rel] ($(api.south)+(-1.7,0)$) |- node[pos=0.75,above]{HTTPS :443} (fhir.east);
 \end{tikzpicture}}
 \caption{C4 nivel 2: contenedores}
 \end{figure}
@@ -109,10 +109,10 @@ Muestra los módulos nuevos del Sprint 5 dentro de la API y su relación con los
 \node[limite, fit=(cons)(expl)(epi)(ia)] (lim) {};
 \end{scope}
 \node[etiq] at (lim.north west) {API backend [Contenedor: FastAPI]};
-\draw[rel] (cli) -- node[right]{JSON / HTTPS} (lim.north);
-\draw[rel] (lim.south) -- node[right]{SQLAlchemy} (db);
-\draw[rel] (expl.south) -- (ia.north);
-\draw[rel] (inas.south) -- (exist.north);
+\draw[rel] (cli.south) -- node[right]{JSON / HTTPS :443} (cli |- lim.north);
+\draw[rel] (db |- lim.south) -- node[right]{SQLAlchemy (TCP :5432)} (db.north);
+\draw[rel] (expl.east) -- ++(0.45,0) |- (ia.east);
+\draw[rel] (inas.south) -- ++(0,-0.35) -| (exist.north);
 \end{tikzpicture}}
 \caption{C4 nivel 3: componentes del backend}
 \end{figure}

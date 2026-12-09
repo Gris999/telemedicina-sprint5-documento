@@ -138,9 +138,14 @@ function atributos(e, lista) {
     var a = e.Attributes.AddNew(par[0], par[1] || ""); a.Visibility = "Private"; a.Update(); } e.Attributes.Refresh(); }
 function operaciones(e, lista) {
   for (var i = 0; i < lista.length; i++) { var par = lista[i].split("): ");
-    var nom = par[0].split("(")[0]; var o = e.Methods.AddNew(nom, par.length > 1 ? par[1] : "void");
+    var nom = par[0].split("(")[0]; var o = e.Methods.AddNew(nom, par.length > 1 ? par[1] : "void"); o.Update();
     var args = lista[i].substring(lista[i].indexOf("(") + 1, lista[i].indexOf(")")).split(", ");
-    for (var k = 0; k < args.length; k++) { if (args[k]) { var pa = o.Parameters.AddNew(args[k], ""); pa.Update(); } }
+    for (var k = 0; k < args.length; k++) { if (args[k]) { var an = args[k]; var ty = "str";
+      if (/^id/.test(an)) ty = "int"; else if (/^(foto|fotos|audio|png|doc|selfie|senal)/.test(an)) ty = "bytes";
+      else if (an == "fps") ty = "float"; else if (an == "angulo") ty = "float"; else if (an == "fecha" || an == "semana") ty = "date";
+      else if (an == "dto") ty = "DTO"; else if (an == "bundle") ty = "Bundle"; else if (an == "cita") ty = "Cita"; else if (an == "usuario") ty = "Usuario";
+      else if (an == "prueba") ty = "dict"; else if (an == "modelo") ty = "str"; else if (an == "entrada") ty = "ndarray";
+      var pa = o.Parameters.AddNew(an, ty); pa.Update(); } } o.Parameters.Refresh();
     o.Update(); } e.Methods.Refresh(); }
 var LOG = new ActiveXObject("Scripting.FileSystemObject").CreateTextFile("C:\\telemed\\log.txt", true);
 function exportar(d, archivo, auto) { LOG.WriteLine("exp " + archivo);
@@ -148,7 +153,9 @@ function exportar(d, archivo, auto) { LOG.WriteLine("exp " + archivo);
   if (auto) proj.LayoutDiagramEx(d.DiagramGUID, 4, 4, 30, 30, false);
   d.DiagramLinks.Refresh();
   for (var i = 0; i < d.DiagramLinks.Count; i++) { var lk = d.DiagramLinks.GetAt(i);
-    if (d.Type != "Sequence" && d.Type != "Use Case") { lk.Style = "Mode=3;TREE=OS;"; lk.Update(); } }
+    if (d.Type != "Sequence" && d.Type != "Use Case") { var peine = archivo.indexOf("nav_") == 0;
+    if (archivo == "datos") { var cn = r.GetConnectorByID(lk.ConnectorID); var cl = r.GetElementByID(cn.ClientID).Name; peine = (cl == "Paciente" || cl == "Consulta"); }
+    lk.Style = peine ? "Mode=3;TREE=V;" : "Mode=3;TREE=OS;"; lk.Update(); } }
   r.ReloadDiagram(d.DiagramID);
   var ok = proj.PutDiagramImageToFile(d.DiagramGUID, "%s\\img\\" + archivo + ".png", 1);
   exportados.push(archivo + "=" + ok); }
@@ -178,13 +185,24 @@ function exportar(d, archivo, auto) { LOG.WriteLine("exp " + archivo);
         exs = sorted({b for a_, b, _ in RELACIONES if a_ in cus and b in EXISTENTES} |
                      {a_ for a_, b, _ in RELACIONES if b in cus and a_ in EXISTENTES})
         w(f'var d = diagrama(pCU, {js_str(f"{p}. {nombre}")}, "Use Case");')
-        w(f'var lim = elemento(pCU, {js_str("Plataforma de Telemedicina - " + p)}, "Boundary"); poner(d, lim, 200, 20, 320, {60 + len(cus) * 130});')
-        for i, a in enumerate(acts):
-            w(f'poner(d, act[{js_str(a)}], 40, {60 + i * 150}, 50, 90);')
+        izq = ["Paciente"] if "Paciente" in acts else acts[:1]
+        der = [a for a in acts if a not in izq]
+        filaex, usadas = {}, set()
+        for n in exs:
+            rel = [a_ if b_ == n else b_ for a_, b_, _ in RELACIONES if n in (a_, b_) and (a_ in cus or b_ in cus)]
+            f = len(cus) * 2
+            while f in usadas: f += 1
+            usadas.add(f); filaex[n] = f
+        alto = len(cus) * 140 + len(exs) * 100 + 60
+        w(f'var lim = elemento(pCU, {js_str("Plataforma de Telemedicina - " + p)}, "Boundary"); poner(d, lim, 200, 20, 560, {alto});')
+        for a in izq:
+            w(f'poner(d, act[{js_str(a)}], 60, {alto // 2 - 30}, 50, 90);')
+        for i, a in enumerate(der):
+            w(f'poner(d, act[{js_str(a)}], 860, {60 + i * 170}, 50, 90);')
         for i, n in enumerate(cus):
-            w(f'poner(d, cu[{n}], 260, {50 + i * 130}, 200, 70);')
-        for i, n in enumerate(exs):
-            w(f'poner(d, ex[{n}], 580, {60 + i * 110}, 200, 60);')
+            w(f'poner(d, cu[{n}], 240, {50 + i * 140}, 200, 80);')
+        for n, f in filaex.items():
+            w(f'poner(d, ex[{n}], 530, {55 + len(cus) * 140 + (f - len(cus) * 2) * 100}, 190, 70);')
         w(f'exportar(d, "uc_{p.lower()}", false);')
 
     # ---------- Secuencia ----------
@@ -198,7 +216,7 @@ function exportar(d, archivo, auto) { LOG.WriteLine("exp " + archivo);
             nom = nom if tipo == "Actor" else ":" + nom
             w(f'll[{i}] = elemento(ps, {js_str(nom)}, "{t}", {js_str(est)}); poner(d, ll[{i}], {30 + i * 170}, 30, 120, 60);')
         for k, (a, b, txt, ret) in enumerate(msgs):
-            w(f'var c = conectar(ll[{a}], ll[{b}], "Sequence", {js_str(txt)}); c.SequenceNo = {k + 1}; '
+            w(f'var c = conectar(ll[{a}], ll[{b}], "Sequence", {js_str(f"{k + 1}: {txt}")}); c.SequenceNo = {k + 1}; '
               f'c.DiagramID = d.DiagramID; c.Update();')
             if ret:
                 w('try { c.MiscData(3); } catch (e) {} try { r.Execute("UPDATE t_connector SET PDATA4=\'1\' WHERE Connector_ID=" + c.ConnectorID); } catch (e) {}')
@@ -207,77 +225,114 @@ function exportar(d, archivo, auto) { LOG.WriteLine("exp " + archivo);
     # ---------- Estado ----------
     w('var pEst = paquete(raiz, "Diagramas de estado");')
     for n, (estados, trans) in U.ESTADOS.items():
+        cam, cur = [], "inicio"
+        while True:
+            nx = [b for a, b, e in trans if a == cur and b not in cam and b not in ("fin", cur)]
+            if not nx: break
+            cam.append(nx[0]); cur = nx[0]
+        pos = {e: (200, 100 + k * 120) for k, e in enumerate(cam)}
+        lado = 0
+        for e in estados:
+            if e not in pos:
+                ant = [a for a, b, _ in trans if b == e and a in pos]
+                y = pos[ant[0]][1] if ant else 100 + lado * 120
+                while any(abs(v[1] - y) < 60 and v[0] == 520 for v in pos.values()): y += 120
+                pos[e] = (520, y); lado += 1
+        yfin = max(v[1] for v in pos.values()) + 130
         w(f'var pe = paquete(pEst, {js_str(f"CU{n}")});')
         w(f'var d = diagrama(pe, {js_str(f"CU{n}. {NOMBRE_CU[n]}")}, "Statechart"); var st = {{}};')
         w('st["inicio"] = elemento(pe, "Inicio", "StateNode"); st["inicio"].Subtype = 3; st["inicio"].Update();')
         w('st["fin"] = elemento(pe, "Fin", "StateNode"); st["fin"].Subtype = 4; st["fin"].Update();')
-        w('poner(d, st["inicio"], 60, 30, 20, 20);')
-        for i, e in enumerate(estados):
-            w(f'st[{js_str(e)}] = elemento(pe, {js_str(e)}, "State"); poner(d, st[{js_str(e)}], {40 + (i % 2) * 260}, {90 + i * 90}, 160, 50);')
-        w(f'poner(d, st["fin"], 60, {120 + len(estados) * 90}, 20, 20);')
+        w('poner(d, st["inicio"], 280, 30, 20, 20);')
+        for e in estados:
+            x, y = pos[e]
+            w(f'st[{js_str(e)}] = elemento(pe, {js_str(e)}, "State"); poner(d, st[{js_str(e)}], {x}, {y}, 180, 60);')
+        w(f'poner(d, st["fin"], 280, {yfin}, 20, 20);')
         for a, b, ev in trans:
             w(f'conectar(st[{js_str(a)}], st[{js_str(b)}], "StateFlow", {js_str(ev)});')
-        w(f'exportar(d, "est_cu{n}", true);')
+        w(f'exportar(d, "est_cu{n}", false);')
 
     # ---------- Datos ----------
     w('var pDat = paquete(raiz, "Diseño de datos"); var ent = {};')
     w('var d = diagrama(pDat, "Modelo de datos del Sprint 5", "Logical");')
-    for i, (nom, attrs) in enumerate(ENTIDADES.items()):
-        est = "existente" if nom in ("Clinica", "Paciente", "Medico", "Consulta") else "tabla"
-        w(f'ent[{js_str(nom)}] = elemento(pDat, {js_str(nom)}, "Class", {js_str(est)}); atributos(ent[{js_str(nom)}], {js_str(attrs)}); '
-          f'poner(d, ent[{js_str(nom)}], {30 + (i % 5) * 230}, {30 + (i // 5) * 220}, 190, 160);')
+    filas = [["Consentimiento", "VerificacionIdentidad", "MedicionArticular", "ConsultaAsincrona", "AnalisisTos", "TomaMedicamento", "IntercambioFhir"],
+             ["PlantillaConsentimiento", "Paciente", "Clinica", "Medico"],
+             ["SignoVital", "CapturaAnotada", "AlertaEpidemiologica", "Consulta", "RiesgoInasistencia", "EntradaSalaEspera"]]
+    for fi, fila in enumerate(filas):
+        for ci, nom in enumerate(fila):
+            attrs = ENTIDADES[nom]
+            est = "existente" if nom in ("Clinica", "Paciente", "Medico", "Consulta") else "tabla"
+            x = 30 + ci * 250 + (0 if fi == 0 else 250)
+            y = 30 + fi * 330
+            w(f'ent[{js_str(nom)}] = elemento(pDat, {js_str(nom)}, "Class", {js_str(est)}); atributos(ent[{js_str(nom)}], {js_str(attrs)}); '
+              f'poner(d, ent[{js_str(nom)}], {x}, {y}, 200, {40 + 16 * len(attrs)});')
     for a, b in REL_DATOS:
         w(f'var c = conectar(ent[{js_str(a)}], ent[{js_str(b)}], "Association"); c.ClientEnd.Cardinality = "1"; '
           f'c.SupplierEnd.Cardinality = "0..*"; c.ClientEnd.Update(); c.SupplierEnd.Update(); c.Update();')
-    w('exportar(d, "datos", true);')
+    w('exportar(d, "datos", false);')
 
     # ---------- Lógica de negocio (clases) ----------
     w('var pLog = paquete(raiz, "Lógica de negocio");')
     w('var motor = elemento(pLog, "MotorInferencia", "Interface"); operaciones(motor, %s);' % js_str(INTERFACES_IA["MotorInferencia"]))
     for p, servs in SERVICIOS.items():
-        w(f'var d = diagrama(pLog, {js_str(f"Clases {p}. {D.PAQUETES[p]}")}, "Logical"); poner(d, motor, 40, 40, 220, 90);')
+        w(f'var d = diagrama(pLog, {js_str(f"Clases {p}. {D.PAQUETES[p]}")}, "Logical"); d.ExtendedStyle = "OpParams=3;"; d.Update(); poner(d, motor, 380, 40, 260, 90);')
         for i, (nom, ops) in enumerate(servs.items()):
             w(f'var s = elemento(pLog, {js_str(nom)}, "Class", "service"); operaciones(s, {js_str(ops)}); '
-              f'poner(d, s, {40 + i * 300}, 220, 260, 140);')
+              f'poner(d, s, {40 + i * 340}, 240, 300, 150);')
             if p in ("P2", "P3") or nom in ("VerificacionService", "InasistenciaService"):
                 w('conectar(s, motor, "Dependency", "usa");')
-        w(f'exportar(d, "clases_{p.lower()}", true);')
+        w(f'exportar(d, "clases_{p.lower()}", false);')
 
     # ---------- Navegación ----------
     w('var pNav = paquete(raiz, "Navegación");')
-    w('var d = diagrama(pNav, "Diagrama de navegación del Sprint 5", "Logical");')
-    w('var login = elemento(pNav, "Iniciar sesión (CU01)", "Class", "vista"); operaciones(login, ["ingresar(credenciales)"]); poner(d, login, 500, 20, 200, 70);')
+    w('var login = elemento(pNav, "Iniciar sesión (CU01)", "Class", "vista"); operaciones(login, ["ingresar(credenciales)"]);')
     for gi, (grupo, vistas) in enumerate(NAVEGACION.items()):
-        w(f'var home = null; var g = paquete(pNav, {js_str(grupo)});')
-        for i, (v, ops) in enumerate(vistas.items()):
-            x, y = 30 + gi * 420 + (i % 2) * 200, 140 + (i // 2) * 130
-            w(f'var v = elemento(g, {js_str(v)}, "Class", "vista"); operaciones(v, {js_str(ops)}); poner(d, v, {x}, {y}, 180, 100);')
-            w('if (home === null) { home = v; conectar(login, v, "Association"); } else { conectar(home, v, "Association"); }')
-    w('exportar(d, "navegacion", false);')
+        clave = ["paciente", "medico", "administrador"][gi]
+        hijos = list(vistas.items())[1:]
+        ancho = len(hijos) * 210
+        cx = 30 + ancho // 2 - 100
+        w(f'var g = paquete(pNav, {js_str(grupo)}); var d = diagrama(g, {js_str("Navegación " + grupo)}, "Logical"); d.ExtendedStyle = "OpParams=3;"; d.Update();')
+        w(f'poner(d, login, {cx}, 20, 200, 70);')
+        hv, ops = list(vistas.items())[0]
+        w(f'var home = elemento(g, {js_str(hv)}, "Class", "vista"); operaciones(home, {js_str(ops)}); poner(d, home, {cx}, 150, 200, 110); conectar(login, home, "Association");')
+        for i, (v, ops) in enumerate(hijos):
+            w(f'var v = elemento(g, {js_str(v)}, "Class", "vista"); operaciones(v, {js_str(ops)}); poner(d, v, {30 + i * 210}, 340, 190, 110); conectar(home, v, "Association");')
+        w(f'exportar(d, "nav_{clave}", false);')
 
     # ---------- Arquitectura: despliegue y paquetes ----------
     w('var pArq = paquete(raiz, "Arquitectura");')
     w('var d = diagrama(pArq, "Diagrama de despliegue", "Deployment"); var n = {};')
-    nodos = [("Dispositivo móvil", "Device", "Flutter + Dart + ML Kit", 30, 40),
-             ("Navegador web", "Device", "Angular 21 + MediaPipe", 30, 260),
-             ("Vercel", "Node", "Frontend web (SPA)", 330, 260),
-             ("Render", "Node", "FastAPI + servicio de inferencia IA", 330, 40),
-             ("Neon", "Node", "PostgreSQL", 650, 40),
-             ("Cloudflare R2", "Node", "Almacenamiento de objetos", 650, 200),
-             ("Servidor HL7 FHIR", "Node", "HAPI FHIR R4", 650, 360),
-             ("FCM / SMS", "Node", "Notificaciones", 330, 420)]
-    for nom, tipo, art, x, y in nodos:
-        w(f'n[{js_str(nom)}] = elemento(pArq, {js_str(nom)}, "{tipo}"); poner(d, n[{js_str(nom)}], {x}, {y}, 230, 120);')
-        w(f'var a = elemento(pArq, {js_str(art)}, "Artifact"); poner(d, a, {x + 20}, {y + 50}, 190, 50);')
-    for a, b, t in [("Dispositivo móvil", "Render", "HTTPS / WSS"), ("Navegador web", "Vercel", "HTTPS"),
-                    ("Navegador web", "Render", "HTTPS / WSS"), ("Dispositivo móvil", "Navegador web", "WebRTC"),
-                    ("Render", "Neon", "TCP 5432 / TLS"), ("Render", "Cloudflare R2", "HTTPS (S3)"),
-                    ("Render", "Servidor HL7 FHIR", "HTTPS REST"), ("Render", "FCM / SMS", "HTTPS")]:
+    def nodo(var, padre, nom, tipo, est, x, y, ww, hh):
+        cont = "pArq" if padre is None else padre
+        fn = "elemento" if padre is None else "hijo"
+        w(f'n[{js_str(var)}] = {fn}({cont}, {js_str(nom)}, "{tipo}", {js_str(est)}); poner(d, n[{js_str(var)}], {x}, {y}, {ww}, {hh});')
+    w('function hijo(pad, nom, tipo, est) { var e = pad.Elements.AddNew(nom, tipo); if (est) e.Stereotype = est; e.Update(); return e; }')
+    nodo("srv", None, "Servidor Render", "Device", "device", 330, 30, 400, 540)
+    nodo("prx", 'n["srv"]', "Proxy TLS de Render :443", "Artifact", "artifact", 360, 80, 340, 60)
+    nodo("ee", 'n["srv"]', "Python 3.12 + Uvicorn", "ExecutionEnvironment", "", 360, 170, 340, 370)
+    nodo("api", 'n["ee"]', "api-fastapi :8000", "Artifact", "artifact", 390, 230, 280, 80)
+    nodo("ia", 'n["ee"]', "inferencia-ia (ONNX, scikit-learn, YOLO)", "Artifact", "artifact", 390, 360, 280, 80)
+    nodo("ver", None, "Vercel", "Device", "device", 30, 200, 250, 220)
+    nodo("cdn", 'n["ver"]', "CDN estática", "ExecutionEnvironment", "", 50, 250, 210, 150)
+    nodo("spa", 'n["cdn"]', "frontend-angular (dist)", "Artifact", "artifact", 70, 310, 170, 60)
+    nodo("pc", None, "PC del médico", "Device", "device", 30, 640, 300, 200)
+    nodo("nav", 'n["pc"]', "Navegador web", "ExecutionEnvironment", "", 50, 690, 260, 130)
+    nodo("spa2", 'n["nav"]', "SPA Angular + MediaPipe", "Artifact", "artifact", 70, 750, 220, 50)
+    nodo("cel", None, "Celular del paciente", "Device", "device", 400, 640, 300, 200)
+    nodo("os", 'n["cel"]', "Android / iOS", "ExecutionEnvironment", "", 420, 690, 260, 130)
+    nodo("apk", 'n["os"]', "app-flutter (APK / IPA) + ML Kit", "Artifact", "artifact", 440, 750, 220, 50)
+    for k, (var, nom, art) in enumerate([("neon", "Neon", "PostgreSQL 16"), ("r2", "Cloudflare R2", "bucket de archivos"),
+                                         ("fcm", "Firebase Cloud Messaging / SMS", "notificaciones"), ("fhir", "Servidor HL7 FHIR", "HAPI FHIR R4")]):
+        nodo(var, None, nom, "Node", "external", 830, 30 + k * 140, 260, 110)
+        nodo(var + "a", f'n["{var}"]', art, "Artifact", "database" if var == "neon" else "artifact", 850, 70 + k * 140, 220, 50)
+    for a, b, t in [("cel", "srv", "HTTPS / WSS :443"), ("pc", "ver", "HTTPS :443"), ("pc", "srv", "HTTPS / WSS :443"),
+                    ("pc", "cel", "WebRTC SRTP/UDP (STUN/TURN :3478)"), ("srv", "neon", "TCP :5432 (TLS)"),
+                    ("srv", "r2", "HTTPS :443 (S3)"), ("srv", "fcm", "HTTPS :443"), ("srv", "fhir", "HTTPS :443 (opcional)")]:
         w(f'conectar(n[{js_str(a)}], n[{js_str(b)}], "CommunicationPath", {js_str(t)});')
     w('exportar(d, "despliegue", false);')
     w('var d = diagrama(pArq, "Diagrama de paquetes por capas", "Package"); var cap = {};')
-    capas = [("Capa especifica de la aplicacion", "subsystem", ["P1 Preparacion de la teleconsulta", "P2 Exploracion clinica remota", "P3 Asistencia inteligente", "P4 Gestion inteligente"]),
-             ("Capa general de la aplicacion", "subsystem", ["Autenticacion y roles (CU01, CU26)", "Notificaciones (CU20)", "Auditoria (CU21)", "Teleconsulta WebRTC (CU14)"]),
+    capas = [("Capa específica de la aplicación", "subsystem", ["P1 Preparación de la teleconsulta", "P2 Exploración clínica remota", "P3 Asistencia inteligente", "P4 Gestión inteligente"]),
+             ("Capa general de la aplicación", "subsystem", ["Autenticación y roles (CU01, CU26)", "Notificaciones (CU20)", "Auditoría (CU21)", "Teleconsulta WebRTC (CU14)"]),
              ("Capa intermedia", "middleware", ["FastAPI / SQLAlchemy", "Angular / Flutter", "MediaPipe / ML Kit", "ONNX / scikit-learn / YOLO"]),
              ("Capa de software del sistema", "system software", ["PostgreSQL (Neon)", "Linux (Render)", "Android / iOS", "Navegador web"])]
     for i, (capa, est, subs) in enumerate(capas):
