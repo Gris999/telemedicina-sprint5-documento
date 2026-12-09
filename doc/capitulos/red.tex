@@ -1,0 +1,50 @@
+% Diagrama de red del Sprint 5 (líneas solo horizontales y verticales)
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,
+  eq/.style={draw, rounded corners=2pt, fill=#1, align=center, minimum width=3.1cm, minimum height=1.05cm, inner sep=3pt},
+  eq/.default=black!4,
+  zona/.style={draw=black!50, dashed, rounded corners=5pt},
+  ln/.style={draw=black!80, thick},
+  et/.style={fill=white, inner sep=1.5pt, font=\tiny}]
+% usuarios
+\node[eq=blue!8] (cel) at (0,3) {\textbf{Celular del paciente}\\Android / iOS (app Flutter)\\Wi-Fi / 4G};
+\node[eq=blue!8] (pc)  at (0,0) {\textbf{PC del médico}\\Navegador web\\LAN / Wi-Fi};
+\node[eq=blue!8] (adm) at (0,-3) {\textbf{PC del administrador}\\Navegador web\\LAN / Wi-Fi};
+% internet
+\node[eq=black!10, minimum height=7.2cm, minimum width=2.6cm] (inet) at (4.6,0) {\textbf{Internet}\\(ISP)\\[4pt]DNS\\[4pt]STUN / TURN\\:3478 UDP};
+% borde
+\node[eq=orange!15, minimum height=7.2cm, minimum width=2.8cm] (fw) at (8.6,0) {\textbf{Borde TLS}\\Firewall + proxy\\inverso\\[4pt]solo :443 abierto\\HTTPS / WSS};
+% nube
+\node[eq=green!10] (ver) at (13.2,4.2) {\textbf{Vercel CDN}\\frontend Angular (estático)};
+\node[eq=green!10] (api) at (13.2,1.4) {\textbf{Render -- API}\\FastAPI + Uvicorn :8000};
+\node[eq=green!10] (ia)  at (13.2,-1.4) {\textbf{Render -- Inferencia IA}\\ONNX, scikit-learn, YOLO};
+\node[eq=green!10] (cron) at (13.2,-4.2) {\textbf{Render -- Tareas}\\APScheduler};
+\node[eq=purple!10] (neon) at (18.4,4.2) {\textbf{Neon}\\PostgreSQL 16 :5432};
+\node[eq=purple!10] (r2)   at (18.4,1.4) {\textbf{Cloudflare R2}\\Almacenamiento S3};
+\node[eq=purple!10] (fcm)  at (18.4,-4.2) {\textbf{FCM / SMS}\\Notificaciones};
+\node[eq=purple!10] (fhir) at (18.4,-1.4) {\textbf{Servidor HL7 FHIR}\\HAPI FHIR R4};
+\node[zona, fit=(ver)(cron), inner sep=10pt, label={[font=\scriptsize\bfseries]above:Nube de la plataforma}] {};
+\node[zona, fit=(neon)(fcm), inner sep=10pt, label={[font=\scriptsize\bfseries]above:Servicios externos}] {};
+% enlaces usuarios - internet
+\draw[ln] (cel.east) -- node[et,above]{HTTPS / WSS} (cel.east -| inet.west);
+\draw[ln] (pc.east)  -- node[et,above]{HTTPS / WSS} (pc.east -| inet.west);
+\draw[ln] (adm.east) -- node[et,above]{HTTPS :443} (adm.east -| inet.west);
+\draw[ln, dashed] (cel.west) -- ++(-0.5,0) |- node[et,pos=0.25,left]{WebRTC SRTP/UDP} (pc.west);
+% internet - borde
+\draw[ln] ([yshift=1.5cm]inet.east) -- node[et,above]{:443} ([yshift=1.5cm]fw.west);
+\draw[ln] ([yshift=-1.5cm]inet.east) -- node[et,above]{:443} ([yshift=-1.5cm]fw.west);
+% borde - nube
+\draw[ln] ([yshift=2.4cm]fw.east) -- ++(1.2,0) |- node[et,pos=0.75,above]{HTTPS :443} (ver.west);
+\draw[ln] (fw.east |- api.west) -- node[et,above]{HTTP :8000} (api.west);
+% nube interna y externos
+\draw[ln] (api.south) -- node[et,right]{interno} (ia.north);
+\draw[ln] ([xshift=-1cm]ia.south) -- node[et,left]{interno} ([xshift=-1cm]cron.north);
+\draw[ln] ([yshift=0.3cm]api.east) -- ++(1,0) |- node[et,pos=0.75,above]{TCP :5432 TLS} (neon.west);
+\draw[ln] (api.east) -- node[et,above,pos=0.7]{HTTPS :443} (r2.west);
+\draw[ln] ([yshift=-0.3cm]api.east) -- ++(1.5,0) |- node[et,pos=0.75,above]{HTTPS :443} (fhir.west);
+\draw[ln] (cron.east) -- node[et,above]{HTTPS :443} (fcm.west);
+\end{tikzpicture}}
+\caption{Diagrama de red}
+\end{figure}
