@@ -95,7 +95,7 @@ modelo.Packages.Refresh();
 var exportados = []; var RUTA = {}; var GEO = {};
 var LOG = new ActiveXObject("Scripting.FileSystemObject").CreateTextFile("C:\\telemed\\log.txt", true);
 function paquete(padre, nombre) { var p = padre.Packages.AddNew(nombre, ""); p.Update(); padre.Packages.Refresh(); return p; }
-function diagrama(p, nombre, tipo) { var d = p.Diagrams.AddNew(nombre, tipo); d.Update(); return d; }
+function diagrama(p, nombre, tipo) { var d = p.Diagrams.AddNew(nombre, tipo); d.ShowPackageContents = false; d.HighlightImports = false; d.Update(); return d; }
 function elemento(p, nombre, tipo, estereo) {
   var e = p.Elements.AddNew(nombre, tipo); if (estereo) e.Stereotype = estereo; e.Update(); return e; }
 function hijo(pad, nombre, tipo, estereo) { var e = pad.Elements.AddNew(nombre, tipo); if (estereo) e.Stereotype = estereo; e.Update(); return e; }
@@ -434,6 +434,11 @@ def estados():
                     col, fila = 1, fila + 1
             pos[e] = (col, fila)
             ocup.add((col, fila))
+        if n == 45:
+            r = pos["dec_Reconociendo"][1]
+            ocup -= {pos["Alerta"], pos["Registro manual"]}
+            pos["Alerta"], pos["Registro manual"] = (1, r + 1), (2, r)
+            ocup |= {(1, r + 1), (2, r)}
         finales = [a for a, b, _ in aristas if b == "fin"]
         XC = {0: 300, 1: 700, 2: 1080}
         w(f'var pe = paquete(pEst, {js(f"CU{n}")});')
@@ -461,6 +466,8 @@ def estados():
             c, f = pos[a]
             libre = not any(c2 == c and f2 > f for c2, f2 in pos.values())
             ff = f + 1 if libre else ymax + 1
+            if n == 45 and a == "Registro manual":
+                ff = f - 1
             while (c, ff) in ocup:
                 ff += 1
             ocup.add((c, ff))
@@ -481,6 +488,16 @@ def estados():
                 conectar(src, dst, "StateFlow", ev, etiqueta=derecha_de(ev) if ev else None)
             elif fa == fb and libre_h:
                 conectar(src, dst, "StateFlow", ev)
+            elif ca == cb and fb == fa - 1:
+                conectar(src, dst, "StateFlow", ev)
+            elif ca != cb and fb > fa and not any(
+                    (c2 == ca and fa < f2 <= fb) or (f2 == fb and min(ca, cb) < c2 < max(ca, cb))
+                    for c2, f2 in pos.values()):
+                conectar(src, dst, "StateFlow", ev, ruta=[(XC[ca], d.cy(b))])
+            elif ca != cb and fb > fa and not any(
+                    (f2 == fa and min(ca, cb) < c2 < max(ca, cb)) or (c2 == cb and fa <= f2 < fb)
+                    for c2, f2 in pos.values()):
+                conectar(src, dst, "StateFlow", ev, ruta=[(XC[cb], d.cy(a))])
             elif ca == cb == 0:
                 xl = 200 - 40 - 35 * izq
                 izq += 1
@@ -609,8 +626,8 @@ def arquitectura():
 
     d = Diag("pArq", "Diagrama de paquetes por capas", "Package", "paquetes")
     w("var cap = {};")
-    capas = [("Capa específica de la aplicación", "subsystem", ["P1 Preparación de la teleconsulta", "P2 Exploración clínica remota", "P3 Asistencia inteligente", "P4 Gestión inteligente"]),
-             ("Capa general de la aplicación", "subsystem", ["Autenticación y roles (CU01, CU26)", "Notificaciones (CU20)", "Auditoría (CU21)", "Teleconsulta WebRTC (CU14)"]),
+    capas = [("Capa específica de la aplicación", "subsystem", ["medical_records", "appointments", "communications", "ai_assistant"]),
+             ("Capa general de la aplicación", "subsystem", ["auth", "analytics", "tenants", "payments"]),
              ("Capa intermedia", "middleware", ["FastAPI / SQLAlchemy", "Angular / Flutter", "MediaPipe / ML Kit", "ONNX / scikit-learn / YOLO"]),
              ("Capa de software del sistema", "system software", ["PostgreSQL (Neon)", "Linux (Render)", "Android / iOS", "Navegador web"])]
     for i, (capa, est, subs) in enumerate(capas):

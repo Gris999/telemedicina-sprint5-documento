@@ -25,7 +25,7 @@
 \item \textbf{PostgreSQL (Neon):} gestor relacional de código abierto, robusto y extensible. El proyecto utiliza una base compartida con aislamiento lógico por entidad de salud (\texttt{id\_clinica}) y migraciones versionadas con Alembic.
 \end{itemize}
 
-\section{Lenguaje de modelado de software (UML 2.5 y Modelo C4)}
+\section{Lenguaje de modelado de software (Modelo C4)}
 \begin{itemize}[leftmargin=*]
 \item \textbf{UML 2.5:} lenguaje estándar de la OMG para especificar, visualizar y documentar sistemas de software. En el Sprint 5 se usan diagramas de casos de uso, secuencia, estado, tiempo, clases, paquetes y despliegue.
 \item \textbf{Modelo C4 (\textit{Context, Container, Component, Code}):} enfoque de modelado arquitectónico en cuatro niveles de abstracción, desde el contexto del sistema hasta el código.
@@ -70,25 +70,3 @@ Git es el estándar de control de versiones distribuido. Conserva el historial c
 
 GitHub aloja el repositorio individual del Sprint 5, derivado del monorepo grupal \texttt{Telemmedicina\-SDD}. Ofrece \textit{pull requests} para revisar cambios, integración continua mediante GitHub Actions para ejecutar las pruebas en cada cambio y gestión de \textit{issues}.
 
-\section{Herramientas de inteligencia artificial y visión por computadora}
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{|p{3.2cm}|p{6.8cm}|p{3.8cm}|}
-\hline
-\textbf{Herramienta} & \textbf{Uso en el Sprint 5} & \textbf{Casos de uso} \\ \hline
-MediaPipe (Google) & Detección de rostro y estimación de pose en el navegador. & CU40, CU42 \\ \hline
-ML Kit (Google) & Detección de rostro, prueba de vida y estimación de pose en el teléfono. & CU39, CU42 \\ \hline
-DeepFace & Comparación de rostros entre la selfie y el documento de identidad. & CU39 \\ \hline
-NumPy y SciPy & Procesamiento de la señal de color (algoritmo POS) y análisis de frecuencia. & CU40 \\ \hline
-ONNX Runtime & Ejecución del clasificador de lesiones de piel (MobileNetV2, ISIC). & CU43 \\ \hline
-librosa y scikit-learn & Extracción de MFCC y clasificación de tos (COUGHVID). & CU44 \\ \hline
-Ultralytics YOLO y Roboflow & Etiquetado de imágenes y detección de medicamentos. & CU45 \\ \hline
-scikit-learn & Regresión logística para predecir inasistencias. & CU46 \\ \hline
-fhir.resources y HAPI FHIR & Construcción, validación y prueba de recursos HL7 FHIR R4. & CU48 \\ \hline
-\end{tabular}
-\caption{Herramientas de inteligencia artificial e interoperabilidad}
-\end{table}
-
-Todos los resultados de los modelos se presentan como \textbf{apoyo a la decisión clínica} y no como diagnóstico, en cumplimiento del requisito RNF-19.
