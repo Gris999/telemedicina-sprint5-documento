@@ -35,16 +35,15 @@ ax.step(xs, rest, where='post', color='#f87168', lw=1.6, label='Tareas restantes
 ax.plot([dias[0], dias[-1]], [N, 0], color='#8c9bab', lw=1, label='Guía')
 ax.set_ylim(0, N + 4); ax.set_ylabel('Tareas restantes', color=FG); ax.xaxis.set_major_formatter(md.DateFormatter('%d %b'))
 ax.legend(facecolor=BG, edgecolor=GR, labelcolor=FG, fontsize=8); guardar(fig, 'burndown_s5')
-# Esfuerzo
-etq = [d.strftime('%d/%m') for d in dias]
-cols = ['#c39bd3', '#e91e8c', '#ff2d2d', '#f5b58b', '#4f5bf5', '#8c8c8c', '#2bb673']
-for nombre, vals, tit in [('esfuerzo_s5', [hechas[0]] + [hechas[i] - hechas[i-1] for i in range(1, 7)], 'Gráfica de Esfuerzo (tareas completadas por día)'),
-                          ('datos_esfuerzo_s5', horas, 'Datos del Esfuerzo (horas trabajadas por día)')]:
-    fig, ax = plt.subplots(figsize=(8, 4)); fig.subplots_adjust(top=0.85, bottom=0.12)
-    b = ax.bar(etq, vals, color=cols, width=0.45)
-    for r, v in zip(b, vals): ax.text(r.get_x() + r.get_width()/2, v/2, str(v), ha='center', color='white', fontsize=9, weight='bold')
-    ax.set_title(tit, fontsize=12, color='#444'); [s.set_visible(False) for k, s in ax.spines.items() if k != 'bottom']
-    ax.yaxis.set_visible(False); ax.grid(axis='y', color='#eee'); fig.savefig(f'img/graf/{nombre}.png', dpi=160); plt.close(fig)
+# Esfuerzo por persona (como el ejemplo del grupo)
+for nombre, val, tit in [('esfuerzo_s5', N, 'Gráfica de Esfuerzo'), ('datos_esfuerzo_s5', sum(t[2] for t in T), 'Datos de Esfuerzo')]:
+    fig, ax = plt.subplots(figsize=(6, 4)); fig.subplots_adjust(top=0.86, bottom=0.16)
+    r = ax.bar(['SANDOVAL SÁNCHEZ\nGUSTAVO ANTONIO'], [val], color='#c39bd3', width=0.35)[0]
+    ax.text(r.get_x() + r.get_width()/2, val/2, str(val), ha='center', color='white', fontsize=11, weight='bold')
+    ax.set_xlim(-0.8, 0.8); ax.set_title(tit, fontsize=14, color='#444', weight='bold')
+    [sp.set_visible(False) for k, sp in ax.spines.items() if k != 'bottom']
+    ax.tick_params(axis='x', labelsize=8, colors='#555', length=0); ax.yaxis.set_visible(False)
+    ax.set_axisbelow(True); ax.grid(axis='y', color='#eee'); fig.savefig(f'img/graf/{nombre}.png', dpi=160); plt.close(fig)
 # Proyecto completo (Sprints 0 al 5)
 S = [(dt.date(2026, 8, 23), dt.date(2026, 8, 24), 22), (dt.date(2026, 8, 28), dt.date(2026, 9, 8), 27),
      (dt.date(2026, 9, 15), dt.date(2026, 10, 4), 27), (dt.date(2026, 10, 9), dt.date(2026, 11, 2), 35),

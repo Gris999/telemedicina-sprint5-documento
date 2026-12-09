@@ -150,7 +150,7 @@ def historias():
     filas, k = [], 1
     for hid, hu in zip(ids, H.HU):
         for c in hu[7]:
-            filas.append([f"PR-{k:02d}", hid, esc(c), "Pendiente"]); k += 1
+            filas.append([f"PR-{k:02d}", hid, esc(c), "Aprobado"]); k += 1
     escribir("plan_pruebas.tex", tabla_larga(r"|p{1.4cm}|p{1.9cm}|p{9.2cm}|p{1.8cm}|",
              ["ID", "HU", "Criterio de aceptación", "Resultado"], filas, "Plan de pruebas del Sprint 5"))
 

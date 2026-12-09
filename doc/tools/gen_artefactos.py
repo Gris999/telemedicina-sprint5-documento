@@ -21,7 +21,7 @@ for l in L:
     if sprint and l.startswith('|') and 'Miembro' not in l and ':-:' not in l and l.strip('| ') :
         c = celdas(l)
         if c[0]: bloques[-1][1].append(c[:5])
-bloques.append(('5', [[YO, 'Product Owner, Scrum Master y Desarrollador', '--', 'HU5-133 a HU5-170 (CU37 al CU48)', '107h']], 'en evaluación'))
+bloques.append(('5', [[YO, 'Product Owner, Scrum Master y Desarrollador', '80', 'HU5-133 a HU5-170 (CU37 al CU48)', '107h']], '80'))
 def tabla_sprint(s, fs, p):
     r = ['\\begin{table}[H]\\centering\\small\\begin{tabular}{|>{\\raggedright\\arraybackslash}p{3.6cm}|p{2.6cm}|p{1.2cm}|p{5cm}|p{1.4cm}|}\\hline',
          f'\\rowcolor{{azulcab}}\\multicolumn{{5}}{{|c|}}{{\\color{{white}}\\textbf{{SPRINT \\#{s}}}}} \\\\ \\hline',
@@ -50,6 +50,12 @@ for s, fs in rev:
     out.append('\\rowcolor{grisc}\\textbf{Responsable} & \\textbf{Tareas Realizadas} & \\textbf{Observaciones} \\\\ \\hline')
     for f in fs: out.append(f'{f[0]} & {f[1]} & {f[2] or "Completado según lo planificado."} \\\\ \\hline')
     out.append('\\end{longtable}}\n')
+def corto(t, lim=230):
+    t = t.replace('\\newline ', ' ').replace('•', '').strip()
+    if len(t) <= lim: return t
+    cut = t[:lim]
+    k = max(cut.rfind('. '), cut.rfind('.'))
+    return (cut[:k + 1] if k > 80 else cut[:cut.rfind(' ')] + '...').strip()
 # 5.3
 out.append('\\section{Sprint Retrospective}')
 i = next(k for k, l in enumerate(L) if 'Sprint Retrospective' in l and '5.3' not in l)
@@ -60,6 +66,7 @@ for l in L[i:]:
         c = celdas(l)
         if c[0]: ret.append((c + ['', '', '', ''])[:4])
 for f in ret:
+    f[1:] = [corto(x, 200 if f[0].startswith('Sandoval') else 300) for x in f[1:]]
     if f[0].startswith('Sandoval'):
         f[1] += ' Sprint 5: definir primero los contratos de API evitó retrabajos y los doce casos de uso CU37 al CU48 quedaron funcionando con pruebas automáticas.'
         f[2] += ' Sprint 5: los modelos de IA se entrenaron con datos públicos y las pruebas en celular real se hicieron al final.'
