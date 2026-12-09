@@ -39,6 +39,22 @@ def gantt():
              + "\n\\endhead\n" + "\n".join(filas) + "\n\\end{longtable}}\n")
 
 
+def capturas(n):
+    import glob, os
+    fs = sorted(f for f in glob.glob("img/s5/*.jpg") if any(str(n) in t for t in os.path.basename(f)[:-4].split("_")[1:] if t.startswith("cu") for _ in [0]) or f"cu{n}" in f or (f"_{n}" in f))
+    fs = [f for f in sorted(glob.glob("img/s5/*.jpg")) if str(n) in os.path.basename(f).replace("cu", " ").split("_")[-1] or f"cu{n}" in os.path.basename(f)]
+    if not fs:
+        return ""
+    web = [f for f in fs if "web_" in f]; mov = [f for f in fs if "mov_" in f]
+    partes = []
+    for f in web:
+        partes.append(rf"\begin{{figure}}[H]\centering\includegraphics[width=0.85\textwidth,height=0.32\textheight,keepaspectratio]{{{f}}}\caption{{Captura web --- CU{n}}}\end{{figure}}")
+    if mov:
+        ims = r"\hfill".join(rf"\includegraphics[height=0.3\textheight,keepaspectratio]{{{f}}}" for f in mov)
+        partes.append(rf"\begin{{figure}}[H]\centering {ims}\caption{{Captura móvil --- CU{n}}}\end{{figure}}")
+    return "\n".join(partes) + "\n"
+
+
 def historias():
     """Una tarjeta por caso de uso, como en el documento grupal."""
     out = []
@@ -56,7 +72,7 @@ def historias():
 \multicolumn{{2}}{{|p{{14.6cm}}|}}{{\textbf{{Criterios de Aceptación:}}\vspace{{-4pt}}\begin{{itemize}}[leftmargin=*,nosep]{crits}\end{{itemize}}}} \\ \hline
 \multicolumn{{2}}{{|l|}}{{\textbf{{Responsable:}} {RESP}}} \\ \hline
 \end{{tabular}}\end{{table}}
-""")
+{capturas(n)}""")
     escribir("historias.tex", "\n".join(out))
 
 

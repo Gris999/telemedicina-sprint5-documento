@@ -1,28 +1,28 @@
 \section{Sprint Review}
 
 {\small
-\begin{longtable}{|p{2.6cm}|p{2.6cm}|p{5cm}|p{2.2cm}|p{1.6cm}|}
+\begin{longtable}{|p{2.3cm}|p{3.6cm}|p{3.6cm}|p{2.8cm}|p{1.6cm}|}
 \hline
-\multicolumn{5}{|l|}{\textbf{Sprint Review - Sprint 5}} \\ \hline
-\multicolumn{5}{|l|}{\textbf{Fecha: 03/12 - 09/12} \quad \textbf{Duración: 1 Semana}} \\ \hline
-\multicolumn{5}{|l|}{\textbf{Participantes:} Sandoval Sánchez Gustavo Antonio} \\ \hline
-\textbf{Caso de Uso} & \textbf{Funcionalidades Entregadas} & \textbf{Descripción} & \textbf{Feedback del Product Owner} & \textbf{Estado} \\ \hline
+\rowcolor{azulcl}\multicolumn{5}{|l|}{\textbf{Sprint Review - Sprint 5}} \\ \hline
+\rowcolor{azulcl}\multicolumn{5}{|l|}{\textbf{Fecha: 03/12 - 09/12} \quad \textbf{Duración: 1 Semana}} \\ \hline
+\rowcolor{azulcl}\multicolumn{5}{|l|}{\textbf{Participantes:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\rowcolor{grisc}\textbf{Caso de Uso} & \textbf{Funcionalidades Entregadas} & \textbf{Descripción} & \textbf{Feedback del Product Owner} & \textbf{Estado} \\ \hline
 \endfirsthead
 \hline
-\textbf{Caso de Uso} & \textbf{Funcionalidades Entregadas} & \textbf{Descripción} & \textbf{Feedback del Product Owner} & \textbf{Estado} \\ \hline
+\rowcolor{grisc}\textbf{Caso de Uso} & \textbf{Funcionalidades Entregadas} & \textbf{Descripción} & \textbf{Feedback del Product Owner} & \textbf{Estado} \\ \hline
 \endhead
-\textbf{CU37. Gestionar consentimientos informados} & & Permite al paciente leer, firmar con trazo manuscrito y confirmar con la biometría del dispositivo el consentimiento informado de teleconsulta y de tratamiento de datos. Guarda la versión aceptada, la fecha, el dispositivo y un sello SHA-256; permite revocarlo y bloquea el ingreso a la teleconsulta (CU14) si no existe un consentimiento vigente. & & Pendiente \\ \hline
-\textbf{CU38. Ingresar a sala de espera virtual y probar dispositivos} & & Antes de la teleconsulta verifica cámara, micrófono y calidad de la conexión del paciente, lo ubica en una sala de espera virtual en tiempo real y permite al médico admitirlo a la videollamada. & & Pendiente \\ \hline
-\textbf{CU39. Verificar identidad del paciente con biometría} & & Compara una selfie con la fotografía del documento de identidad mediante reconocimiento facial, con prueba de vida (parpadeo o giro), y registra el resultado de la verificación en el perfil del paciente. & & Pendiente \\ \hline
-\textbf{CU40. Medir signos vitales con la cámara} & & Durante la teleconsulta estima la frecuencia cardiaca y respiratoria del paciente a partir del video de su rostro mediante fotopletismografía remota (rPPG) y registra la medición en la consulta. & & Pendiente \\ \hline
-\textbf{CU41. Anotar sobre el video de la teleconsulta} & & Permite al médico congelar un fotograma y dibujar o señalar sobre el video del paciente en tiempo real mediante el canal de datos de WebRTC, guardando la captura anotada como evidencia en la ficha médica (CU09). & & Pendiente \\ \hline
-\textbf{CU42. Medir la movilidad articular por visión computacional} & & Detecta los puntos del cuerpo mediante estimación de pose y calcula los ángulos de movilidad de hombro, codo, rodilla, cadera o cuello, registrando la medición y su evolución en la HCE (CU28). & & Pendiente \\ \hline
-\textbf{CU43. Gestionar teleconsulta asíncrona con priorización por IA} & & Permite al paciente enviar fotografías y una descripción de su problema sin videollamada. Un modelo de clasificación de lesiones de piel asigna una prioridad orientativa y el médico responde dentro de un plazo máximo definido. & & Pendiente \\ \hline
-\textbf{CU44. Analizar la tos por audio} & & Graba la tos del paciente, extrae sus características acústicas (MFCC) y un clasificador entrenado con datos públicos estima si el patrón es preocupante, dejando el resultado como apoyo para el médico. & & Pendiente \\ \hline
-\textbf{CU45. Verificar la toma de medicamentos con la cámara} & & Reconoce el medicamento mostrado a la cámara mediante un modelo de detección de objetos, lo compara con el tratamiento vigente (CU17) y registra la dosis como tomada o alerta si no coincide. & & Pendiente \\ \hline
-\textbf{CU46. Predecir inasistencias y reasignar turnos} & & Calcula el riesgo de inasistencia de cada cita según el historial, la anticipación, el horario y la confirmación del paciente; refuerza el recordatorio (CU20) y ofrece el turno a la lista de espera (CU07) si el paciente no confirma. & & Pendiente \\ \hline
-\textbf{CU47. Gestionar vigilancia epidemiológica} & & Agrupa los diagnósticos CIE por semana, detecta aumentos por encima del comportamiento esperado y genera alertas y un panel de casos para la entidad de salud. & & Pendiente \\ \hline
-\textbf{CU48. Intercambiar historias clínicas con HL7 FHIR} & & Exporta e importa la información clínica del paciente (Patient, Encounter, Condition, Observation, MedicationRequest) en el estándar HL7 FHIR R4, respetando el aislamiento por entidad y el consentimiento del paciente. & & Pendiente \\ \hline
+\textbf{CU37. Gestionar consentimientos informados} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): modelo de consentimientos versionados, firma, sello SHA-256, revocación y bloqueo de CU14; lectura del documento, firma manuscrita y confirmación con biometría del dispositivo; consulta del estado de consentimientos del paciente para médico y administrador. & Permite al paciente leer, firmar con trazo manuscrito y confirmar con la biometría del dispositivo el consentimiento informado de teleconsulta y de tratamiento de datos. Guarda la versión aceptada, la fecha, el dispositivo y un sello SHA-256; permite revocarlo y bloquea el ingreso a la teleconsulta (CU14) si no existe un consentimiento vigente. & Se recomienda mostrar al paciente un resumen breve antes del texto completo y permitir descargar el PDF firmado. & Completado \\ \hline
+\textbf{CU38. Ingresar a sala de espera virtual y probar dispositivos} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): estado de sala de espera en tiempo real (WebSocket) y admisión por el médico; prueba de cámara, micrófono y red; vista de espera; panel de pacientes en espera y acción de admitir. & Antes de la teleconsulta verifica cámara, micrófono y calidad de la conexión del paciente, lo ubica en una sala de espera virtual en tiempo real y permite al médico admitirlo a la videollamada. & Se recomienda mostrar al paciente su posición en la fila y un tiempo estimado de espera. & Completado \\ \hline
+\textbf{CU39. Verificar identidad del paciente con biometría} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): comparación facial con DeepFace y registro de verificaciones; captura de documento y selfie con prueba de vida (ML Kit). & Compara una selfie con la fotografía del documento de identidad mediante reconocimiento facial, con prueba de vida (parpadeo o giro), y registra el resultado de la verificación en el perfil del paciente. & Se recomienda guiar mejor la toma de la foto del carnet (encuadre e iluminación) para reducir reintentos. & Completado \\ \hline
+\textbf{CU40. Medir signos vitales con la cámara} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): algoritmo rPPG (POS) sobre señal de color y registro de signos vitales; captura de la región del rostro y visualización de la medición. & Durante la teleconsulta estima la frecuencia cardiaca y respiratoria del paciente a partir del video de su rostro mediante fotopletismografía remota (rPPG) y registra la medición en la consulta. & Se recomienda indicar al paciente que no se mueva y mostrar la calidad de la señal durante la medición. & Completado \\ \hline
+\textbf{CU41. Anotar sobre el video de la teleconsulta} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): lienzo de anotaciones sobre el video y envío por DataChannel; recepción y dibujo de anotaciones del médico; almacenamiento de capturas anotadas en la ficha (CU09). & Permite al médico congelar un fotograma y dibujar o señalar sobre el video del paciente en tiempo real mediante el canal de datos de WebRTC, guardando la captura anotada como evidencia en la ficha médica (CU09). & Se recomienda agregar colores predefinidos y la opción de deshacer el último trazo. & Completado \\ \hline
+\textbf{CU42. Medir la movilidad articular por visión computacional} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): estimación de pose con ML Kit y cálculo de ángulos; estimación de pose con MediaPipe y gráfico de evolución; registro de mediciones articulares en la HCE (CU28). & Detecta los puntos del cuerpo mediante estimación de pose y calcula los ángulos de movilidad de hombro, codo, rodilla, cadera o cuello, registrando la medición y su evolución en la HCE (CU28). & Se recomienda mostrar el rango normal de cada articulación junto al valor medido. & Completado \\ \hline
+\textbf{CU43. Gestionar teleconsulta asíncrona con priorización por IA} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): consultas asíncronas, plazo de respuesta y clasificación ONNX de lesiones; envío de fotografías y seguimiento de la respuesta; bandeja priorizada y respuesta del médico. & Permite al paciente enviar fotografías y una descripción de su problema sin videollamada. Un modelo de clasificación de lesiones de piel asigna una prioridad orientativa y el médico responde dentro de un plazo máximo definido. & Se recomienda notificar al paciente cuando su consulta cambie de prioridad o esté por vencer. & Completado \\ \hline
+\textbf{CU44. Analizar la tos por audio} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): extracción MFCC, entrenamiento con COUGHVID y endpoint de clasificación; grabación guiada de la tos y visualización del resultado. & Graba la tos del paciente, extrae sus características acústicas (MFCC) y un clasificador entrenado con datos públicos estima si el patrón es preocupante, dejando el resultado como apoyo para el médico. & Se recomienda aclarar en pantalla que el resultado es orientativo y no reemplaza al médico. & Completado \\ \hline
+\textbf{CU45. Verificar la toma de medicamentos con la cámara} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): entrenamiento YOLO, inferencia y registro de toma en el tratamiento (CU17); captura del medicamento y confirmación o alerta. & Reconoce el medicamento mostrado a la cámara mediante un modelo de detección de objetos, lo compara con el tratamiento vigente (CU17) y registra la dosis como tomada o alerta si no coincide. & Se recomienda permitir registrar la toma manualmente cuando la cámara no reconozca la pastilla. & Completado \\ \hline
+\textbf{CU46. Predecir inasistencias y reasignar turnos} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): modelo de riesgo (regresión logística), tarea programada y reasignación (CU07, CU20); panel de citas con riesgo y acciones de recepción. & Calcula el riesgo de inasistencia de cada cita según el historial, la anticipación, el horario y la confirmación del paciente; refuerza el recordatorio (CU20) y ofrece el turno a la lista de espera (CU07) si el paciente no confirma. & Se recomienda explicar en el panel los factores que elevaron el riesgo de cada cita. & Completado \\ \hline
+\textbf{CU47. Gestionar vigilancia epidemiológica} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): agregación semanal de diagnósticos CIE y detección de brotes; panel epidemiológico con alertas y gráfico de tendencia. & Agrupa los diagnósticos CIE por semana, detecta aumentos por encima del comportamiento esperado y genera alertas y un panel de casos para la entidad de salud. & Se recomienda permitir exportar el panel de casos a Excel para el reporte a la autoridad sanitaria. & Completado \\ \hline
+\textbf{CU48. Intercambiar historias clínicas con HL7 FHIR} & Se implementó en backend (FastAPI), web (Angular) y móvil (Flutter): mapeo a recursos FHIR R4, exportación e importación validada; acciones de exportar e importar historia clínica. & Exporta e importa la información clínica del paciente (Patient, Encounter, Condition, Observation, MedicationRequest) en el estándar HL7 FHIR R4, respetando el aislamiento por entidad y el consentimiento del paciente. & Se recomienda probar la exportación con el servidor FHIR de otra institución cuando exista un convenio. & Completado \\ \hline
 \end{longtable}
 }
 
@@ -30,21 +30,29 @@
 
 \begin{table}[H]\centering\small
 \begin{tabular}{|p{2.8cm}|p{3.8cm}|p{3.8cm}|p{3.6cm}|}\hline
-\multicolumn{4}{|l|}{\textbf{Sprint Retrospective}} \\ \hline
-\textbf{Miembros} & \textbf{Lo que salió bien} & \textbf{Lo que se puede mejorar} & \textbf{Acciones para el siguiente Sprint} \\ \hline
-\textbf{Sandoval Sánchez Gustavo Antonio} & & & \\ \hline
+\rowcolor{azulcl}\multicolumn{4}{|l|}{\textbf{Sprint Retrospective}} \\ \hline
+\rowcolor{grisc}\textbf{Miembros} & \textbf{Lo que salió bien} & \textbf{Lo que se puede mejorar} & \textbf{Acciones para el siguiente Sprint} \\ \hline
+\rowcolor{verdecl}\textbf{Sandoval Sánchez Gustavo Antonio} & Definir primero los contratos de API (SDD) evitó retrabajos entre backend, web y móvil. Los algoritmos de rPPG, tos, riesgo y vigilancia se validaron con pruebas automáticas y los doce casos de uso quedaron funcionando. & Los modelos de IA se entrenaron con datos públicos y no con datos locales. Las pruebas en un celular real se hicieron al final del sprint y el modelado en Enterprise Architect tomó más tiempo del previsto. & Validar los modelos con datos locales y supervisión médica, probar en dispositivos reales desde el inicio del sprint y automatizar la generación de diagramas y reportes. \\ \hline
 \end{tabular}\end{table}
 
 \section{Burndown and Burn Up (Gráfica de tareas y Datos de tareas)}
 
 \subsection{Burnup report}
 
+\begin{figure}[H]\centering\includegraphics[width=0.9\textwidth]{img/graf/burnup_s5.png}\caption{Burnup del Sprint 5}\end{figure}
+
 \subsection{Burndown report}
+
+\begin{figure}[H]\centering\includegraphics[width=0.9\textwidth]{img/graf/burndown_s5.png}\caption{Burndown del Sprint 5}\end{figure}
 
 \section{Gráfica de esfuerzo y Datos de esfuerzo}
 
 Gráfica de esfuerzo
+\begin{figure}[H]\centering\includegraphics[width=0.85\textwidth]{img/graf/esfuerzo_s5.png}\caption{Gráfica de esfuerzo del Sprint 5}\end{figure}
 
 Datos de Esfuerzo
+\begin{figure}[H]\centering\includegraphics[width=0.85\textwidth]{img/graf/datos_esfuerzo_s5.png}\caption{Datos de esfuerzo del Sprint 5}\end{figure}
 
 \section{Scrum TaskBoard (Backlog, to do, doing, done)}
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{img/graf/taskboard.png}\caption{Scrum TaskBoard del Sprint 5}\end{figure}

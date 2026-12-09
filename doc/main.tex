@@ -22,8 +22,21 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{tocloft}
 \usepackage{pgfgantt}
+\usepackage{needspace}
+\definecolor{azulcab}{HTML}{4472C4}
+\definecolor{azulcl}{HTML}{D9E2F3}
+\definecolor{grisc}{HTML}{D9D9D9}
+\definecolor{verdecl}{HTML}{E2EFDA}
+\definecolor{naranjacl}{HTML}{FCE4D6}
+\definecolor{lilacl}{HTML}{E4DFEC}
+\definecolor{rosacl}{HTML}{F8D7DA}
 
 \onehalfspacing
+% Evita títulos al final de una página sin su contenido
+\let\oldsection\section \renewcommand\section{\Needspace{12\baselineskip}\oldsection}
+\let\oldsubsection\subsection \renewcommand\subsection{\Needspace{10\baselineskip}\oldsubsection}
+\let\oldsubsubsection\subsubsection \renewcommand\subsubsection{\Needspace{10\baselineskip}\oldsubsubsection}
+\let\oldparagraph\paragraph \renewcommand\paragraph{\Needspace{10\baselineskip}\oldparagraph}
 \setlength{\emergencystretch}{3em}
 \setlength{\parskip}{6pt}
 

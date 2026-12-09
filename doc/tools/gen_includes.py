@@ -11,7 +11,7 @@ def fig(f, cap, alto="0.8"):
             rf"{{diagramas/uml/{f}.png}}\caption{{{cap}}}\end{{figure}}" + "\n")
 
 def titulo(n):
-    return rf"\paragraph{{CU{n}. {esc(NOM[n])}}}\mbox{{}}\par" + "\n"
+    return rf"\paragraph*{{CU{n}. {esc(NOM[n])}}}\mbox{{}}\par" + "\n"
 
 open(f"{G}/uml_casos.tex", "w").write("".join(
     fig(f"uc_{p.lower()}", f"Casos de uso del paquete {p}: {esc(n)}") for p, n in D.PAQUETES.items()))

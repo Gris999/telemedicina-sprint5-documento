@@ -312,78 +312,53 @@ def corto(txt):
 
 
 def comunicacion(n, parts, msgs):
-    """Comunicación: objetos en rejilla (árbol BFS), enlaces rectos y mensajes numerados."""
-    pares = {}
-    for k, (a, b, txt, ret) in enumerate(msgs):
-        clave = (a, a) if a == b else tuple(sorted((a, b)))
-        pares.setdefault(clave, []).append((k + 1, txt, a, b))
-    vecinos = {}
-    for (a, b) in pares:
-        if a != b:
-            vecinos.setdefault(a, set()).add(b)
-            vecinos.setdefault(b, set()).add(a)
-    celda, usadas, arbol, cola = {0: (0, 0)}, {(0, 0)}, set(), [0]
-    while cola:
-        u = cola.pop(0)
-        for v in sorted(vecinos.get(u, [])):
-            if v in celda:
-                continue
-            c0, r0 = celda[u]
-            for dc, dr in ((1, 0), (0, 1), (0, -1), (-1, 0)):
-                if (c0 + dc, r0 + dr) not in usadas:
-                    celda[v] = (c0 + dc, r0 + dr)
-                    usadas.add(celda[v])
-                    arbol.add(tuple(sorted((u, v))))
-                    cola.append(v)
-                    break
-    for i in range(len(parts)):
-        if i not in celda:
-            libre = next((c, r) for r in range(0, 9) for c in range(0, 9) if (c, r) not in usadas)
-            celda[i] = libre
-            usadas.add(libre)
-    cmin, rmin = min(c for c, _ in usadas), min(r for _, r in usadas)
-    rmax = max(r for _, r in usadas)
-    COL, FIL, BW, BH = 560, 300, 170, 50
+    """Comunicación como el ejemplo del grupo: Actor - IU - Ctrl - entidades."""
+    act = next(i for i, (_, t) in enumerate(parts) if t == "Actor")
+    bnd = next((i for i, (_, t) in enumerate(parts) if t == "Boundary"), None)
+    if bnd is None:
+        bnd = next(i for i, (_, t) in enumerate(parts) if t != "Actor")
+    ctl = [i for i, (_, t) in enumerate(parts) if t == "Control" and i != bnd]
+    base = parts[ctl[0]][0].replace("Router", "").replace("Service", "").replace("WS", "") if ctl else "Principal"
+    ents = []
+    for a, b, txt, ret in msgs:
+        if not ret and b not in (act, bnd) and b not in ctl[:2] and b not in ents and parts[b][1] != "Actor":
+            ents.append(b)
+    if not ents:
+        ents = [i for i in range(len(parts)) if parts[i][1] == "Entity"]
+    m1 = " / ".join(dict.fromkeys(corto(t) for a, b, t, r in msgs if a == act and not r))
+    m11 = next((corto(t) for a, b, t, r in msgs if a == bnd and b in ctl and not r), "solicitar()")
+    m2 = next((corto(t) for a, b, t, r in reversed(msgs) if b == bnd and r), "mostrarResultado()")
     d = Diag("ps", f"CU{n}. {NOMBRE_CU[n]} (comunicación)", "Collaboration", f"com_cu{n}")
-    w("var ob = [];")
-    for i, (nom, tipo) in enumerate(parts):
-        c, r_ = celda[i]
-        x, y = 60 + (c - cmin) * COL, 80 + (r_ - rmin) * FIL
-        if tipo == "Actor":
-            w(f'ob[{i}] = elemento(ps, {js(nom)}, "Actor");')
-            d.poner(f"ob[{i}]", x + BW // 2 - 25, y - 20, 50, 90, i)
-        else:
-            w(f'ob[{i}] = elemento(ps, {js(":" + nom)}, "Object");')
-            d.poner(f"ob[{i}]", x, y, BW, BH, i)
-    abajo = 80 + (rmax - rmin) * FIL + BH + 90
-    extra = 0
-
-    def flecha(m):
-        _, _, s, t = m
-        ca, cb = celda[s], celda[t]
-        if ca[1] == cb[1]:
-            return "→" if cb[0] > ca[0] else "←"
-        if ca[0] == cb[0]:
-            return "↓" if cb[1] > ca[1] else "↑"
-        return "→" if cb[0] > ca[0] else "←"
-
-    for (a, b), ms in pares.items():
-        if a == b:
-            texto = "\n".join(f"{m[0]}: {corto(m[1])}" for m in ms)
-            x, y, bw, bh = d.pos[a]
-            conectar(f"ob[{a}]", f"ob[{a}]", "Association", texto, etiqueta=(60, -40))
+    w("var ob = {};")
+    S, Wd = 120, 90
+    ne = len(ents)
+    ymid = 100 + (ne - 1) * S / 2
+    w(f'ob["a"] = elemento(ps, {js(parts[act][0])}, "Actor");')
+    d.poner('ob["a"]', 40, ymid - 40 + Wd / 2 - 40, 50, 90, "a")
+    w(f'ob["b"] = elemento(ps, {js("IU " + (parts[bnd][0] if parts[bnd][1] == "Boundary" else "Panel web"))}, "Object", "boundary");')
+    d.poner('ob["b"]', 340, ymid, Wd, Wd, "b")
+    w(f'ob["c"] = elemento(ps, {js("Ctrl " + base)}, "Object", "control");')
+    d.poner('ob["c"]', 700, ymid, Wd, Wd, "c")
+    conectar('ob["a"]', 'ob["b"]', "Association", f"1: {m1} \u2192", etiqueta=(0, -14))
+    conectar('ob["b"]', 'ob["c"]', "Association", f"1.1: {m11} \u2192\n2: {m2} \u2190", etiqueta=(30, -22))
+    cy = ymid + Wd / 2
+    centro = (ne - 1) / 2
+    for k, e in enumerate(ents):
+        txt = next(corto(t) for a, b, t, r in msgs if b == e and not r)
+        ey = 100 + k * S
+        w(f'ob[{js(e)}] = elemento(ps, {js(parts[e][0])}, "Object", "entity");')
+        d.poner(f"ob[{js(e)}]", 1180, ey, Wd, Wd, e)
+        et = f"1.{k + 2}: {txt} \u2192"
+        dist = k - centro
+        if abs(dist) < 0.01:
+            conectar('ob["c"]', f"ob[{js(e)}]", "Association", et, etiqueta=(0, -14))
             continue
-        texto = "\n".join(f"{m[0]}: {corto(m[1])} {flecha(m)}" for m in ms)
-        ca, cb = celda[a], celda[b]
-        if (a, b) in arbol:
-            anchoet = max(len(t) for t in texto.split("\n")) * 6 + 10
-            et = derecha_de(texto) if ca[0] == cb[0] else (225 - anchoet // 2, -(13 * len(ms)) // 2 - 10)
-            conectar(f"ob[{a}]", f"ob[{b}]", "Association", texto, etiqueta=et)
-        else:
-            y = abajo + extra * 70
-            conectar(f"ob[{a}]", f"ob[{b}]", "Association", texto,
-                     ruta=[(d.cx(a) + 35, y), (d.cx(b) - 35, y)])
-            extra += 1
+        lado = -1 if dist < 0 else 1
+        rango = abs(dist) - (0.5 if ne % 2 == 0 else 1)
+        sal = cy + lado * (10 + 9 * rango)
+        lane = 820 + 22 * rango
+        conectar('ob["c"]', f"ob[{js(e)}]", "Association", et, ruta=[(lane, sal), (lane, ey + Wd / 2)],
+                 etiqueta=((1180 - lane) / 2, (ey + Wd / 2 - sal) / 2 - 12))
     d.exportar()
 
 
@@ -589,36 +564,23 @@ def arquitectura():
         w(f'nd[{js(clave)}] = {fn};')
         d.poner(f"nd[{js(clave)}]", x, y, ww, hh, clave)
 
-    nodo("srv", None, "Servidor Render", "Device", "device", 420, 30, 580, 620)
-    nodo("prx", "srv", "Proxy TLS de Render :443", "Artifact", "artifact", 460, 85, 500, 60)
-    nodo("ee", "srv", "Python 3.12 + Uvicorn", "ExecutionEnvironment", "executionEnvironment", 460, 180, 500, 440)
-    nodo("api", "ee", "api-fastapi :8000", "Artifact", "artifact", 500, 250, 420, 90)
-    nodo("ia", "ee", "inferencia-ia (ONNX, scikit-learn, YOLO)", "Artifact", "artifact", 500, 420, 420, 90)
-    nodo("ver", None, "Vercel", "Device", "device", 30, 200, 300, 260)
-    nodo("cdn", "ver", "CDN estática", "ExecutionEnvironment", "executionEnvironment", 55, 255, 250, 180)
-    nodo("spa", "cdn", "frontend-angular (dist)", "Artifact", "artifact", 80, 320, 200, 70)
-    nodo("pc", None, "PC del médico", "Device", "device", 200, 820, 330, 220)
-    nodo("nav", "pc", "Navegador web", "ExecutionEnvironment", "executionEnvironment", 225, 875, 280, 140)
-    nodo("spa2", "nav", "SPA Angular + MediaPipe", "Artifact", "artifact", 250, 935, 230, 60)
-    nodo("cel", None, "Celular del paciente", "Device", "device", 880, 820, 330, 220)
-    nodo("os", "cel", "Android / iOS", "ExecutionEnvironment", "executionEnvironment", 905, 875, 280, 140)
-    nodo("apk", "os", "app-flutter (APK / IPA) + ML Kit", "Artifact", "artifact", 930, 935, 230, 60)
-    for k, (clave, nom, art) in enumerate([("neon", "Neon", "PostgreSQL 16"), ("r2", "Cloudflare R2", "bucket de archivos"),
-                                           ("fcm", "Firebase Cloud Messaging / SMS", "notificaciones"),
-                                           ("fhir", "Servidor HL7 FHIR", "HAPI FHIR R4")]):
-        y = 50 + k * 150
-        nodo(clave, None, nom, "Node", "external", 1300, y, 280, 120)
-        nodo(clave + "a", clave, art, "Artifact", "database" if clave == "neon" else "artifact", 1330, y + 45, 220, 55)
-    for a, b, t in [("srv", "neon", "TCP :5432 (TLS)"), ("srv", "r2", "HTTPS :443 (S3)"),
-                    ("srv", "fcm", "HTTPS :443"), ("srv", "fhir", "HTTPS :443 (opcional)")]:
-        conectar(f"nd[{js(a)}]", f"nd[{js(b)}]", "CommunicationPath", t, ruta=[(1150, d.cy(b)), (1150, d.cy(b))],
-                 etiqueta=(0, -12))
-    for a, b, t, x in [("pc", "ver", "HTTPS :443", 265), ("pc", "srv", "HTTPS / WSS :443", 470),
-                       ("cel", "srv", "HTTPS / WSS :443", 950)]:
-        conectar(f"nd[{js(a)}]", f"nd[{js(b)}]", "CommunicationPath", t, ruta=[(x, 735), (x, 735)],
-                 etiqueta=derecha_de(t))
-    conectar('nd["pc"]', 'nd["cel"]', "CommunicationPath", "WebRTC SRTP/UDP (STUN/TURN :3478)",
-             ruta=[(700, 930), (700, 930)], etiqueta=(0, -12))
+    W, H = 220, 140
+    N = [("cel", "Dispositivo Móvil", 30, 40, "mobile app", "Flutter + Dart"),
+         ("inet", "Internet", 380, 40, "device", "Proveedor de internet"),
+         ("pc", "Cliente", 730, 40, "browser", "Navegador web"),
+         ("ver", "Vercel Frontend", 200, 300, "web app", "Angular 21 + TypeScript"),
+         ("srv", "Render Backend", 560, 300, "api server", "Python + FastAPI"),
+         ("neon", "Base de Datos", 900, 300, "database", "PostgreSQL + Neon.tech")]
+    for clave, nom, x, y, est, tec in N:
+        nodo(clave, None, nom, "Node", "", x, y, W, H)
+        nodo(clave + "a", clave, tec, "Component", est, x + 20, y + 45, W - 40, 75)
+    C = lambda k: f'nd[{js(k)}]'
+    conectar(C("cel"), C("inet"), "Dependency", "HTTPS / REST API", etiqueta=(0, -12))
+    conectar(C("pc"), C("inet"), "Dependency", "HTTPS", etiqueta=(0, -12))
+    conectar(C("inet"), C("ver"), "Dependency", "HTTPS", ruta=[(420, 230), (310, 230)], etiqueta=(0, -12))
+    conectar(C("inet"), C("srv"), "Dependency", "HTTPS / REST API", ruta=[(540, 230), (670, 230)], etiqueta=(0, -12))
+    conectar(C("ver"), C("srv"), "Dependency", "HTTPS / REST API", etiqueta=(0, -12))
+    conectar(C("srv"), C("neon"), "CommunicationPath", "")
     d.exportar()
 
     d = Diag("pArq", "Diagrama de paquetes por capas", "Package", "paquetes")
@@ -638,8 +600,78 @@ def arquitectura():
     d.exportar()
 
 
+def contexto():
+    w('var pCtx = paquete(raiz, "Contexto del sistema"); var ca = {}; var cc = {};')
+    d = Diag("pCtx", "Contexto del sistema - Sprint 5", "Use Case", "contexto")
+    ACT = {"Recepción": 85, "Paciente": 225, "Médico": 955, "Administrador": 1105}
+    for a in ["Usuario"] + list(ACT):
+        w(f'ca[{js(a)}] = elemento(pCtx, {js(a)}, "Actor");')
+    d.poner('ca["Usuario"]', 565, 20, 50, 90, "Usuario")
+    for a, cx in ACT.items():
+        d.poner(f"ca[{js(a)}]", cx - 25, 200, 50, 90, a)
+    UX = 590
+    for a, (bus, ent) in {"Recepción": (130, -18), "Paciente": (150, -6), "Médico": (150, 6), "Administrador": (130, 18)}.items():
+        conectar(f"ca[{js(a)}]", 'ca["Usuario"]', "Generalization", ruta=[(ACT[a], bus), (UX + ent, bus)])
+    orden = [38, 40, 41, 42, 43, 44, 45, 37, 47, 48, 46, 39]
+    CUX, CUW, CUH, Y0, S = 480, 220, 70, 360, 95
+    fy = {n: Y0 + S * i for i, n in enumerate(orden)}
+    for n in orden:
+        w(f'cc[{n}] = elemento(pCtx, {js(f"CU{n}. {NOMBRE_CU[n]}")}, "UseCase");')
+        d.poner(f"cc[{n}]", CUX, fy[n] - CUH // 2, CUW, CUH)
+    def suyos(a):
+        return sorted([n for n in orden if a in ACTORES_CU[n]], key=lambda n: fy[n])
+    # Paciente: sale por su lado derecho, carriles hacia la derecha
+    for a, lado in (("Paciente", 1), ("Médico", -1)):
+        cus = suyos(a); k = len(cus)
+        for j, n in enumerate(cus):
+            ey = 206 + j * (78 / max(1, k - 1))
+            lane = (262 + 14 * (k - 1 - j)) if lado == 1 else (918 - 14 * (k - 1 - j))
+            conectar(f"ca[{js(a)}]", f"cc[{n}]", "UseCase", ruta=[(lane, ey), (lane, fy[n] - 10)])
+    # Recepción y Administrador: salen por abajo
+    for a, lado in (("Recepción", 1), ("Administrador", -1)):
+        cus = suyos(a); k = len(cus)
+        for j, n in enumerate(cus):
+            lane = ACT[a] + 5 - 10 * j if lado == 1 else ACT[a] - 5 + 10 * j
+            conectar(f"ca[{js(a)}]", f"cc[{n}]", "UseCase", ruta=[(lane, fy[n] + 10)])
+    d.exportar()
+
+
+def componentes():
+    w('var pCmp = paquete(raiz, "Componentes y artefactos"); var cm = {};')
+    d = Diag("pCmp", "Componentes y artefactos generados", "Component", "componentes")
+    izq = ["dependencies", "models", "router", "schemas", "service"]
+    for k, nom in enumerate(izq):
+        w(f'cm[{js(nom)}] = elemento(pCmp, {js(nom + ".py")}, "Component");')
+        d.poner(f"cm[{js(nom)}]", 40, 120 + k * 96, 150, 56, nom)
+    for nom, y, h in [("Login.ts", 20, 50), ("App.ts", 100, 500), ("Pages.ts", 640, 50)]:
+        w(f'cm[{js(nom)}] = elemento(pCmp, {js(nom)}, "Component");')
+        d.poner(f"cm[{js(nom)}]", 330, y, 150, h, nom)
+    mods = [("Autenticación y seguridad (auth)", "auth"), ("Gestión y expediente médico (medical_records)", "mr"),
+            ("Gestión de espera y citas (appointments)", "ap"), ("Puentes de comunicación (communications)", "co"),
+            ("IA y asistencia médica (ai_assistant)", "ai"), ("Analítica administrativa (analytics)", "an")]
+    for k, (nom, cl) in enumerate(mods):
+        w(f'cm[{js(cl)}] = paquete(pCmp, {js(nom)}).Element;')
+        d.poner(f"cm[{js(cl)}]", 640, 105 + k * 82, 300, 66, cl)
+    w('var pBD = paquete(pCmp, "Base de Datos"); cm["bd"] = pBD.Element;')
+    d.poner('cm["bd"]', 250, 740, 420, 230, "bd")
+    for nom, x, y in [("<<Scripts>>", 280, 800), ("PostgreSQL Neon", 490, 800), ("Usuario", 280, 890)]:
+        w(f'cm[{js(nom)}] = elemento(pBD, {js(nom)}, "Component");')
+        d.poner(f"cm[{js(nom)}]", x, y, 150, 50, nom)
+    for k, nom in enumerate(izq):
+        conectar(f'cm["App.ts"]', f"cm[{js(nom)}]", "Dependency")
+    for k, (_, cl) in enumerate(mods):
+        yy = 105 + k * 82 + 42
+        conectar(f'cm["App.ts"]', f"cm[{js(cl)}]", "Dependency", ruta=[(560, yy), (560, yy)])
+    conectar('cm["Login.ts"]', 'cm["App.ts"]', "Dependency")
+    conectar('cm["App.ts"]', 'cm["Pages.ts"]', "Dependency")
+    conectar('cm["Pages.ts"]', 'cm["bd"]', "Dependency")
+    conectar('cm["PostgreSQL Neon"]', 'cm["<<Scripts>>"]', "Dependency")
+    conectar('cm["Usuario"]', 'cm["<<Scripts>>"]', "Dependency")
+    d.exportar()
+
+
 def generar():
-    for f in (casos_de_uso, paquetes_cu, secuencias, estados, datos, navegacion, arquitectura):
+    for f in (contexto, componentes, casos_de_uso, paquetes_cu, secuencias, estados, datos, navegacion, arquitectura):
         if not SOLO or f.__name__ in SOLO:
             f()
     w('r.CloseFile(); r.Exit(); WScript.Echo(exportados.join("\\n"));')

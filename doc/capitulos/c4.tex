@@ -21,7 +21,7 @@
 \definecolor{c4externo}{HTML}{8C8496}
 \newcommand{\cfour}[3]{\textbf{#1}\\[-1pt]{\tiny[#2]}\\[2pt]{\tiny #3}}
 
-\paragraph{Nivel 1: El diagrama de contexto del sistema}\mbox{}\par
+\paragraph*{Nivel 1: El diagrama de contexto del sistema}\mbox{}\par
 
 \begin{figure}[H]
 \centering
@@ -48,7 +48,7 @@
 \caption{C4 nivel 1: contexto del sistema}
 \end{figure}
 
-\paragraph{Nivel 2: El diagrama del contenedor}\mbox{}\par
+\paragraph*{Nivel 2: El diagrama del contenedor}\mbox{}\par
 
 \begin{figure}[H]
 \centering
@@ -62,14 +62,14 @@
 \node[contenedor, right=1.2cm of api] (ia) {\cfour{Servicio de inferencia IA}{Python, ONNX, scikit-learn, YOLO}{Rostros, rPPG, piel, tos, pastillas, inasistencia.}};
 \node[contenedor, left=1.2cm of api] (job) {\cfour{Tareas programadas}{APScheduler}{Riesgo de inasistencia y detección de brotes.}};
 \node[bd, below=1.5cm of api] (db) {\textbf{Base de datos}\\{\tiny[PostgreSQL, Neon]}\\{\tiny Datos clínicos por entidad.}};
-\node[externo, right=1.2cm of db] (r2) {\cfour{Almacenamiento R2}{Sistema externo}{Archivos binarios.}};
-\node[externo, left=1.2cm of db] (fhir) {\cfour{Servidor FHIR}{Sistema externo}{Intercambio HL7.}};
+\node[externo, right=2.2cm of db] (r2) {\cfour{Almacenamiento R2}{Sistema externo}{Archivos binarios.}};
+\node[externo, left=2.2cm of db] (fhir) {\cfour{Servidor FHIR}{Sistema externo}{Intercambio HL7.}};
 \begin{scope}[on background layer]
-\node[limite, fit=(movil)(web)(api)(ia)(job)(db)] (lim) {};
+\node[limite, fit=(movil)(web)(api)(ia)(job)(db)(fhir)(r2), inner ysep=0.9cm] (lim) {};
 \end{scope}
-\node[etiq] at (lim.north west) {Plataforma de Telemedicina [Sistema de software]};
-\draw[rel] (pac.south) -- node[left]{Usa} (movil.north);
-\draw[rel] (med.south) -- node[right]{Usa} (web.north);
+\node[etiq, anchor=south west] at ($(lim.south west)+(0.15,0.1)$) {Plataforma de Telemedicina [Sistema de software]};
+\draw[rel] (pac.south) -- node[pos=0.3,left]{Usa} (movil.north);
+\draw[rel] (med.south) -- node[pos=0.3,right]{Usa} (web.north);
 \draw[rel] (movil.south) -- ++(0,-0.5) -| node[pos=0.3,above]{REST / WSS :443} ($(api.north)+(-1,0)$);
 \draw[rel] (web.south) -- ++(0,-0.5) -| node[pos=0.3,above]{REST / WSS :443} ($(api.north)+(1,0)$);
 \draw[rel, <->] (movil.east) -- node[above]{WebRTC (SRTP/UDP)} (web.west);
@@ -82,7 +82,7 @@
 \caption{C4 nivel 2: contenedores}
 \end{figure}
 
-\paragraph{Nivel 3: El diagrama de componentes}\mbox{}\par
+\paragraph*{Nivel 3: El diagrama de componentes}\mbox{}\par
 
 \begin{figure}[H]
 \centering
@@ -114,7 +114,7 @@
 \caption{C4 nivel 3: componentes del backend}
 \end{figure}
 
-\paragraph{Nivel 4: Diagrama de Código}\mbox{}\par
+\paragraph*{Nivel 4: Diagrama de Código}\mbox{}\par
 
 \begin{figure}[H]
 \centering
@@ -125,13 +125,13 @@
   node distance=1.2cm and 1.4cm]
 \node[clase] (router) {\textbf{\centering ConsentimientoRouter}\nodepart{second}\texttt{prefix = /consentimientos}\nodepart{third}\texttt{+ firmar(dto)}\\\texttt{+ listar\_paciente(id)}\\\texttt{+ revocar(id, motivo)}\\\texttt{+ vigente(id\_paciente)}};
 \node[clase, right=of router] (serv) {\textbf{ConsentimientoService}\nodepart{second}\texttt{- session: Session}\\\texttt{- auditoria: AuditService}\nodepart{third}\texttt{+ firmar(...): Consentimiento}\\\texttt{+ revocar(...)}\\\texttt{+ exigir\_vigente(...)}\\\texttt{- sellar(contenido, firma): str}};
-\node[clase, below=of router] (schema) {\textbf{FirmaConsentimientoIn}\nodepart{second}\texttt{id\_plantilla: int}\\\texttt{firma\_png: str}\\\texttt{biometria\_ok: bool}\\\texttt{dispositivo: str}\nodepart{third}\texttt{<<Pydantic>>}};
-\node[clase, below=of serv] (model) {\textbf{Consentimiento}\nodepart{second}\texttt{id, id\_clinica, id\_paciente}\\\texttt{version, estado, sello\_sha256}\\\texttt{firmado\_en, revocado\_en}\nodepart{third}\texttt{<<SQLAlchemy>>}};
-\node[clase, right=of serv] (tele) {\textbf{TeleconsultaService}\nodepart{second}\texttt{(CU14, existente)}\nodepart{third}\texttt{+ crear\_sesion(...)}};
-\draw[-{Stealth}] (router) -- node[above, font=\tiny]{usa} (serv);
-\draw[-{Stealth}, dashed] (router) -- node[left, font=\tiny]{valida} (schema);
-\draw[-{Stealth}] (serv) -- node[right, font=\tiny]{persiste} (model);
-\draw[-{Stealth}, dashed] (tele) -- node[above, font=\tiny]{exigir\_vigente()} (serv);
+\node[clase, below=of router] (schema) {{\centering\texttt{<<Pydantic>>}\\}\textbf{FirmaConsentimientoIn}\nodepart{second}\texttt{id\_plantilla: int}\\\texttt{firma\_png: str}\\\texttt{biometria\_ok: bool}\\\texttt{dispositivo: str}\nodepart{third}\mbox{}};
+\node[clase, below=of serv] (model) {{\centering\texttt{<<SQLAlchemy>>}\\}\textbf{Consentimiento}\nodepart{second}\texttt{id, id\_clinica, id\_paciente}\\\texttt{version, estado, sello\_sha256}\\\texttt{firmado\_en, revocado\_en}\nodepart{third}\texttt{+ esta\_vigente(): bool}};
+\node[clase, right=of serv] (tele) {\textbf{TeleconsultaService}\nodepart{second}\texttt{- session: Session}\nodepart{third}\texttt{+ crear\_sesion(...)}};
+\draw[-{Stealth}, dashed] (router) -- node[above, font=\tiny]{<<use>>} (serv);
+\draw[-{Stealth}, dashed] (router) -- node[left, font=\tiny]{<<use>>} (schema);
+\draw[-{Stealth}] (serv) -- node[right, font=\tiny]{1 \quad gestiona \quad 0..*} (model);
+\draw[-{Stealth}, dashed] (tele) -- node[above, font=\tiny]{<<use>>} (serv);
 \end{tikzpicture}}
 \caption{C4 nivel 4: código del componente de consentimientos}
 \end{figure}

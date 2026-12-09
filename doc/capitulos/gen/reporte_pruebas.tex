@@ -6,7 +6,7 @@
 \textbf{Precondiciones} & 1) El administrador publicó la plantilla vigente. \newline 2) El paciente tiene sesión iniciada en la app móvil. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Publica una nueva versión de la plantilla & Guarda la versión 1 y la marca vigente & La plantilla queda disponible & Aprobado \\ \hline
 2 & Abre el consentimiento en el móvil & Muestra el texto completo y el recuadro de firma & El paciente lee antes de firmar & Aprobado \\ \hline
 3 & Firma sin confirmación biométrica & Responde 422 & No se registra la firma & Aprobado \\ \hline
@@ -36,7 +36,7 @@
 \textbf{Precondiciones} & 1) El paciente tiene una cita en la entidad. \newline 2) El paciente tiene consentimiento vigente (CU37). \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Ingresa a la sala sin consentimiento & Responde 403 con el motivo & Se indica firmar el consentimiento & Aprobado \\ \hline
 2 & Ingresa con el micrófono bloqueado & Responde 422 con el resultado por dispositivo & Muestra micrófono ERROR & Aprobado \\ \hline
 3 & Ingresa con dispositivos correctos & Responde 201 y estado EN\_ESPERA & El paciente queda en la sala & Aprobado \\ \hline
@@ -65,7 +65,7 @@
 \textbf{Precondiciones} & 1) El paciente tiene perfil en la entidad. \newline 2) La app tiene permiso de cámara. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Fotografía el carnet & Detecta un rostro y calcula su vector & Habilita la selfie & Aprobado \\ \hline
 2 & Selfie sin parpadear & Rechaza la prueba de vida & Pide parpadear o sonreír & Aprobado \\ \hline
 3 & Envía vectores distintos tres veces & Similitud baja; al tercer intento EN\_REVISION & Pasa a revisión manual & Aprobado \\ \hline
@@ -91,7 +91,7 @@
 \textbf{Precondiciones} & 1) Teleconsulta en curso. \newline 2) Rostro del paciente visible con buena luz. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Pulsa Medir signos & Muestra la cuenta regresiva de 20 s & Se capturan muestras RGB de la frente & Aprobado \\ \hline
 2 & Termina la medición & El servidor aplica POS, filtro y FFT & FC 72 lpm, calidad 0,98 & Aprobado \\ \hline
 3 & Señal de baja calidad & registrado = false & Pide mejorar la luz y repetir & Aprobado \\ \hline
@@ -114,7 +114,7 @@
 \textbf{Precondiciones} & 1) Teleconsulta en curso. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Dibuja sobre el video & Muestra el trazo en rojo & Se marca la zona & Aprobado \\ \hline
 2 & Pulsa Capturar y guardar & Responde 201 & La captura queda en la consulta & Aprobado \\ \hline
 3 & Un paciente intenta guardar & Responde 403 & Acceso denegado & Aprobado \\ \hline
@@ -136,7 +136,7 @@
 \textbf{Precondiciones} & 1) El paciente tiene sesión iniciada en la app. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Elige HOMBRO y selecciona fotogramas & Calcula el ángulo en cada fotograma & Obtiene la serie de ángulos & Aprobado \\ \hline
 2 & Envía una serie con un pico de ruido & Usa el percentil 95 & Descarta el pico (135° en lugar de 199°) & Aprobado \\ \hline
 3 & El médico consulta la evolución & Lista fecha, articulación y ángulo & Ve 135° y 150° & Aprobado \\ \hline
@@ -160,7 +160,7 @@
 \textbf{Precondiciones} & 1) El paciente tiene sesión iniciada. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Envía «herida con pus, fiebre y sangrado» & Prioridad ALTA, plazo 4 h & Encabeza la bandeja & Aprobado \\ \hline
 2 & Envía «herida que supura y está hinchada» & Prioridad MEDIA, plazo 24 h & Aviso con el plazo & Aprobado \\ \hline
 3 & Envía «control de una cicatriz leve» & Prioridad BAJA, plazo 72 h & Queda al final & Aprobado \\ \hline
@@ -185,7 +185,7 @@
 \textbf{Precondiciones} & 1) Permiso de micrófono concedido. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Graba solo silencio & Clase SIN\_TOS & Pide grabar de nuevo & Aprobado \\ \hline
 2 & Graba tres episodios de tos & Detecta 3 episodios, clase SECA & Muestra el resultado y el aviso & Aprobado \\ \hline
 3 & El médico consulta el historial & Lista clase, confianza y episodios & Ve el análisis & Aprobado \\ \hline
@@ -209,7 +209,7 @@
 \textbf{Precondiciones} & 1) El paciente tiene un tratamiento activo. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Muestra paracetamol (confianza 0,91) & Tipo VERIFICADA & Toma registrada & Aprobado \\ \hline
 2 & Muestra ibuprofeno & Tipo ALERTA & Avisa que no coincide & Aprobado \\ \hline
 3 & Reconocimiento con confianza 0,2 & Responde 422 & Pide acercar o registrar manualmente & Aprobado \\ \hline
@@ -232,7 +232,7 @@
 \textbf{Precondiciones} & 1) Existen citas programadas para mañana. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Pulsa Calcular & Calcula la probabilidad de cada cita & Lista ordenada de mayor a menor riesgo & Aprobado \\ \hline
 2 & Revisa la cita \#3 & 84 \%, nivel ALTO & Sin confirmar, temprano y con 46 días de anticipación & Aprobado \\ \hline
 3 & Pulsa Recordatorio & Acción RECORDATORIO y auditoría & Queda registrada & Aprobado \\ \hline
@@ -255,7 +255,7 @@
 \textbf{Precondiciones} & 1) La HCE registra diagnósticos con código CIE-10. \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Pulsa Analizar semana actual & Calcula media + 2 desviaciones de 8 semanas & Umbral por código & Aprobado \\ \hline
 2 & A09 con 14 casos (umbral 3) & Genera alerta ACTIVA & Aparece en la lista & Aprobado \\ \hline
 3 & J06 con 5 casos (umbral 4) & Genera alerta ACTIVA & Aparece en la lista & Aprobado \\ \hline
@@ -278,7 +278,7 @@
 \textbf{Precondiciones} & 1) El paciente tiene consentimiento vigente para compartir datos (CU37). \\ \hline
 \end{tabularx}\par\medskip
 \begin{longtable}{|p{0.9cm}|p{3.4cm}|p{3.6cm}|p{3.6cm}|p{1.7cm}|}\hline
-\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
+\rowcolor{grisc}\textbf{Paso} & \textbf{Acción del usuario} & \textbf{Respuesta del sistema} & \textbf{Resultado esperado} & \textbf{Estado} \\ \hline\endhead
 1 & Exporta sin consentimiento de datos & Responde 403 & No se exporta & Aprobado \\ \hline
 2 & Exporta con consentimiento & Bundle con Patient y Observation (LOINC 8867-4) & 3 recursos validados & Aprobado \\ \hline
 3 & Exporta un paciente de otra entidad & Responde 404 & Aislamiento por entidad & Aprobado \\ \hline

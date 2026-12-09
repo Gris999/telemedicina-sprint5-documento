@@ -41,6 +41,6 @@ for cu, (u, pasos, nota) in T.TIEMPO.items():
     s.append(rf"\draw[very thick, red!60!black] ({xf:.2f},{0.25 + (n - 1) * H / n:.2f}) -- ({xf:.2f},0);")
     s.append(rf"\draw[thick, -{{Stealth[length=3mm]}}] ({x0:.2f},0) -- ({xf + 0.6:.2f},0) node[below right] {{{u}}};")
     s.append(rf"\end{{tikzpicture}}}}\caption{{Diagrama de tiempo CU{cu}: {esc(NOM[cu])}}}\end{{figure}}")
-    out.append(rf"\paragraph{{CU{cu}. {esc(NOM[cu])}}}\mbox{{}}\par" + "\n" + "\n".join(s) + "\n")
+    out.append(rf"\paragraph*{{CU{cu}. {esc(NOM[cu])}}}\mbox{{}}\par" + "\n" + "\n".join(s) + "\n")
 open(os.path.join(os.path.dirname(__file__), "..", "capitulos", "gen", "uml_tiempo.tex"), "w").write("\n".join(out))
 print("ok")

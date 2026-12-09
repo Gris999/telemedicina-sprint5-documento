@@ -1,20 +1,8 @@
 \prelim{Conclusiones}
-\begin{itemize}
-\item Se diseñó un sprint individual que amplía la plataforma de telemedicina con 12 casos de uso nuevos, sin repetir los del grupo ni los de los demás compañeros del repechaje.
-\item La teleconsulta gana seguridad jurídica y de identidad (consentimiento firmado con biometría y verificación facial con prueba de vida).
-\item El médico puede explorar a distancia: signos vitales por cámara (rPPG), anotaciones sobre el video y medición de la movilidad articular.
-\item La IA apoya, pero no reemplaza, el criterio médico: piel, tos y pastillas dan resultados orientativos (RNF-19).
-\item La gestión mejora con la predicción de inasistencias, la vigilancia epidemiológica y la interoperabilidad HL7 FHIR R4.
-\item El modelado en UML 2.5 con Enterprise Architect y el modelo C4 en \LaTeX{} dan una base clara para la implementación.
-\end{itemize}
+El Sprint 5 amplió la plataforma de telemedicina con doce casos de uso nuevos (CU37 al CU48), implementados de punta a punta en el backend, la aplicación web y la aplicación móvil. La teleconsulta ganó seguridad jurídica y de identidad con el consentimiento firmado y la verificación biométrica; el médico puede explorar a distancia con la medición de signos vitales por cámara, las anotaciones sobre el video y la medición de la movilidad articular; y la gestión mejoró con la predicción de inasistencias, la vigilancia epidemiológica y el intercambio de historias clínicas con HL7 FHIR R4. Los modelos de inteligencia artificial apoyan el criterio médico sin reemplazarlo, y el modelado en UML 2.5 y C4, junto con la metodología Scrum, permitió planificar, construir y entregar el incremento a tiempo.
 
 \prelim{Recomendación}
-\begin{itemize}
-\item Validar los modelos de IA con datos locales y con supervisión médica antes de usarlos con pacientes.
-\item Calibrar la medición rPPG con un oxímetro en distintas condiciones de luz y tonos de piel.
-\item Conectar la exportación FHIR con un servidor real de otra institución una vez exista un convenio.
-\item Revisar el cumplimiento de protección de datos personales en el tratamiento de las imágenes biométricas.
-\end{itemize}
+Se recomienda validar los modelos de inteligencia artificial con datos locales y bajo supervisión médica antes de usarlos con pacientes, calibrar la medición de signos vitales por cámara con un oxímetro en distintas condiciones de luz y tonos de piel, conectar la exportación HL7 FHIR con el servidor de otra institución cuando exista un convenio y revisar el cumplimiento de la normativa de protección de datos personales en el tratamiento de las imágenes biométricas.
 
 \prelim{Bibliografía}
 \subsection*{a. Libros/literatura papel/digital}\addcontentsline{toc}{section}{a. Libros y literatura}
@@ -36,8 +24,45 @@
 
 \prelim{Anexos}
 \subsection*{a. Documentación impresa/digital complementaria (de casos de estudio)}
-\begin{itemize}
-\item Modelo de Enterprise Architect: \texttt{doc/diagramas/modelo-sprint5.qea}.
-\item Scripts que generan los diagramas y las tablas: \texttt{doc/tools/}.
-\end{itemize}
+\subsubsection*{Caso 1}
+\textbf{MediQuo}
 
+\textbf{Objetivo}
+
+La plataforma permite gestionar consultas médicas, citas online, historial médico, recetas electrónicas, prescripción de pruebas y seguimiento de pacientes, centralizando la atención sanitaria en un entorno digital. Además, cuenta con herramientas destinadas a profesionales de la salud, clínicas, hospitales, aseguradoras y empresas.
+
+\textbf{Módulos principales}
+\begin{itemize}[nosep]\item Módulo de gestión de pacientes\item Módulo de consultas médicas virtuales y comunicación médica\item Módulo de gestión de profesionales y especialidades\item Módulo de gestión de citas y agenda médica\item Módulo de historial clínico e informes médicos\item Módulo de recetas médicas y prescripciones\item Módulo de seguimiento y atención continua\item Módulo de inteligencia artificial\item Módulo de seguridad y gestión de acceso\item Módulo de pagos y facturación\end{itemize}
+
+\textbf{Url:} \url{https://mediquo.com/}
+
+\begin{figure}[H]\centering\includegraphics[width=0.9\textwidth]{img/casos/mediquo.png}\caption{Caso 1: MediQuo}\end{figure}
+
+\subsubsection*{Caso 2}
+\textbf{OpenEMR (Telehealth Platform)}
+
+\textbf{Objetivo}
+
+OpenEMR proporciona una plataforma integral y modular de telemedicina, salud digital y expediente clínico electrónico (EHR) de código abierto. Permite conectar a pacientes con profesionales de la salud mediante entornos interactivos de videoconsulta, chat, portal del paciente y gestión clínica centralizada. La plataforma está orientada tanto a consultorios independientes como a grandes centros de salud, garantizando la interoperabilidad de datos clínicos y la gestión completa del ciclo de atención virtual y presencial.
+
+\textbf{Url:} \url{https://www.open-emr.org/}
+
+\begin{figure}[H]\centering\includegraphics[width=0.9\textwidth]{img/casos/openemr.png}\caption{Caso 2: OpenEMR (Telehealth Platform)}\end{figure}
+
+\subsubsection*{Caso 3}
+\textbf{Doctoralia / Docplanner}
+
+\textbf{Objetivo}
+
+Doctoralia (parte del grupo Docplanner) es una plataforma marketplace y software de gestión médica (SaaS) que conecta a pacientes con profesionales de la salud y centros médicos. Combina la búsqueda, reserva de citas presenciales y virtuales con herramientas de telemedicina (videoconsulta, chat y receta electrónica), ofreciendo al mismo tiempo un sistema de gestión de la reputación médica y de la agenda para clínicas y consultorios privados.
+
+\textbf{Url:} \url{https://www.doctoralia.es/}
+
+\begin{figure}[H]\centering\includegraphics[width=0.9\textwidth]{img/casos/doctoralia.png}\caption{Caso 3: Doctoralia / Docplanner}\end{figure}
+
+\subsection*{b. Códigos QR y enlaces}
+\begin{table}[H]\centering
+\begin{tabular}{|p{5cm}|p{5cm}|}\hline
+\rowcolor{grisc}\textbf{Aplicación web} & \textbf{Aplicación móvil (APK)} \\ \hline
+\rule{0pt}{4.5cm} \centering\fbox{\parbox[c][4cm][c]{4cm}{\centering QR pendiente}} & \centering\fbox{\parbox[c][4cm][c]{4cm}{\centering QR pendiente}} \tabularnewline \hline
+\end{tabular}\end{table}
