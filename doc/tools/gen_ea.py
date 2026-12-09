@@ -435,10 +435,9 @@ def estados():
             pos[e] = (col, fila)
             ocup.add((col, fila))
         if n == 45:
-            r = pos["dec_Reconociendo"][1]
-            ocup -= {pos["Alerta"], pos["Registro manual"]}
-            pos["Alerta"], pos["Registro manual"] = (1, r + 1), (2, r)
-            ocup |= {(1, r + 1), (2, r)}
+            pos = {"inicio": (1, 0), "Dosis pendiente": (1, 1), "Reconociendo": (1, 2), "dec_Reconociendo": (1, 3),
+                   "Toma verificada": (1, 4), "Alerta": (0, 3), "Registro manual": (2, 3)}
+            ocup = set(pos.values())
         finales = [a for a, b, _ in aristas if b == "fin"]
         XC = {0: 300, 1: 700, 2: 1080}
         w(f'var pe = paquete(pEst, {js(f"CU{n}")});')
@@ -466,8 +465,6 @@ def estados():
             c, f = pos[a]
             libre = not any(c2 == c and f2 > f for c2, f2 in pos.values())
             ff = f + 1 if libre else ymax + 1
-            if n == 45 and a == "Registro manual":
-                ff = f - 1
             while (c, ff) in ocup:
                 ff += 1
             ocup.add((c, ff))
@@ -488,8 +485,8 @@ def estados():
                 conectar(src, dst, "StateFlow", ev, etiqueta=derecha_de(ev) if ev else None)
             elif fa == fb and libre_h:
                 conectar(src, dst, "StateFlow", ev)
-            elif ca == cb and fb == fa - 1:
-                conectar(src, dst, "StateFlow", ev)
+            elif ca != cb and fb < fa and not any(c2 == ca and fb <= f2 < fa for c2, f2 in pos.values()):
+                conectar(src, dst, "StateFlow", ev, ruta=[(XC[ca], d.cy(b))], etiqueta=(-60, 0) if ev else None)
             elif ca != cb and fb > fa and not any(
                     (c2 == ca and fa < f2 <= fb) or (f2 == fb and min(ca, cb) < c2 < max(ca, cb))
                     for c2, f2 in pos.values()):
