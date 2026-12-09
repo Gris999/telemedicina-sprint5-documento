@@ -217,22 +217,62 @@ def casos_de_uso():
 
 
 # ====================================================================== paquetes y casos de uso (3.9)
+PAQ_GRUPO = [
+    ("auth", "Autenticacion y Seguridad", [
+        "CU01. Inicio de sesion de Usuario", "CU02. Gestionar usuarios del sistema", "CU26. Administrar roles y permisos",
+        "CU21. Consultar y Exportar Bitácora de Auditoría Clínica", "CU23. Recuperar Acceso", "CU24. Cierre de sesion de Usuario",
+        39]),
+    ("medical_records", "Registros Medicos", [
+        "CU03. Gestionar Perfil y Expediente de Pacientes", "CU09. Gestionar Fichas", "CU10. Emitir Solicitudes de Exámenes de Laboratorio",
+        "CU11. Cargar, Sincronizar e Integrar Resultados de Laboratorio", "CU12. Consultar Documentos Clínicos y Exámenes",
+        "CU16. Emitir y Validar Recetas Médicas Digitales", "CU17. Gestionar y Monitorear Tratamientos Médicos",
+        "CU28. Gestionar Historia Clínica Electrónica (HCE) Dinámica", 37, 42, 44, 45, 48]),
+    ("appointments", "Citas y Agenda", [
+        "CU04. Gestionar Perfil Profesional de Médicos y Especialistas", "CU05. Gestionar Agenda Médica",
+        "CU06. Buscar Especialistas y Disponibilidad", "CU07. Inscribirse y Reasignar Turnos en Lista de Espera",
+        "CU08. Consultar y Actualizar Tiempos de Espera (Live Queue)", "CU25. Gestionar consulta médica",
+        "CU29. Registrar y vincular médico a la entidad", 38, 46]),
+    ("communications", "Comunicaciones", [
+        "CU14. Ejecutar Teleconsulta Médica Remota (WebRTC)", "CU15. Interactuar por Chat y Mensajería Segura",
+        "CU20. Recibir Notificaciones y Recordatorios Multicanal", 40, 41]),
+    ("ai_assistant", "Asistente Inteligente", [
+        "CU13. Realizar Triaje Preliminar Asistido por Inteligencia Artificial",
+        "CU18. Recibir Asistencia Inteligente de Tratamiento", 43]),
+    ("analytics", "Reportes y Analitica", [
+        "CU22. Generar Reportes Clínicos y Administrativos", "CU27. Exportar documentos medicos y administrativos", 47]),
+]
+
+
 def paquetes_cu():
     w('var pPK = paquete(raiz, "Paquetes y casos de uso"); var pk = {}; var uk = {};')
-    for p, nombre in D.PAQUETES.items():
-        cus = [n for n in NOMBRE_CU if PAQ_CU[n] == p]
-        d = Diag("pPK", f"{nombre} ({p})", "Package", f"pkg_{p.lower()}")
-        FILA, Y0 = 150, 60
-        alto = FILA * (len(cus) - 1) + 120
-        w(f'pk[{js(p)}] = paquete(pPK, {js(f"{nombre} ({p})")});')
-        d.poner(f'pk[{js(p)}].Element', 40, Y0, 330, alto, p)
-        for i, n in enumerate(cus):
-            w(f'uk[{n}] = elemento(pPK, {js(f"CU{n}. {NOMBRE_CU[n]}")}, "UseCase");')
-            y = Y0 + 60 + FILA * i
-            d.poner(f"uk[{n}]", 620, y - 45, 220, 90, n)
-            conectar(f"uk[{n}]", f'pk[{js(p)}].Element', "Realisation", "", "trace",
-                     ruta=[(500, y)], etiqueta=(0, -12))
+    for clave, titulo, lista in PAQ_GRUPO:
+        nombres = [x if isinstance(x, str) else f"CU{x}. {NOMBRE_CU[x]}" for x in lista]
+        n = len(nombres)
+        S, Y0, UX, UW, UH = 92, 60, 680, 220, 80
+        ys = [Y0 + 40 + S * i for i in range(n)]
+        c = (ys[0] + ys[-1]) / 2
+        FW, FH = 300, max(170, 14 * n + 40)
+        ftop, fx = c - FH / 2 + 15, 40
+        d = Diag("pPK", f"{titulo} ({clave})", "Package", f"pkg_{clave}")
+        w(f'pk[{js(clave)}] = paquete(pPK, {js(f"{titulo.lower()} ({clave})")});')
+        d.poner(f'pk[{js(clave)}].Element', fx, ftop - 15, FW, FH, clave)
+        borde_y0, borde_y1 = ftop + 15, ftop - 15 + FH - 15
+        for i, nom in enumerate(nombres):
+            w(f'uk[{js(nom)}] = elemento(pPK, {js(nom)}, "UseCase");')
+            d.poner(f'uk[{js(nom)}]', UX, ys[i] - UH / 2, UW, UH, nom)
+            e = borde_y0 + (borde_y1 - borde_y0) * (i / max(n - 1, 1))
+            arriba = ys[i] < c
+            k = i if arriba else n - 1 - i
+            lane = 400 + 18 * k
+            if abs(ys[i] - e) < 2:
+                ruta, et = None, (110, -10)
+            else:
+                ruta, et = [(lane, ys[i]), (lane, e)], ((UX - lane) / 2, (ys[i] - e) / 2 - 10)
+            cn = conectar(f'uk[{js(nom)}]', f'pk[{js(clave)}].Element', "Realisation", "", "trace", ruta=ruta)
+            w(f'GEO[{cn}.ConnectorID] = "SX=0;SY=0;EX=0;EY=0;$LLB=;LLT=;LMT=CX=50:CY=13:OX={int(et[0])}:OY={int(et[1])}:'
+              f'HDN=0:BLD=0:ITA=0:UND=0:CLR=-1:ALN=0:DIR=0:ROT=0;LMB=;LRT=;LRB=;IRHS=;ILHS=;";')
         d.exportar()
+
 
 # ====================================================================== secuencia y comunicación
 def secuencias():
