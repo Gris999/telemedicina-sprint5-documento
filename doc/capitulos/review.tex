@@ -1,53 +1,50 @@
 \section{Sprint Review}
-Revisión del incremento con el docente (Product Owner académico) el 9 de diciembre de 2026.
 
-\begin{longtable}{|p{1.6cm}|p{5.6cm}|p{2.3cm}|p{4.5cm}|}
-\caption{Sprint Review del Sprint 5}\\ \hline
-\rowcolor{teal!15}\textbf{Paquete} & \textbf{Casos de uso} & \textbf{Estado} & \textbf{Observación}\\ \hline\endfirsthead
-\hline\rowcolor{teal!15}\textbf{Paquete} & \textbf{Casos de uso} & \textbf{Estado} & \textbf{Observación}\\ \hline\endhead
-P1 & CU37 Consentimientos, CU38 Sala de espera, CU39 Identidad biométrica & Diseñado & Modelo C4, secuencia, estados y clases completos. \\ \hline
-P2 & CU40 Signos por rPPG, CU41 Telestración, CU42 Movilidad articular & Diseñado & Requiere calibrar con oxímetro y goniómetro. \\ \hline
-P3 & CU43 Consulta asíncrona + piel, CU44 Tos, CU45 Pastillas & Diseñado & Resultados de IA solo orientativos (RNF-19). \\ \hline
-P4 & CU46 Inasistencia, CU47 Epidemiología, CU48 HL7 FHIR & Diseñado & Reutiliza CU07, CU20 y CU28. \\ \hline
+{\small
+\begin{longtable}{|p{2.6cm}|p{2.6cm}|p{5cm}|p{2.2cm}|p{1.6cm}|}
+\hline
+\multicolumn{5}{|l|}{\textbf{Sprint Review - Sprint 5}} \\ \hline
+\multicolumn{5}{|l|}{\textbf{Fecha: 03/12 - 09/12} \quad \textbf{Duración: 1 Semana}} \\ \hline
+\multicolumn{5}{|l|}{\textbf{Participantes:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\textbf{Caso de Uso} & \textbf{Funcionalidades Entregadas} & \textbf{Descripción} & \textbf{Feedback del Product Owner} & \textbf{Estado} \\ \hline
+\endfirsthead
+\hline
+\textbf{Caso de Uso} & \textbf{Funcionalidades Entregadas} & \textbf{Descripción} & \textbf{Feedback del Product Owner} & \textbf{Estado} \\ \hline
+\endhead
+\textbf{CU37. Gestionar consentimientos informados} & & Permite al paciente leer, firmar con trazo manuscrito y confirmar con la biometría del dispositivo el consentimiento informado de teleconsulta y de tratamiento de datos. Guarda la versión aceptada, la fecha, el dispositivo y un sello SHA-256; permite revocarlo y bloquea el ingreso a la teleconsulta (CU14) si no existe un consentimiento vigente. & & Pendiente \\ \hline
+\textbf{CU38. Ingresar a sala de espera virtual y probar dispositivos} & & Antes de la teleconsulta verifica cámara, micrófono y calidad de la conexión del paciente, lo ubica en una sala de espera virtual en tiempo real y permite al médico admitirlo a la videollamada. & & Pendiente \\ \hline
+\textbf{CU39. Verificar identidad del paciente con biometría} & & Compara una selfie con la fotografía del documento de identidad mediante reconocimiento facial, con prueba de vida (parpadeo o giro), y registra el resultado de la verificación en el perfil del paciente. & & Pendiente \\ \hline
+\textbf{CU40. Medir signos vitales con la cámara} & & Durante la teleconsulta estima la frecuencia cardiaca y respiratoria del paciente a partir del video de su rostro mediante fotopletismografía remota (rPPG) y registra la medición en la consulta. & & Pendiente \\ \hline
+\textbf{CU41. Anotar sobre el video de la teleconsulta} & & Permite al médico congelar un fotograma y dibujar o señalar sobre el video del paciente en tiempo real mediante el canal de datos de WebRTC, guardando la captura anotada como evidencia en la ficha médica (CU09). & & Pendiente \\ \hline
+\textbf{CU42. Medir la movilidad articular por visión computacional} & & Detecta los puntos del cuerpo mediante estimación de pose y calcula los ángulos de movilidad de hombro, codo, rodilla, cadera o cuello, registrando la medición y su evolución en la HCE (CU28). & & Pendiente \\ \hline
+\textbf{CU43. Gestionar teleconsulta asíncrona con priorización por IA} & & Permite al paciente enviar fotografías y una descripción de su problema sin videollamada. Un modelo de clasificación de lesiones de piel asigna una prioridad orientativa y el médico responde dentro de un plazo máximo definido. & & Pendiente \\ \hline
+\textbf{CU44. Analizar la tos por audio} & & Graba la tos del paciente, extrae sus características acústicas (MFCC) y un clasificador entrenado con datos públicos estima si el patrón es preocupante, dejando el resultado como apoyo para el médico. & & Pendiente \\ \hline
+\textbf{CU45. Verificar la toma de medicamentos con la cámara} & & Reconoce el medicamento mostrado a la cámara mediante un modelo de detección de objetos, lo compara con el tratamiento vigente (CU17) y registra la dosis como tomada o alerta si no coincide. & & Pendiente \\ \hline
+\textbf{CU46. Predecir inasistencias y reasignar turnos} & & Calcula el riesgo de inasistencia de cada cita según el historial, la anticipación, el horario y la confirmación del paciente; refuerza el recordatorio (CU20) y ofrece el turno a la lista de espera (CU07) si el paciente no confirma. & & Pendiente \\ \hline
+\textbf{CU47. Gestionar vigilancia epidemiológica} & & Agrupa los diagnósticos CIE por semana, detecta aumentos por encima del comportamiento esperado y genera alertas y un panel de casos para la entidad de salud. & & Pendiente \\ \hline
+\textbf{CU48. Intercambiar historias clínicas con HL7 FHIR} & & Exporta e importa la información clínica del paciente (Patient, Encounter, Condition, Observation, MedicationRequest) en el estándar HL7 FHIR R4, respetando el aislamiento por entidad y el consentimiento del paciente. & & Pendiente \\ \hline
 \end{longtable}
-
-El estado de implementación y los resultados del plan de pruebas (tabla de pruebas) se actualizan al ejecutar el código del sprint.
+}
 
 \section{Sprint Retrospective}
-\begin{longtable}{|p{4.6cm}|p{4.6cm}|p{4.6cm}|}
-\caption{Retrospectiva del Sprint 5}\\ \hline
-\rowcolor{teal!15}\textbf{¿Qué salió bien?} & \textbf{¿Qué se puede mejorar?} & \textbf{Acciones}\\ \hline\endfirsthead
-Casos de uso innovadores sin repetir los del grupo ni los de los compañeros. & El backlog (107 h) es exigente para un solo desarrollador en 7 días. & Priorizar P1 y P4, que tienen menor riesgo técnico. \\ \hline
-Diseño generado por scripts (EA y \LaTeX), fácil de regenerar. & La versión de prueba de EA deja marca de agua. & Exportar de nuevo con licencia académica. \\ \hline
-Se reutilizan módulos existentes (CU07, CU14, CU20, CU28). & Hay pocos datos clínicos reales para los modelos de IA. & Usar datasets públicos (ISIC, COUGHVID) y marcar los resultados como orientativos. \\ \hline
-\end{longtable}
 
-\section{Reportes Burnup y Burndown}
-Horas del backlog (107 h) distribuidas en los 7 días del sprint según el cronograma. La línea \emph{planificada} sigue el cronograma; se actualiza con las horas reales al implementar.
-
-\begin{figure}[H]\centering
-\begin{tikzpicture}[x=1.7cm,y=0.045cm,font=\scriptsize]
-\draw[->](0,0)--(7.4,0) node[right]{Día};\draw[->](0,0)--(0,120) node[above]{Horas};
-\foreach \y in {0,20,...,100}{\draw[black!15](0,\y)--(7,\y);\node[left] at (0,\y){\y};}
-\foreach \x/\d in {0/2,1/3,2/4,3/5,4/6,5/7,6/8,7/9}{\node[below] at (\x,0){\d/12};}
-\draw[dashed,black!60,thick](0,107)--(7,0);
-\draw[very thick,c4sistema] (0,107)--(1,98)--(2,84)--(3,70)--(4,52)--(5,33)--(6,14)--(7,0);
-\draw[very thick,orange] (0,0)--(1,9)--(2,23)--(3,37)--(4,55)--(5,74)--(6,93)--(7,107);
-\node[c4sistema,right] at (5.2,60){Burndown (pendiente)};\node[orange,right] at (2.6,112){Burnup (completado)};
-\node[black!60,right] at (1.5,100){Ideal};
-\end{tikzpicture}
-\caption{Burndown y Burnup planificados del Sprint 5}\end{figure}
-
-\section{Gráfica de esfuerzo y datos de esfuerzo}
-\begin{table}[H]\centering\caption{Esfuerzo planificado por paquete}
-\begin{tabular}{|l|c|c|}\hline\rowcolor{teal!15}\textbf{Actividad} & \textbf{Horas} & \textbf{\%}\\\hline
-Planificación y especificación & 10 & 9 \\ P1 Preparación & 20 & 19 \\ P2 Exploración & 22 & 21 \\
-P3 Asistencia IA & 26 & 24 \\ P4 Gestión & 19 & 18 \\ Pruebas y cierre & 10 & 9 \\\hline \textbf{Total} & \textbf{107} & \textbf{100}\\\hline
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{2.8cm}|p{3.8cm}|p{3.8cm}|p{3.6cm}|}\hline
+\multicolumn{4}{|l|}{\textbf{Sprint Retrospective}} \\ \hline
+\textbf{Miembros} & \textbf{Lo que salió bien} & \textbf{Lo que se puede mejorar} & \textbf{Acciones para el siguiente Sprint} \\ \hline
+\textbf{Sandoval Sánchez Gustavo Antonio} & & & \\ \hline
 \end{tabular}\end{table}
 
-\section{Scrum TaskBoard}
-\begin{table}[H]\centering\caption{TaskBoard al cierre del diseño (9/12)}
-\begin{tabular}{|p{3.2cm}|p{3.2cm}|p{3.2cm}|p{3.2cm}|}\hline
-\rowcolor{teal!15}\textbf{Backlog} & \textbf{To Do} & \textbf{Doing} & \textbf{Done}\\\hline
-Ajustes tras la revisión del docente & Pruebas PR-01 a PR-61 & Implementación P1--P4 & Planificación, historias 3C, C4, UML 2.5 en EA, Daily Scrum \\\hline
-\end{tabular}\end{table}
+\section{Burndown and Burn Up (Gráfica de tareas y Datos de tareas)}
+
+\subsection{Burnup report}
+
+\subsection{Burndown report}
+
+\section{Gráfica de esfuerzo y Datos de esfuerzo}
+
+Gráfica de esfuerzo
+
+Datos de Esfuerzo
+
+\section{Scrum TaskBoard (Backlog, to do, doing, done)}

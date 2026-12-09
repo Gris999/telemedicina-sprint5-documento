@@ -1,311 +1,107 @@
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-133 --- CU37. Gestionar consentimientos informados}} \\ \hline
-\textbf{Rol / Plataforma} & Paciente / Móvil \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 4 horas \\ \hline
-\textbf{Tarjeta} & Como paciente, quiero leer y firmar el consentimiento informado de teleconsulta con mi trazo y confirmarlo con la huella o el rostro de mi teléfono, para dejar constancia de que acepto la atención a distancia. \\ \hline
-\textbf{Conversación} & El consentimiento tiene versiones; si la entidad publica una nueva, el paciente debe aceptarla otra vez. La biometría la valida el sistema operativo del teléfono y la aplicación solo recibe un resultado positivo o negativo. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El paciente visualiza el texto completo antes de firmar.\item La firma requiere trazo manuscrito y confirmación biométrica del dispositivo.\item Se guarda la versión, la fecha, el dispositivo y un sello SHA-256.\item El paciente puede revocar su consentimiento; la revocación queda auditada (CU21).\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Gestionar consentimientos informados}} \\ \hline
+\textbf{Código:} CU37 & Como paciente, quiero leer y firmar el consentimiento informado de teleconsulta con mi trazo y confirmarlo con la huella o el rostro de mi teléfono, para dejar constancia de que acepto la atención a distancia. Como médico, quiero que el sistema impida iniciar una teleconsulta si el paciente no tiene un consentimiento vigente, para proteger legalmente a la entidad. \\ \hline
+\textbf{Prioridad:} Alta & \textbf{Estimación:} 7 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El paciente visualiza el texto completo antes de firmar.\item La firma requiere trazo manuscrito y confirmación biométrica del dispositivo.\item Se guarda la versión, la fecha, el dispositivo y un sello SHA-256.\item El paciente puede revocar su consentimiento; la revocación queda auditada (CU21).\item Sin consentimiento vigente, la API responde 403 y la interfaz explica el motivo.\item El médico ve la versión y fecha del consentimiento en la ficha del paciente.\item Solo se ven consentimientos de la propia entidad de salud.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-134 --- CU37. Gestionar consentimientos informados}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Administrador / Web \\ \hline
-\textbf{Estimación} & 3 puntos (Planning Póker) --- 3 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero que el sistema impida iniciar una teleconsulta si el paciente no tiene un consentimiento vigente, para proteger legalmente a la entidad. \\ \hline
-\textbf{Conversación} & La validación se hace en el backend al crear la sesión de CU14, no solo en la interfaz. El administrador puede consultar el estado de consentimientos por paciente. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Sin consentimiento vigente, la API responde 403 y la interfaz explica el motivo.\item El médico ve la versión y fecha del consentimiento en la ficha del paciente.\item Solo se ven consentimientos de la propia entidad de salud.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Ingresar a sala de espera virtual y probar dispositivos}} \\ \hline
+\textbf{Código:} CU38 & Como paciente, quiero probar mi cámara, micrófono y conexión antes de la teleconsulta, para no perder tiempo por fallas técnicas. Como médico, quiero ver a los pacientes que esperan en mi sala virtual y admitirlos cuando esté listo, para ordenar mi atención. \\ \hline
+\textbf{Prioridad:} Alta & \textbf{Estimación:} 6 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se solicita permiso de cámara y micrófono y se informa si se deniega.\item Se muestra el resultado de cada prueba (correcto, advertencia o error).\item Al finalizar, el paciente entra a la sala de espera de su cita.\item El panel lista a los pacientes en espera con su hora de cita y el resultado de su prueba.\item Al admitir, ambos ingresan a la videollamada de CU14.\item Si el paciente sale, desaparece de la lista en menos de 5 segundos.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-135 --- CU38. Ingresar a sala de espera virtual y probar dispositivos}} \\ \hline
-\textbf{Rol / Plataforma} & Paciente / Móvil \\ \hline
-\textbf{Estimación} & 3 puntos (Planning Póker) --- 3 horas \\ \hline
-\textbf{Tarjeta} & Como paciente, quiero probar mi cámara, micrófono y conexión antes de la teleconsulta, para no perder tiempo por fallas técnicas. \\ \hline
-\textbf{Conversación} & La prueba mide la velocidad de bajada y la latencia; si es insuficiente se sugiere cambiar de red. El paciente ve su propia imagen y un medidor de volumen. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se solicita permiso de cámara y micrófono y se informa si se deniega.\item Se muestra el resultado de cada prueba (correcto, advertencia o error).\item Al finalizar, el paciente entra a la sala de espera de su cita.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Verificar identidad del paciente con biometría}} \\ \hline
+\textbf{Código:} CU39 & Como paciente, quiero verificar mi identidad con una selfie y la foto de mi carnet, para que nadie pueda atenderse en mi nombre. Como recepcionista, quiero ver el estado de verificación de identidad de cada paciente, para revisar manualmente los casos dudosos. \\ \hline
+\textbf{Prioridad:} Alta & \textbf{Estimación:} 6 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se capturan el anverso del documento y una selfie con prueba de vida.\item El resultado indica coincidencia y nivel de similitud.\item Tras tres intentos fallidos, la verificación pasa a revisión manual.\item El perfil del paciente muestra: no verificado, verificado o en revisión.\item La aprobación o rechazo manual queda registrada en la bitácora (CU21).\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-136 --- CU38. Ingresar a sala de espera virtual y probar dispositivos}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Web \\ \hline
-\textbf{Estimación} & 3 puntos (Planning Póker) --- 3 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero ver a los pacientes que esperan en mi sala virtual y admitirlos cuando esté listo, para ordenar mi atención. \\ \hline
-\textbf{Conversación} & El estado de la sala se actualiza en tiempo real con WebSocket, igual que la cola virtual de CU08. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El panel lista a los pacientes en espera con su hora de cita y el resultado de su prueba.\item Al admitir, ambos ingresan a la videollamada de CU14.\item Si el paciente sale, desaparece de la lista en menos de 5 segundos.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Medir signos vitales con la cámara}} \\ \hline
+\textbf{Código:} CU40 & Como médico, quiero medir el pulso y la respiración del paciente a través de la cámara durante la teleconsulta, para tener un dato objetivo sin aparatos. Como paciente, quiero recibir indicaciones claras durante la medición, para que el resultado sea confiable. \\ \hline
+\textbf{Prioridad:} Media/Alta & \textbf{Estimación:} 6 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El médico inicia la medición y ve una barra de progreso.\item Se muestra la frecuencia cardiaca (lpm), la respiratoria y un indicador de calidad de señal.\item Si la calidad es baja, se pide repetir la medición.\item Se muestra un marco guía para ubicar el rostro.\item La medición queda registrada en la consulta con fecha y hora.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-137 --- CU39. Verificar identidad del paciente con biometría}} \\ \hline
-\textbf{Rol / Plataforma} & Paciente / Móvil \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 4 horas \\ \hline
-\textbf{Tarjeta} & Como paciente, quiero verificar mi identidad con una selfie y la foto de mi carnet, para que nadie pueda atenderse en mi nombre. \\ \hline
-\textbf{Conversación} & La prueba de vida pide parpadear o girar la cabeza y se ejecuta en el teléfono. Las imágenes se envían cifradas y se eliminan tras la verificación. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se capturan el anverso del documento y una selfie con prueba de vida.\item El resultado indica coincidencia y nivel de similitud.\item Tras tres intentos fallidos, la verificación pasa a revisión manual.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Anotar sobre el video de la teleconsulta}} \\ \hline
+\textbf{Código:} CU41 & Como médico, quiero dibujar y señalar sobre el video del paciente, para indicarle con precisión una zona del cuerpo. Como paciente, quiero ver en mi pantalla lo que el médico señala, para entender sus indicaciones. \\ \hline
+\textbf{Prioridad:} Media/Alta & \textbf{Estimación:} 6 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El médico puede dibujar, cambiar de color y borrar.\item Las anotaciones aparecen en la pantalla del paciente en menos de 300 ms.\item El médico puede guardar la captura anotada en la ficha (CU09).\item Las anotaciones del médico se ven sobre mi imagen.\item Desaparecen cuando el médico las borra.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-138 --- CU39. Verificar identidad del paciente con biometría}} \\ \hline
-\textbf{Rol / Plataforma} & Recepción / Web \\ \hline
-\textbf{Estimación} & 2 puntos (Planning Póker) --- 2 horas \\ \hline
-\textbf{Tarjeta} & Como recepcionista, quiero ver el estado de verificación de identidad de cada paciente, para revisar manualmente los casos dudosos. \\ \hline
-\textbf{Conversación} & La revisión manual registra quién aprobó o rechazó y por qué. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El perfil del paciente muestra: no verificado, verificado o en revisión.\item La aprobación o rechazo manual queda registrada en la bitácora (CU21).\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Medir la movilidad articular por visión computacional}} \\ \hline
+\textbf{Código:} CU42 & Como médico, quiero medir el ángulo de movilidad de una articulación del paciente con la cámara, para evaluar su avance en rehabilitación. Como paciente, quiero realizar mis mediciones de movilidad desde casa, para que mi médico vea mi progreso entre consultas. \\ \hline
+\textbf{Prioridad:} Media/Alta & \textbf{Estimación:} 6 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se dibuja el esqueleto del paciente sobre el video.\item Se muestra el ángulo máximo alcanzado en grados.\item La medición se guarda en la HCE (CU28) y se grafica su evolución.\item La aplicación guía la postura y el movimiento a realizar.\item El resultado se envía al historial del paciente.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-139 --- CU40. Medir signos vitales con la cámara}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Web \\ \hline
-\textbf{Estimación} & 8 puntos (Planning Póker) --- 4 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero medir el pulso y la respiración del paciente a través de la cámara durante la teleconsulta, para tener un dato objetivo sin aparatos. \\ \hline
-\textbf{Conversación} & La medición dura unos 20 segundos y requiere que el paciente esté quieto y con buena luz. Se usa el algoritmo POS sobre la región del rostro. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El médico inicia la medición y ve una barra de progreso.\item Se muestra la frecuencia cardiaca (lpm), la respiratoria y un indicador de calidad de señal.\item Si la calidad es baja, se pide repetir la medición.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Gestionar teleconsulta asíncrona con priorización por IA}} \\ \hline
+\textbf{Código:} CU43 & Como paciente, quiero enviar fotografías y una descripción de mi problema de piel, para recibir orientación médica sin agendar una videollamada. Como médico, quiero ver las consultas asíncronas ordenadas por una prioridad sugerida por IA, para atender primero los casos más preocupantes. \\ \hline
+\textbf{Prioridad:} Media/Alta & \textbf{Estimación:} 8 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El envío crea una consulta asíncrona en estado pendiente.\item El paciente recibe una notificación cuando el médico responde (CU20).\item La bandeja muestra prioridad, confianza del modelo y tiempo restante.\item El resultado de la IA se rotula como orientativo.\item Al responder, la consulta pasa a estado respondida.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-140 --- CU40. Medir signos vitales con la cámara}} \\ \hline
-\textbf{Rol / Plataforma} & Paciente / Web / Móvil \\ \hline
-\textbf{Estimación} & 2 puntos (Planning Póker) --- 2 horas \\ \hline
-\textbf{Tarjeta} & Como paciente, quiero recibir indicaciones claras durante la medición, para que el resultado sea confiable. \\ \hline
-\textbf{Conversación} & Las indicaciones aparecen sobre el video: acercarse, mejorar la luz o no moverse. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se muestra un marco guía para ubicar el rostro.\item La medición queda registrada en la consulta con fecha y hora.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Analizar la tos por audio}} \\ \hline
+\textbf{Código:} CU44 & Como paciente, quiero grabar mi tos con el teléfono, para que mi médico tenga más información sobre mis síntomas respiratorios. Como médico, quiero ver el análisis de la tos del paciente, para complementar mi evaluación respiratoria. \\ \hline
+\textbf{Prioridad:} Media/Alta & \textbf{Estimación:} 6 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item La aplicación guía la grabación y permite repetirla.\item Si no se detecta tos, se pide grabar de nuevo.\item Se muestra la clasificación, la confianza y el espectrograma.\item El resultado se guarda en la consulta y se rotula como orientativo.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-141 --- CU41. Anotar sobre el video de la teleconsulta}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Web \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 3 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero dibujar y señalar sobre el video del paciente, para indicarle con precisión una zona del cuerpo. \\ \hline
-\textbf{Conversación} & Los trazos viajan por el DataChannel de WebRTC, sin pasar por el servidor. El médico puede congelar el fotograma para dibujar con calma. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El médico puede dibujar, cambiar de color y borrar.\item Las anotaciones aparecen en la pantalla del paciente en menos de 300 ms.\item El médico puede guardar la captura anotada en la ficha (CU09).\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Verificar la toma de medicamentos con la cámara}} \\ \hline
+\textbf{Código:} CU45 & Como paciente, quiero mostrar mi pastilla a la cámara antes de tomarla, para confirmar que es la correcta y registrar la toma. Como médico, quiero saber qué tomas fueron verificadas por cámara, para evaluar la adherencia real del paciente. \\ \hline
+\textbf{Prioridad:} Media/Alta & \textbf{Estimación:} 6 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Si coincide, la dosis se marca como tomada.\item Si no coincide, se muestra una alerta y no se registra la toma.\item Si no se reconoce, se permite el registro manual.\item El historial de tomas distingue verificada, manual y omitida.\item Las alertas de medicamento incorrecto se notifican al médico.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-142 --- CU41. Anotar sobre el video de la teleconsulta}} \\ \hline
-\textbf{Rol / Plataforma} & Paciente / Móvil \\ \hline
-\textbf{Estimación} & 2 puntos (Planning Póker) --- 2 horas \\ \hline
-\textbf{Tarjeta} & Como paciente, quiero ver en mi pantalla lo que el médico señala, para entender sus indicaciones. \\ \hline
-\textbf{Conversación} & Las anotaciones se dibujan encima del video del propio paciente. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Las anotaciones del médico se ven sobre mi imagen.\item Desaparecen cuando el médico las borra.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Predecir inasistencias y reasignar turnos}} \\ \hline
+\textbf{Código:} CU46 & Como administrador, quiero ver el riesgo de inasistencia de las citas de mañana, para actuar antes de que se pierdan turnos. Como recepcionista, quiero que las citas de alto riesgo reciban un recordatorio reforzado y que, si el paciente no confirma, el turno se ofrezca a la lista de espera, para no dejar horarios vacíos. \\ \hline
+\textbf{Prioridad:} Alta & \textbf{Estimación:} 6 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Cada cita muestra un riesgo bajo, medio o alto con su probabilidad.\item Una tarea programada recalcula los riesgos cada día.\item Las citas de riesgo alto reciben un recordatorio adicional por push y SMS.\item Sin confirmación dos horas antes, el turno se ofrece al primero de la lista de espera.\item Toda reasignación queda auditada.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-143 --- CU42. Medir la movilidad articular por visión computacional}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Web \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 3 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero medir el ángulo de movilidad de una articulación del paciente con la cámara, para evaluar su avance en rehabilitación. \\ \hline
-\textbf{Conversación} & El médico elige la articulación; el sistema calcula el ángulo con tres puntos del cuerpo obtenidos por estimación de pose. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se dibuja el esqueleto del paciente sobre el video.\item Se muestra el ángulo máximo alcanzado en grados.\item La medición se guarda en la HCE (CU28) y se grafica su evolución.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Gestionar vigilancia epidemiológica}} \\ \hline
+\textbf{Código:} CU47 & Como administrador, quiero recibir una alerta cuando aumentan de forma inusual los casos de una enfermedad, para preparar a mi entidad a tiempo. Como médico, quiero consultar el panel epidemiológico de mi entidad, para conocer qué enfermedades están en aumento. \\ \hline
+\textbf{Prioridad:} Alta & \textbf{Estimación:} 5 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se genera una alerta si los casos superan el promedio más dos desviaciones.\item La alerta indica el diagnóstico, los casos y la tendencia.\item El panel muestra un gráfico semanal por diagnóstico.\item Solo incluye datos de la propia entidad de salud.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-144 --- CU42. Medir la movilidad articular por visión computacional}} \\ \hline
-\textbf{Rol / Plataforma} & Paciente / Móvil \\ \hline
-\textbf{Estimación} & 3 puntos (Planning Póker) --- 3 horas \\ \hline
-\textbf{Tarjeta} & Como paciente, quiero realizar mis mediciones de movilidad desde casa, para que mi médico vea mi progreso entre consultas. \\ \hline
-\textbf{Conversación} & La estimación de pose se ejecuta en el teléfono con ML Kit; solo se envían los ángulos, no el video. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item La aplicación guía la postura y el movimiento a realizar.\item El resultado se envía al historial del paciente.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-145 --- CU43. Gestionar teleconsulta asíncrona con priorización por IA}} \\ \hline
-\textbf{Rol / Plataforma} & Paciente / Móvil \\ \hline
-\textbf{Estimación} & 3 puntos (Planning Póker) --- 3 horas \\ \hline
-\textbf{Tarjeta} & Como paciente, quiero enviar fotografías y una descripción de mi problema de piel, para recibir orientación médica sin agendar una videollamada. \\ \hline
-\textbf{Conversación} & Se aceptan hasta tres fotografías JPEG o PNG. El paciente ve el plazo máximo de respuesta. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El envío crea una consulta asíncrona en estado pendiente.\item El paciente recibe una notificación cuando el médico responde (CU20).\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-146 --- CU43. Gestionar teleconsulta asíncrona con priorización por IA}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Web \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 4 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero ver las consultas asíncronas ordenadas por una prioridad sugerida por IA, para atender primero los casos más preocupantes. \\ \hline
-\textbf{Conversación} & El clasificador (MobileNetV2 entrenado con ISIC) da una probabilidad; el médico siempre puede cambiar la prioridad. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item La bandeja muestra prioridad, confianza del modelo y tiempo restante.\item El resultado de la IA se rotula como orientativo.\item Al responder, la consulta pasa a estado respondida.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-147 --- CU44. Analizar la tos por audio}} \\ \hline
-\textbf{Rol / Plataforma} & Paciente / Móvil \\ \hline
-\textbf{Estimación} & 3 puntos (Planning Póker) --- 2 horas \\ \hline
-\textbf{Tarjeta} & Como paciente, quiero grabar mi tos con el teléfono, para que mi médico tenga más información sobre mis síntomas respiratorios. \\ \hline
-\textbf{Conversación} & La grabación dura 5 segundos en un lugar silencioso; se valida que contenga tos. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item La aplicación guía la grabación y permite repetirla.\item Si no se detecta tos, se pide grabar de nuevo.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-148 --- CU44. Analizar la tos por audio}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Web \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 4 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero ver el análisis de la tos del paciente, para complementar mi evaluación respiratoria. \\ \hline
-\textbf{Conversación} & El modelo usa MFCC y un clasificador de scikit-learn entrenado con COUGHVID. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se muestra la clasificación, la confianza y el espectrograma.\item El resultado se guarda en la consulta y se rotula como orientativo.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-149 --- CU45. Verificar la toma de medicamentos con la cámara}} \\ \hline
-\textbf{Rol / Plataforma} & Paciente / Móvil \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 4 horas \\ \hline
-\textbf{Tarjeta} & Como paciente, quiero mostrar mi pastilla a la cámara antes de tomarla, para confirmar que es la correcta y registrar la toma. \\ \hline
-\textbf{Conversación} & El modelo YOLO reconoce los medicamentos de su tratamiento vigente (CU17). \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Si coincide, la dosis se marca como tomada.\item Si no coincide, se muestra una alerta y no se registra la toma.\item Si no se reconoce, se permite el registro manual.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-150 --- CU45. Verificar la toma de medicamentos con la cámara}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Web \\ \hline
-\textbf{Estimación} & 2 puntos (Planning Póker) --- 2 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero saber qué tomas fueron verificadas por cámara, para evaluar la adherencia real del paciente. \\ \hline
-\textbf{Conversación} & La verificación se muestra en el seguimiento del tratamiento de CU17. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El historial de tomas distingue verificada, manual y omitida.\item Las alertas de medicamento incorrecto se notifican al médico.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-151 --- CU46. Predecir inasistencias y reasignar turnos}} \\ \hline
-\textbf{Rol / Plataforma} & Administrador / Web \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 4 horas \\ \hline
-\textbf{Tarjeta} & Como administrador, quiero ver el riesgo de inasistencia de las citas de mañana, para actuar antes de que se pierdan turnos. \\ \hline
-\textbf{Conversación} & Una regresión logística usa inasistencias previas, días de anticipación, horario y confirmación. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Cada cita muestra un riesgo bajo, medio o alto con su probabilidad.\item Una tarea programada recalcula los riesgos cada día.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-152 --- CU46. Predecir inasistencias y reasignar turnos}} \\ \hline
-\textbf{Rol / Plataforma} & Recepción / Paciente / Web / Móvil \\ \hline
-\textbf{Estimación} & 3 puntos (Planning Póker) --- 2 horas \\ \hline
-\textbf{Tarjeta} & Como recepcionista, quiero que las citas de alto riesgo reciban un recordatorio reforzado y que, si el paciente no confirma, el turno se ofrezca a la lista de espera, para no dejar horarios vacíos. \\ \hline
-\textbf{Conversación} & Se reutilizan las notificaciones de CU20 y la reasignación de CU07. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Las citas de riesgo alto reciben un recordatorio adicional por push y SMS.\item Sin confirmación dos horas antes, el turno se ofrece al primero de la lista de espera.\item Toda reasignación queda auditada.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-153 --- CU47. Gestionar vigilancia epidemiológica}} \\ \hline
-\textbf{Rol / Plataforma} & Administrador / Web \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 3 horas \\ \hline
-\textbf{Tarjeta} & Como administrador, quiero recibir una alerta cuando aumentan de forma inusual los casos de una enfermedad, para preparar a mi entidad a tiempo. \\ \hline
-\textbf{Conversación} & Se compara la semana actual con el promedio y la desviación estándar de las ocho semanas anteriores por código CIE. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se genera una alerta si los casos superan el promedio más dos desviaciones.\item La alerta indica el diagnóstico, los casos y la tendencia.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-154 --- CU47. Gestionar vigilancia epidemiológica}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Web \\ \hline
-\textbf{Estimación} & 2 puntos (Planning Póker) --- 2 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero consultar el panel epidemiológico de mi entidad, para conocer qué enfermedades están en aumento. \\ \hline
-\textbf{Conversación} & El panel no muestra datos personales, solo conteos agregados. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item El panel muestra un gráfico semanal por diagnóstico.\item Solo incluye datos de la propia entidad de salud.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-155 --- CU48. Intercambiar historias clínicas con HL7 FHIR}} \\ \hline
-\textbf{Rol / Plataforma} & Médico / Web \\ \hline
-\textbf{Estimación} & 5 puntos (Planning Póker) --- 4 horas \\ \hline
-\textbf{Tarjeta} & Como médico, quiero exportar la historia clínica del paciente en HL7 FHIR, para que otra institución pueda leerla. \\ \hline
-\textbf{Conversación} & La exportación requiere consentimiento del paciente para compartir su historia (CU37). \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se genera un Bundle FHIR R4 con Patient, Encounter, Condition, Observation y MedicationRequest.\item El Bundle valida contra el esquema oficial.\item La exportación queda registrada en la bitácora (CU21).\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{|p{3.2cm}|p{11cm}|}
-\hline
-\multicolumn{2}{|l|}{\cellcolor{teal!15}\textbf{HU5-156 --- CU48. Intercambiar historias clínicas con HL7 FHIR}} \\ \hline
-\textbf{Rol / Plataforma} & Administrador / Web \\ \hline
-\textbf{Estimación} & 3 puntos (Planning Póker) --- 2 horas \\ \hline
-\textbf{Tarjeta} & Como administrador, quiero importar una historia clínica en HL7 FHIR, para incorporar antecedentes de pacientes que vienen de otra institución. \\ \hline
-\textbf{Conversación} & Los recursos importados se asocian a un paciente existente de la entidad o crean uno nuevo. \\ \hline
-\textbf{Confirmación} & \vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Un archivo inválido se rechaza con un mensaje que indica el error.\item Los datos importados quedan marcados con su institución de origen.\end{itemize}\vspace{-8pt} \\ \hline
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{4cm}|p{10.2cm}|}\hline
+\multicolumn{2}{|l|}{\textbf{Intercambiar historias clínicas con HL7 FHIR}} \\ \hline
+\textbf{Código:} CU48 & Como médico, quiero exportar la historia clínica del paciente en HL7 FHIR, para que otra institución pueda leerla. Como administrador, quiero importar una historia clínica en HL7 FHIR, para incorporar antecedentes de pacientes que vienen de otra institución. \\ \hline
+\textbf{Prioridad:} Alta & \textbf{Estimación:} 5 horas \\ \hline
+\multicolumn{2}{|p{14.6cm}|}{\textbf{Criterios de Aceptación:}\vspace{-4pt}\begin{itemize}[leftmargin=*,nosep]\item Se genera un Bundle FHIR R4 con Patient, Encounter, Condition, Observation y MedicationRequest.\item El Bundle valida contra el esquema oficial.\item La exportación queda registrada en la bitácora (CU21).\item Un archivo inválido se rechaza con un mensaje que indica el error.\item Los datos importados quedan marcados con su institución de origen.\end{itemize}} \\ \hline
+\multicolumn{2}{|l|}{\textbf{Responsable:} Sandoval Sánchez Gustavo Antonio} \\ \hline
+\end{tabular}\end{table}

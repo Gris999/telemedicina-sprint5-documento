@@ -155,4 +155,5 @@ def historias():
              ["ID", "HU", "Criterio de aceptación", "Resultado"], filas, "Plan de pruebas del Sprint 5"))
 
 
-historias()
+if __name__ == "__main__":
+    historias()
