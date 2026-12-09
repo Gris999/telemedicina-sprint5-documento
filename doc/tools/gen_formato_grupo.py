@@ -77,7 +77,7 @@ def historias():
 
 
 def sprint_backlog():
-    filas = [rf"\textbf{{I-{i}}} & {esc(t)} & {RESP} & Pendiente & {h} horas \\ \hline" for i, t, h, _ in tareas()]
+    filas = [rf"\textbf{{I-{i}}} & {esc(t)} & {RESP} & Terminado & {h} horas \\ \hline" for i, t, h, _ in tareas()]
     total = sum(t[2] for t in tareas())
     cab = r"\textbf{ID} & \textbf{Tarea} & \textbf{Responsable} & \textbf{Estado} & \textbf{Tiempo} \\ \hline"
     escribir("sprint_backlog.tex", "{\\small\n\\begin{longtable}{|p{1.1cm}|p{7.4cm}|p{2.6cm}|p{1.6cm}|p{1.4cm}|}\n"
