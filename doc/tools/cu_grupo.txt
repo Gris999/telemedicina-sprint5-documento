@@ -1,0 +1,36 @@
+1|Inicio de sesion de Usuario|Permite el inicio de sesión seguro mediante tokens JWT/OAuth2.
+2|Gestionar usuarios del sistema|Permitirá registrar, actualizar, habilitar o deshabilitar usuarios internos y controlar su permanencia en la plataforma.
+3|Gestionar Perfil y Expediente de Pacientes|Registra y actualiza los datos personales, demográficos, información de contacto de emergencia y estado del perfil del paciente.
+4|Gestionar Perfil Profesional de Médicos y Especialistas|Permite dar de alta y actualizar credenciales médicas, especialidades, número de matrícula y configuración de la presentación pública del especialista.
+5|Gestionar Agenda Médica|Permite al médico o recepción definir horarios de atención, días laborables, duración por consulta y bloquear o liberar turnos imprevistos.
+6|Buscar Especialistas y Disponibilidad|Permite al paciente o recepcionista buscar médicos mediante filtros por especialidad, fechas, costos y modalidad (presencial o teleconsulta).
+7|Inscribirse y Reasignar Turnos en Lista de Espera|Permite la inscripción en lista de espera ante la falta de cupos y la reasignación automatizada de turnos liberados por cancelaciones.
+8|Consultar y Actualizar Tiempos de Espera (Live Queue)|Recalcula y muestra en tiempo real el tiempo estimado de atención según el avance de la fila virtual e imprevistos del médico.
+9|Gestionar Fichas|Permite la creación y actualización en tiempo real del expediente clínico con secciones flexibles según la especialidad, diagnósticos CIE y notas de evolución.
+10|Emitir Solicitudes de Exámenes de Laboratorio|Genera e integra directamente en la HCE las órdenes de exámenes de laboratorio firmadas digitalmente por el especialista.
+11|Cargar, Sincronizar e Integrar Resultados de Laboratorio|Integra automáticamente o permite la carga manual de resultados de estudios clínicos en el expediente del paciente.
+12|Consultar Documentos Clínicos y Exámenes|Permite la búsqueda, visualización y descarga segura de recetas, órdenes médicas y resultados de laboratorios desde la web o la app móvil.
+13|Realizar Triaje Preliminar Asistido por Inteligencia Artificial|Evalúa los síntomas del paciente mediante un cuestionario inteligente para sugerir el nivel de urgencia y la modalidad de atención recomendada.
+14|Ejecutar Teleconsulta Médica Remota (WebRTC)|Establece la sesión de telemedicina por videollamada interactiva en tiempo real con canal de audio/video adaptable a la conexión a internet.
+15|Interactuar por Chat y Mensajería Segura|Habilita un canal de comunicación e intercambio de archivos seguros pre o post consulta entre el paciente, el médico o la recepción.
+16|Emitir y Validar Recetas Médicas Digitales|Permite la generación de recetas electrónicas en PDF con prescripción estructurada de medicamentos, posología y firma digital.
+17|Gestionar y Monitorear Tratamientos Médicos|Realiza el seguimiento del plan terapéutico, medicamentos vigentes, registro de dosis ingeridas y recordatorios de adherencia.
+18|Recibir Asistencia Inteligente de Tratamiento|Proporciona recomendaciones contextuales, alertas de interacciones farmacológicas y sugerencias personalizadas para el cuidado de la salud.
+19|Procesar Pagos de Servicios Médicos|Permite realizar el pago en línea de citas y teleconsultas a través de pasarelas de pago y emite el comprobante correspondiente.
+20|Recibir Notificaciones y Recordatorios Multicanal|Envía alertas automáticas (Push, Email, SMS) sobre recordatorios de citas, apertura de sala virtual y avisos de medicación.
+21|Consultar Bitácora de Auditoría Clínica|Muestra y permite exportar el historial inalterable con fecha, hora e IP de todos los accesos, lecturas o modificaciones en las historias clínicas.
+22|Generar Reportes Clínicos y Administrativos|Genera y exporta reportes sobre el volumen de atenciones, métricas de ausentismo (no-shows) e indicadores de gestión médica.
+23|Recuperar Acceso|la recuperación de contraseñas por correo o SMS y el cierre de sesión por inactividad.
+24|Cierre de sesion de Usuario|Permite al usuario cerrar su sesión de manera segura y finalizar su interacción con la plataforma.
+25|Gestionar consulta medica|Permite Agendar/crear una consulta médica, modificar la fecha o especialista disponibles en turno, y eliminar la consulta del paciente.
+26|Administrar roles y permisos|Permitirá asignar roles a los usuarios y definir los permisos de acceso según sus funciones dentro del sistema.
+27|Exportar documentos medicos y administrativos|Permite exportar bitácora, reportes y documentos clínicos como exámenes de laboratorios, etc.
+28|Gestionar Historia Clínica Electrónica (HCE) Dinámica|Después de una consulta médica y al dar un diagnóstico el médico puede crear, modificar y eliminar un historial del paciente.
+29|Registrar y vincular médico a la entidad|El administrador del tenant ingresa el email, documento o matrícula del médico y el sistema busca si ya existe en la plataforma. Si existe, crea solo una vinculación (membership) en estado “invitado”, y el médico la acepta o rechaza con su cuenta actual. Si no existe, crea la cuenta y el médico completa su perfil (CU04) y sube sus credenciales. Luego la entidad le asigna rol, especialidades, sedes y permisos. Incluye suspender o dar de baja la vinculación, sin afectar su cuenta ni sus registros históricos.
+30|Gestionar tenant|El superadmin (equipo de la plataforma) aprueba o rechaza a las entidades de salud tras revisar su solicitud, activa su servicio, puede suspenderlo y modificar el acuerdo (plan de pago). Aun con el servicio suspendido, la entidad no pierde el acceso a consultas en curso ni a las historias clínicas.
+31|Pagar suscripción del tenant|Permite a la entidad pagar una suscripción mensual o anual por el espacio y servicio de la plataforma mediante una pasarela de pago, y emite el comprobante. Los servicios disponibles dependen del plan contratado.
+32|Solicitar alta y baja de entidad de salud|Permite a una entidad enviar su solicitud de ingreso o salida a la plataforma con sus datos institucionales, documentos legales, responsable y plan de interés. La solicitud queda pendiente hasta que el superadmin la revise y la apruebe o rechace en CU30. El solicitante recibe una notificación con el resultado.
+33|Configurar entidad de salud (tenant)|Permite al administrador de la entidad definir su marca (logo y colores), subdominio o URL propia, sedes, servicios ofrecidos, tarifas y horarios generales de atención.
+34|Gestionar catálogo de planes de suscripción|Permite al superadmin crear, editar y desactivar planes, definiendo precio, ciclo de cobro, servicios incluidos, límites (médicos, sedes, consultas) y precio de excedentes. Los cambios no afectan a las suscripciones activas hasta su renovación(tambien se configura cuanto se puede demorar en pagar).
+35|Cambiar o cancelar suscripción|Permite al administrador de la entidad subir o bajar de plan y cancelar la suscripción. Se define si el cambio aplica de inmediato o al siguiente ciclo, y cómo se ajusta el cobro.
+36|Consultar consumo y cobrar excedentes|Muestra a la entidad el uso de su plan en el ciclo actual. Si supera el límite, calcula el cargo extra según el servicio y lo cobra a través de la pasarela de pago. Envía avisos antes de llegar al límite.

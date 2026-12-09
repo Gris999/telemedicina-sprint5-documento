@@ -1,0 +1,151 @@
+\chapter{REQUERIMIENTOS}
+
+\section{Propósito}
+
+El propósito del Sprint 5 es ampliar la Plataforma Web y Móvil de Telemedicina con capacidades que hagan la teleconsulta más \textbf{segura}, \textbf{accesible} e \textbf{inteligente}. Sobre los treinta y seis casos de uso construidos por el grupo, este incremento:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Da respaldo legal y de identidad} a cada teleconsulta mediante el consentimiento informado digital y la verificación biométrica del paciente.
+\item \textbf{Convierte la videollamada en un instrumento de exploración} que mide el pulso, la respiración y la movilidad articular, y que permite señalar sobre la imagen.
+\item \textbf{Apoya la decisión médica} con modelos de inteligencia artificial que priorizan casos, analizan la tos y verifican medicamentos, siempre como herramientas de apoyo.
+\item \textbf{Hace proactiva la gestión de la entidad de salud} con la predicción de inasistencias, la vigilancia epidemiológica y la interoperabilidad HL7 FHIR.
+\end{itemize}
+
+\section{Ámbito del sistema}
+
+El Sprint 5 se integra con los módulos existentes sin reemplazarlos. Su ámbito comprende:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Preparación de la teleconsulta:} consentimientos informados versionados, sala de espera virtual con prueba de dispositivos y verificación de identidad. Se conecta con la teleconsulta (CU14) y el perfil del paciente (CU03).
+\item \textbf{Exploración clínica remota:} signos vitales por cámara, anotaciones sobre el video y medición de movilidad articular. Se conecta con la teleconsulta (CU14), las fichas (CU09) y la HCE (CU28).
+\item \textbf{Asistencia inteligente:} consultas asíncronas priorizadas, análisis de tos y verificación de medicamentos. Se conecta con los tratamientos (CU17) y las notificaciones (CU20).
+\item \textbf{Gestión inteligente de la entidad:} predicción de inasistencias, vigilancia epidemiológica e intercambio FHIR. Se conecta con la lista de espera (CU07), las citas (CU25), los reportes (CU22) y la HCE (CU28).
+\item \textbf{Seguridad:} todas las operaciones respetan el aislamiento multitenant por entidad de salud (\texttt{id\_clinica}), la autenticación JWT y el registro en la bitácora de auditoría (CU21).
+\end{itemize}
+
+\section{Equipo SCRUM}
+
+El Sprint 5 se desarrolla de forma individual. Una sola persona asume los tres roles de SCRUM, manteniendo los eventos y artefactos del marco de trabajo.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{3cm}|p{5cm}|p{6cm}|}
+\hline
+\textbf{Rol} & \textbf{Responsable} & \textbf{Responsabilidad} \\ \hline
+Product Owner & Sandoval Sánchez Gustavo Antonio & Define y prioriza el Product Backlog del Sprint 5. \\ \hline
+Scrum Master & Sandoval Sánchez Gustavo Antonio & Organiza los eventos y elimina impedimentos. \\ \hline
+Developer & Sandoval Sánchez Gustavo Antonio & Modela, implementa y prueba los casos de uso. \\ \hline
+Stakeholders & Ing. Garzón Cuellar Angélica (docente); Hospital San Juan de Dios (caso de referencia) & Revisan el incremento y validan su valor. \\ \hline
+\end{tabular}
+\caption{Equipo SCRUM del Sprint 5}
+\end{table}
+
+\section{Definiciones, acrónimos y abreviaturas}
+
+\subsection{Definiciones}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Consentimiento informado:} aceptación libre y documentada del paciente sobre las condiciones de su atención.
+\item \textbf{Fotopletismografía remota (rPPG):} técnica que estima el pulso a partir de las variaciones de color de la piel captadas por una cámara.
+\item \textbf{Estimación de pose:} técnica de visión por computadora que localiza las articulaciones del cuerpo en una imagen.
+\item \textbf{Prueba de vida (\textit{liveness}):} comprobación de que la cara frente a la cámara pertenece a una persona presente y no a una fotografía.
+\item \textbf{Telestración:} dibujo o señalamiento sobre una imagen de video en tiempo real.
+\item \textbf{Teleconsulta asíncrona:} consulta en la que el paciente envía información y el médico responde más tarde, sin videollamada.
+\item \textbf{Vigilancia epidemiológica:} seguimiento sistemático de la frecuencia de enfermedades para detectar brotes.
+\item \textbf{Interoperabilidad:} capacidad de dos sistemas de intercambiar información y entenderla.
+\end{itemize}
+
+\subsection{Acrónimos y abreviaciones}
+\begin{itemize}[leftmargin=*]
+\item \textbf{HCE:} Historia Clínica Electrónica.
+\item \textbf{HL7 FHIR:} \textit{Health Level Seven -- Fast Healthcare Interoperability Resources}.
+\item \textbf{CIE:} Clasificación Internacional de Enfermedades.
+\item \textbf{MFCC:} \textit{Mel-Frequency Cepstral Coefficients}.
+\item \textbf{YOLO:} \textit{You Only Look Once}, familia de modelos de detección de objetos.
+\item \textbf{ONNX:} \textit{Open Neural Network Exchange}.
+\item \textbf{SDD:} \textit{Spec-Driven Development}.
+\item \textbf{lpm:} latidos por minuto.
+\end{itemize}
+
+\section{Funciones del producto}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Preparar la teleconsulta:} el paciente firma su consentimiento, prueba sus dispositivos, verifica su identidad y espera a que el médico lo admita.
+\item \textbf{Explorar al paciente a distancia:} el médico mide el pulso, la respiración y la movilidad articular, y señala sobre el video.
+\item \textbf{Recibir apoyo de la inteligencia artificial:} el médico recibe consultas priorizadas, análisis de tos y confirmación de la toma de medicamentos.
+\item \textbf{Gestionar la entidad de forma proactiva:} la administración anticipa inasistencias, detecta brotes e intercambia historias clínicas con otras instituciones.
+\end{itemize}
+
+\section{Product Backlog}
+
+El Product Backlog del proyecto grupal registra los ítems I-001 al I-132, correspondientes a los Sprints 0 al 4. El Sprint 5 continúa la numeración desde el ítem I-133.
+
+{\small
+\input{capitulos/gen/backlog}
+}
+
+\section{Requisitos funcionales}
+
+Los requisitos RF-01 al RF-25 corresponden al incremento grupal. Los del Sprint 5 continúan la numeración.
+
+{\small
+\input{capitulos/gen/rf}
+}
+
+\section{Requisitos no funcionales}
+
+Además de los requisitos RNF-01 al RNF-16 del proyecto, que siguen vigentes, el Sprint 5 incorpora los siguientes:
+
+{\small
+\input{capitulos/gen/rnf}
+}
+
+\section{Lista de casos de uso (web y móvil)}
+
+Los casos de uso CU01 al CU36 fueron construidos por el grupo en los Sprints 0 al 4. Los casos CU37 al CU48, resaltados en negrita, corresponden al Sprint 5.
+
+{\small
+\input{capitulos/gen/lista_cu}
+}
+
+\section{Paquetes y casos de uso}
+
+Los casos de uso del Sprint 5 se organizan en cuatro paquetes funcionales, que se suman a los paquetes del proyecto grupal.
+
+{\small
+\input{capitulos/gen/paquetes}
+}
+
+El diagrama de casos de uso de cada paquete, modelado en UML 2.5 con Enterprise Architect, se presenta en la sección de diseño del Sprint 5.
+
+\section{Planificación del sprint (diagrama de Gantt)}
+
+El Sprint 5 se desarrolla del 3 al 16 de diciembre de 2026. Siguiendo el enfoque SDD, primero se especifica y modela, después se implementa y finalmente se prueba y documenta.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+  hgrid, vgrid, x unit=0.85cm, y unit chart=0.55cm,
+  time slot format=isodate, title height=1,
+  bar/.append style={fill=teal!60},
+  bar label font=\small, group label font=\small\bfseries,
+  group/.append style={fill=teal!85!black}
+]{2026-12-03}{2026-12-16}
+\gantttitlecalendar{day} \\
+\ganttgroup{Planificación y especificación}{2026-12-03}{2026-12-04} \\
+\ganttbar{Sprint Planning y backlog}{2026-12-03}{2026-12-03} \\
+\ganttbar{Especificación SDD y contratos}{2026-12-03}{2026-12-04} \\
+\ganttgroup{Diseño (UML 2.5 y C4)}{2026-12-05}{2026-12-08} \\
+\ganttbar{Casos de uso, secuencia y estado}{2026-12-05}{2026-12-07} \\
+\ganttbar{C4, despliegue y datos}{2026-12-07}{2026-12-08} \\
+\ganttgroup{Implementación}{2026-12-09}{2026-12-14} \\
+\ganttbar{P1 Preparación (CU37--CU39)}{2026-12-09}{2026-12-10} \\
+\ganttbar{P2 Exploración (CU40--CU42)}{2026-12-10}{2026-12-11} \\
+\ganttbar{P3 Asistencia IA (CU43--CU45)}{2026-12-12}{2026-12-13} \\
+\ganttbar{P4 Gestión (CU46--CU48)}{2026-12-13}{2026-12-14} \\
+\ganttgroup{Pruebas y cierre}{2026-12-15}{2026-12-16} \\
+\ganttbar{Pruebas y reporte}{2026-12-15}{2026-12-15} \\
+\ganttbar{Review, retrospectiva y documento}{2026-12-16}{2026-12-16}
+\end{ganttchart}}
+\caption{Diagrama de Gantt del Sprint 5}
+\end{figure}

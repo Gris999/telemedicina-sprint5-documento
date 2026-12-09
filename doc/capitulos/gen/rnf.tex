@@ -1,0 +1,13 @@
+\begin{longtable}{|p{1.4cm}|p{3.2cm}|p{5.4cm}|p{1.8cm}|p{1.4cm}|}
+\caption{Requisitos no funcionales del Sprint 5}\\ \hline
+\textbf{ID} & \textbf{Funcionalidad} & \textbf{Descripción} & \textbf{Plataforma} & \textbf{Prioridad} \\ \hline
+\endfirsthead
+\hline \textbf{ID} & \textbf{Funcionalidad} & \textbf{Descripción} & \textbf{Plataforma} & \textbf{Prioridad} \\ \hline
+\endhead
+RNF-17 & Privacidad de datos biométricos & Las imágenes faciales y del documento deben procesarse solo para la verificación, guardarse cifradas y eliminarse tras el plazo de retención; la huella del dispositivo nunca sale del teléfono. & Móvil & Alta \\ \hline
+RNF-18 & Integridad del consentimiento & Cada consentimiento debe conservar un sello SHA-256 de su contenido y firma que permita detectar cualquier alteración posterior. & Web / Móvil & Alta \\ \hline
+RNF-19 & Carácter orientativo de la IA & Todo resultado de un modelo de IA debe mostrarse como apoyo a la decisión clínica, indicando su nivel de confianza, y nunca como diagnóstico. & Web / Móvil & Alta \\ \hline
+RNF-20 & Precisión mínima de mediciones & La frecuencia cardiaca por cámara debe tener un error medio inferior a 5 lpm y los ángulos articulares inferior a 5 grados frente a un instrumento de referencia, en buenas condiciones de luz. & Web / Móvil & Media \\ \hline
+RNF-21 & Procesamiento en el dispositivo & La estimación de pose y la detección de prueba de vida deben ejecutarse en el dispositivo del paciente para reducir la latencia y no enviar video continuo al servidor. & Móvil & Media \\ \hline
+RNF-22 & Conformidad con HL7 FHIR R4 & Los recursos exportados deben validar contra el esquema oficial de HL7 FHIR R4. & Web & Media \\ \hline
+\end{longtable}

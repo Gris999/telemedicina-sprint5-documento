@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 5: Casos de uso</title>
+<meta name="claude:search" content="Tabla simple con 12 casos de uso (CU37 a CU48) para un sprint adicional de una plataforma de telemedicina. Cada fila indica el nombre, cómo se hace, qué resuelve y qué se necesita para probarlo, seguida de un breve resumen.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--line:light-dark(#ccc,#444);--head:light-dark(#f0f0f0,#222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:24px max(4vw,12px);background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 4px}p{margin:0 0 16px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--head)}
+td:first-child{font-weight:700;text-align:center;white-space:nowrap}
+ul{padding-left:20px}
+@media(max-width:700px){table{font-size:13px}thead{display:none}tr{display:block;border:1px solid var(--line);margin-bottom:10px}td{display:block;border:0;border-bottom:1px solid var(--line);text-align:left!important}td::before{content:attr(data-l);display:block;font-weight:700;font-size:12px;opacity:.7}}
+</style>
+</head>
+<body>
+<h1>Lista final: CU37 al CU48</h1>
+<p>Van en el Sprint 5 (capítulo 9).</p>
+<table>
+<thead><tr><th>CU</th><th>Nombre</th><th>Cómo se hace</th><th>Qué resuelve</th><th>Qué necesitas para probarlo</th></tr></thead>
+<tbody>
+<tr><td>37</td><td>Gestionar consentimientos informados</td><td>El paciente firma con el dedo, confirma con su huella del celular y queda un sello digital. Sin firma, no entra a la videollamada.</td><td>El paciente se atiende por video sin aceptar nada por escrito y la clínica queda sin respaldo legal.</td><td>El celular</td></tr>
+<tr><td>38</td><td>Sala de espera virtual y prueba de dispositivos</td><td>Prueba la cámara, el micrófono y el internet. El paciente espera hasta que el médico lo deja entrar.</td><td>Consultas que se pierden porque la cámara o el micrófono fallan a último momento.</td><td>Laptop y celular</td></tr>
+<tr><td>39</td><td>Verificar identidad con biometría</td><td>Compara la selfie con el carnet usando una IA ya lista (DeepFace) y pide un parpadeo para evitar trampas.</td><td>Alguien se hace pasar por otro paciente.</td><td>Carnet y una foto impresa</td></tr>
+<tr><td>40</td><td>Medir signos vitales con la cámara</td><td>Una fórmula matemática (rPPG) lee los cambios de color de la cara. No hay que entrenar nada.</td><td>Por video el médico no puede tomar el pulso.</td><td>Cámara, buena luz y un oxímetro</td></tr>
+<tr><td>41</td><td>Anotar sobre el video de la teleconsulta</td><td>Un lienzo encima del video. Los trazos viajan por WebRTC y la captura se guarda en la ficha.</td><td>Por video es difícil mostrar "dónde" exactamente.</td><td>Laptop y celular</td></tr>
+<tr><td>42</td><td>Medir la movilidad de las articulaciones</td><td>MediaPipe (IA ya lista) encuentra los puntos del cuerpo y la app calcula el ángulo.</td><td>En fisioterapia no se puede medir el avance por video.</td><td>Cámara, unos 2 m de espacio y un transportador</td></tr>
+<tr><td>43</td><td>Teleconsulta por fotos con revisión de piel por IA</td><td>El paciente sube una foto, una IA ya entrenada la clasifica por prioridad y el médico responde en un plazo máximo.</td><td>Faltan dermatólogos y las esperas son largas.</td><td>Celular e imágenes públicas (ISIC)</td></tr>
+<tr><td>44</td><td>Analizar la tos por audio</td><td>Una IA pequeña entrenada con toses públicas (COUGHVID). Se entrena en unos 10 minutos.</td><td>El médico no puede escuchar los pulmones a distancia.</td><td>Micrófono y un lugar silencioso</td></tr>
+<tr><td>45</td><td>Verificar la toma de medicamentos con la cámara</td><td>YOLO entrenado con unas 50 fotos por pastilla en Google Colab. Marca la dosis como tomada en el tratamiento (CU17).</td><td>Pacientes, sobre todo mayores, que se confunden de pastilla.</td><td>Pastillas de distintos tipos y el celular</td></tr>
+<tr><td>46</td><td>Predecir inasistencias y reasignar turnos</td><td>Una fórmula simple calcula el riesgo de que el paciente falte. Si es alto, se refuerza el recordatorio (CU20) y, si no confirma, el turno pasa a la lista de espera (CU07).</td><td>Turnos perdidos y médicos esperando sin pacientes.</td><td>Nada físico; datos de prueba</td></tr>
+<tr><td>47</td><td>Vigilancia epidemiológica</td><td>Cuenta los diagnósticos por semana y avisa si superan lo normal. Es estadística, no IA.</td><td>Los brotes, como el dengue, se detectan tarde.</td><td>Nada físico; datos de prueba</td></tr>
+<tr><td>48</td><td>Intercambiar historias clínicas con HL7 FHIR</td><td>Convierte el historial al formato estándar FHIR y se prueba con el servidor de prueba público HAPI.</td><td>El historial no viaja con el paciente cuando cambia de hospital.</td><td>Nada físico; solo internet</td></tr>
+</tbody>
+</table>
+<h2 style="font-size:17px;margin:20px 0 6px">Resumen</h2>
+<ul>
+<li><b>IA:</b> solo 3 casos de uso necesitan entrenar algo (CU44, CU45 y CU46). Tres usan una IA ya lista (CU39, CU42 y CU43) y el resto no usa IA.</li>
+<li><b>Compras:</b> oxímetro, transportador y trípode, en total unos 100 Bs como máximo.</li>
+<li><b>Base técnica:</b> todo se construye sobre lo que ya hizo el grupo: FastAPI, Angular, Flutter y OpenSpec.</li>
+</ul>
+<script>{const h=[...document.querySelectorAll('thead th')].map(t=>t.textContent);for(const r of document.querySelectorAll('tbody tr'))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]);}</script>
+</body>
+</html>

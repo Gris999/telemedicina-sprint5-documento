@@ -1,0 +1,46 @@
+\begin{longtable}{|p{1.1cm}|p{1.9cm}|p{5.1cm}|p{1.5cm}|p{1cm}|p{1.7cm}|}
+\caption{Product Backlog del Sprint 5}\\ \hline
+\textbf{ID} & \textbf{Rol} & \textbf{Característica / Funcionalidad} & \textbf{Prioridad} & \textbf{Tiempo} & \textbf{Plataforma} \\ \hline
+\endfirsthead
+\hline \textbf{ID} & \textbf{Rol} & \textbf{Característica / Funcionalidad} & \textbf{Prioridad} & \textbf{Tiempo} & \textbf{Plataforma} \\ \hline
+\endhead
+I-133 & Product Owner & Planificación del Sprint 5 y selección de los casos de uso CU37 al CU48 & Alta & 2 h & N/A \\ \hline
+I-134 & Scrum Master & Investigación de sistemas similares y repositorios de código abierto (rPPG, tos, pose, FHIR) & Alta & 3 h & N/A \\ \hline
+I-135 & Developers & Especificación SDD (OpenSpec) y contratos de API de los doce casos de uso & Alta & 6 h & N/A \\ \hline
+I-136 & Developers & Modelado UML 2.5 en Enterprise Architect (casos de uso, secuencia, estado, tiempo, clases) & Alta & 8 h & N/A \\ \hline
+I-137 & Developers & Modelado de arquitectura C4 (niveles 1 al 4) y despliegue & Alta & 3 h & N/A \\ \hline
+I-138 & Developers & Diseño de datos: nuevas tablas y migraciones Alembic & Alta & 3 h & N/A \\ \hline
+I-139 & Developers & \textbf{CU37. Gestionar consentimientos informados} --- Modelo de consentimientos versionados, firma, sello SHA-256, revocación y bloqueo de CU14 (Backend) & Alta & 3 h & Web / Móvil \\ \hline
+I-140 & Developers & \textbf{CU37. Gestionar consentimientos informados} --- Lectura del documento, firma manuscrita y confirmación con biometría del dispositivo (Frontend Móvil) & Alta & 3 h & Móvil \\ \hline
+I-141 & Developers & \textbf{CU37. Gestionar consentimientos informados} --- Consulta del estado de consentimientos del paciente para médico y administrador (Frontend Web) & Alta & 1 h & Web \\ \hline
+I-142 & Developers & \textbf{CU38. Ingresar a sala de espera virtual y probar dispositivos} --- Estado de sala de espera en tiempo real (WebSocket) y admisión por el médico (Backend) & Alta & 2 h & Web / Móvil \\ \hline
+I-143 & Developers & \textbf{CU38. Ingresar a sala de espera virtual y probar dispositivos} --- Prueba de cámara, micrófono y red; vista de espera (Frontend Móvil) & Alta & 2 h & Móvil \\ \hline
+I-144 & Developers & \textbf{CU38. Ingresar a sala de espera virtual y probar dispositivos} --- Panel de pacientes en espera y acción de admitir (Frontend Web) & Alta & 2 h & Web \\ \hline
+I-145 & Developers & \textbf{CU39. Verificar identidad del paciente con biometría} --- Comparación facial con DeepFace y registro de verificaciones (Backend) & Alta & 3 h & Web / Móvil \\ \hline
+I-146 & Developers & \textbf{CU39. Verificar identidad del paciente con biometría} --- Captura de documento y selfie con prueba de vida (ML Kit) (Frontend Móvil) & Alta & 3 h & Móvil \\ \hline
+I-147 & Developers & \textbf{CU40. Medir signos vitales con la cámara} --- Algoritmo rPPG (POS) sobre señal de color y registro de signos vitales (Backend) & Alta & 4 h & Web / Móvil \\ \hline
+I-148 & Developers & \textbf{CU40. Medir signos vitales con la cámara} --- Captura de la región del rostro y visualización de la medición (Frontend Web) & Alta & 2 h & Web \\ \hline
+I-149 & Developers & \textbf{CU41. Anotar sobre el video de la teleconsulta} --- Lienzo de anotaciones sobre el video y envío por DataChannel (Frontend Web) & Alta & 3 h & Web \\ \hline
+I-150 & Developers & \textbf{CU41. Anotar sobre el video de la teleconsulta} --- Recepción y dibujo de anotaciones del médico (Frontend Móvil) & Alta & 2 h & Móvil \\ \hline
+I-151 & Developers & \textbf{CU41. Anotar sobre el video de la teleconsulta} --- Almacenamiento de capturas anotadas en la ficha (CU09) (Backend) & Alta & 1 h & Web / Móvil \\ \hline
+I-152 & Developers & \textbf{CU42. Medir la movilidad articular por visión computacional} --- Estimación de pose con ML Kit y cálculo de ángulos (Frontend Móvil) & Alta & 3 h & Móvil \\ \hline
+I-153 & Developers & \textbf{CU42. Medir la movilidad articular por visión computacional} --- Estimación de pose con MediaPipe y gráfico de evolución (Frontend Web) & Alta & 2 h & Web \\ \hline
+I-154 & Developers & \textbf{CU42. Medir la movilidad articular por visión computacional} --- Registro de mediciones articulares en la HCE (CU28) (Backend) & Alta & 1 h & Web / Móvil \\ \hline
+I-155 & Developers & \textbf{CU43. Gestionar teleconsulta asíncrona con priorización por IA} --- Consultas asíncronas, plazo de respuesta y clasificación ONNX de lesiones (Backend) & Alta & 4 h & Web / Móvil \\ \hline
+I-156 & Developers & \textbf{CU43. Gestionar teleconsulta asíncrona con priorización por IA} --- Envío de fotografías y seguimiento de la respuesta (Frontend Móvil) & Alta & 2 h & Móvil \\ \hline
+I-157 & Developers & \textbf{CU43. Gestionar teleconsulta asíncrona con priorización por IA} --- Bandeja priorizada y respuesta del médico (Frontend Web) & Alta & 2 h & Web \\ \hline
+I-158 & Developers & \textbf{CU44. Analizar la tos por audio} --- Extracción MFCC, entrenamiento con COUGHVID y endpoint de clasificación (Backend) & Alta & 4 h & Web / Móvil \\ \hline
+I-159 & Developers & \textbf{CU44. Analizar la tos por audio} --- Grabación guiada de la tos y visualización del resultado (Frontend Móvil) & Alta & 2 h & Móvil \\ \hline
+I-160 & Developers & \textbf{CU45. Verificar la toma de medicamentos con la cámara} --- Entrenamiento YOLO, inferencia y registro de toma en el tratamiento (CU17) (Backend) & Alta & 4 h & Web / Móvil \\ \hline
+I-161 & Developers & \textbf{CU45. Verificar la toma de medicamentos con la cámara} --- Captura del medicamento y confirmación o alerta (Frontend Móvil) & Alta & 2 h & Móvil \\ \hline
+I-162 & Developers & \textbf{CU46. Predecir inasistencias y reasignar turnos} --- Modelo de riesgo (regresión logística), tarea programada y reasignación (CU07, CU20) (Backend) & Alta & 4 h & Web / Móvil \\ \hline
+I-163 & Developers & \textbf{CU46. Predecir inasistencias y reasignar turnos} --- Panel de citas con riesgo y acciones de recepción (Frontend Web) & Alta & 2 h & Web \\ \hline
+I-164 & Developers & \textbf{CU47. Gestionar vigilancia epidemiológica} --- Agregación semanal de diagnósticos CIE y detección de brotes (Backend) & Alta & 3 h & Web / Móvil \\ \hline
+I-165 & Developers & \textbf{CU47. Gestionar vigilancia epidemiológica} --- Panel epidemiológico con alertas y gráfico de tendencia (Frontend Web) & Alta & 2 h & Web \\ \hline
+I-166 & Developers & \textbf{CU48. Intercambiar historias clínicas con HL7 FHIR} --- Mapeo a recursos FHIR R4, exportación e importación validada (Backend) & Alta & 4 h & Web / Móvil \\ \hline
+I-167 & Developers & \textbf{CU48. Intercambiar historias clínicas con HL7 FHIR} --- Acciones de exportar e importar historia clínica (Frontend Web) & Alta & 1 h & Web \\ \hline
+I-168 & Developers & Pruebas automatizadas (pytest, Vitest, flutter test) y reporte de pruebas & Alta & 4 h & Web / Móvil \\ \hline
+I-169 & Scrum Master & Sprint Review, Sprint Retrospective y actualización de artefactos & Media & 2 h & N/A \\ \hline
+I-170 & Product Owner & Documentación final del Sprint 5 & Alta & 3 h & N/A \\ \hline
+ &  & \textbf{Total estimado} &  & \textbf{107 h} &  \\ \hline
+\end{longtable}

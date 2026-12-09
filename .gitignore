@@ -1,0 +1,6 @@
+doc/*.log
+doc/*.aux
+doc/*.toc
+doc/*.out
+doc/tools/doc-grupal.txt
+__pycache__/

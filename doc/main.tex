@@ -1,0 +1,77 @@
+% Documento individual - Sprint 5 - Telemedicina (SI2, Grupo 3)
+% Compilar con: tectonic main.tex
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\hyphenation{DESARROLLO TECNOLÓGICAS REQUERIMIENTOS}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds,calc}
+\usepackage{longtable,booktabs,array,tabularx,multirow}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tocloft}
+\usepackage{pgfgantt}
+
+\onehalfspacing
+\setlength{\parskip}{6pt}
+
+% Numeración de página abajo a la derecha (como el ejemplo)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% Títulos de capítulo compactos, en negrita y mayúsculas
+\titleformat{\chapter}[block]{\bfseries\fontsize{16}{20}\selectfont}{CAPÍTULO \thechapter:}{0.5em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\fontsize{14}{17}\selectfont}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\bfseries\fontsize{12}{15}\selectfont}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\bfseries\fontsize{12}{15}\selectfont}{\thesubsubsection}{0.6em}{}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+
+% Índice con puntos
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\addto\captionsspanish{\renewcommand{\contentsname}{Índice}}
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\fontsize{18}{22}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\renewcommand{\cftchappresnum}{CAPÍTULO }
+\renewcommand{\cftchapaftersnum}{:\ }
+\setlength{\cftchapnumwidth}{3.1cm}
+\renewcommand{\cftchapfont}{\bfseries}
+
+% Secciones sin número de capítulo (preliminares)
+\newcommand{\prelim}[1]{\section*{\MakeUppercase{#1}}\addcontentsline{toc}{chapter}{\texorpdfstring{\MakeUppercase{#1}}{#1}}}
+
+\begin{document}
+
+\input{capitulos/00-portada}
+
+\pagenumbering{arabic}
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+\input{capitulos/00-preliminares}
+\input{capitulos/01-marco-teorico}
+\input{capitulos/02-herramientas}
+\input{capitulos/03-requerimientos}
+\input{capitulos/04-incremento-base}
+\input{capitulos/05-sprint5}
+\input{capitulos/06-artefactos}
+\input{capitulos/07-cierre}
+
+\end{document}

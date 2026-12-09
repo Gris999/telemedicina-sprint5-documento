@@ -1,0 +1,19 @@
+\begin{longtable}{|p{1.3cm}|p{3.2cm}|p{5.5cm}|p{1.8cm}|p{1.4cm}|}
+\caption{Requisitos funcionales del Sprint 5}\\ \hline
+\textbf{ID} & \textbf{Funcionalidad} & \textbf{Descripción} & \textbf{Plataforma} & \textbf{Prioridad} \\ \hline
+\endfirsthead
+\hline \textbf{ID} & \textbf{Funcionalidad} & \textbf{Descripción} & \textbf{Plataforma} & \textbf{Prioridad} \\ \hline
+\endhead
+RF-26 & Consentimiento informado digital & El sistema debe permitir al paciente firmar, consultar y revocar consentimientos informados versionados, y debe impedir el ingreso a una teleconsulta sin un consentimiento vigente. & Móvil / Web & Alta \\ \hline
+RF-27 & Sala de espera y prueba de dispositivos & El sistema debe verificar cámara, micrófono y conexión del paciente antes de la teleconsulta y mantenerlo en una sala de espera hasta que el médico lo admita. & Web / Móvil & Alta \\ \hline
+RF-28 & Verificación biométrica de identidad & El sistema debe comparar la selfie del paciente con su documento de identidad, con prueba de vida, y registrar el resultado de la verificación. & Móvil & Alta \\ \hline
+RF-29 & Medición de signos vitales por cámara & El sistema debe estimar la frecuencia cardiaca y respiratoria del paciente a partir del video y registrar la medición en la consulta. & Web / Móvil & Media \\ \hline
+RF-30 & Anotación sobre el video & El sistema debe permitir al médico dibujar y señalar sobre el video de la teleconsulta y guardar la captura anotada en la ficha médica. & Web / Móvil & Media \\ \hline
+RF-31 & Medición de movilidad articular & El sistema debe calcular ángulos articulares mediante estimación de pose y registrar su evolución en la HCE. & Web / Móvil & Media \\ \hline
+RF-32 & Teleconsulta asíncrona priorizada & El sistema debe recibir consultas con fotografías, asignarles una prioridad orientativa mediante IA y controlar el plazo máximo de respuesta del médico. & Móvil / Web & Alta \\ \hline
+RF-33 & Análisis de tos por audio & El sistema debe grabar la tos del paciente, clasificarla mediante un modelo entrenado y presentar el resultado como apoyo al médico. & Móvil / Web & Media \\ \hline
+RF-34 & Verificación de medicamentos & El sistema debe reconocer el medicamento mostrado a la cámara, compararlo con el tratamiento vigente y registrar la toma o generar una alerta. & Móvil & Media \\ \hline
+RF-35 & Predicción de inasistencias & El sistema debe calcular el riesgo de inasistencia de cada cita, reforzar el recordatorio y reasignar el turno a la lista de espera cuando el paciente no confirme. & Web & Alta \\ \hline
+RF-36 & Vigilancia epidemiológica & El sistema debe detectar aumentos inusuales de diagnósticos CIE por semana y alertar al administrador de la entidad. & Web & Media \\ \hline
+RF-37 & Interoperabilidad HL7 FHIR & El sistema debe exportar e importar la historia clínica del paciente en formato HL7 FHIR R4. & Web & Media \\ \hline
+\end{longtable}

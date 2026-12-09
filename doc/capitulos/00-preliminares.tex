@@ -1,0 +1,203 @@
+\prelim{Introducción}
+
+El rubro de la salud ha experimentado una evolución tecnológica sin precedentes, impulsando el desarrollo de la salud digital (\textit{eHealth}) y, en particular, de la telemedicina. Las instituciones médicas han adoptado sistemas de información que permiten gestionar agendas virtuales, historias clínicas electrónicas y consultas remotas, reduciendo las barreras geográficas entre el paciente y el profesional de salud.
+
+En Bolivia, el sector se encuentra en una etapa de transición tecnológica. Aunque la atención y el agendamiento han estado tradicionalmente ligados a procesos presenciales y en papel, en los últimos años los consultorios y centros médicos han comenzado a incorporar herramientas digitales. Sobre esta realidad, el Grupo 3 de la materia Sistemas de Información II desarrolló, durante los Sprints 0 al 4, una \textbf{plataforma web y móvil de telemedicina multitenant} que hoy cubre treinta y seis casos de uso: autenticación, agenda médica, lista de espera, historia clínica electrónica, laboratorios, recetas digitales, teleconsulta por WebRTC, pagos, notificaciones, reportes y la administración de entidades de salud con planes de suscripción. Como caso de referencia se tomó el Hospital San Juan de Dios, ubicado en la calle Cuellar N.º 353 de la zona central de Santa Cruz de la Sierra.
+
+El presente documento describe el \textbf{Sprint 5}, un incremento desarrollado de forma individual sobre esa base. Su tema es la \textbf{teleconsulta segura, accesible e inteligente}: doce nuevos casos de uso (CU37 al CU48) que resuelven lo que una videollamada todavía no puede hacer. El paciente firma su consentimiento informado y verifica su identidad antes de entrar. La cámara mide el pulso y los ángulos articulares durante la consulta. Se suman herramientas de inteligencia artificial que apoyan al médico (análisis de lesiones de piel, de la tos y verificación de medicamentos), y la entidad de salud gana capacidades de predicción de inasistencias, vigilancia epidemiológica e interoperabilidad con el estándar HL7 FHIR.
+
+El documento mantiene la estructura del proyecto grupal: marco teórico, herramientas, requerimientos y el proceso SCRUM del sprint, con su planificación, diseño en UML 2.5 y Modelo C4, implementación, pruebas, eventos y artefactos. Siguiendo la metodología \textit{Spec-Driven Development} (SDD) adoptada por el equipo, primero se especifica y modela cada caso de uso y después se implementa.
+
+\prelim{Antecedentes}
+
+\subsection*{a. Fundamentación teórica}\addcontentsline{toc}{section}{a. Fundamentación teórica}
+
+La telemedicina permite prestar servicios de salud a distancia mediante tecnologías de información y comunicación. La plataforma del proyecto ya resuelve el agendamiento, la historia clínica y la videollamada. Sin embargo, la consulta remota conserva limitaciones propias del medio: el médico no puede tocar al paciente, tomarle el pulso, auscultarlo ni verificar con certeza quién está al otro lado de la pantalla.
+
+En los últimos años, la visión por computadora, el procesamiento de audio y el aprendizaje automático han madurado lo suficiente como para ejecutarse en un teléfono o en un servidor modesto. La \textbf{fotopletismografía remota} (rPPG) estima la frecuencia cardiaca a partir de las variaciones de color de la piel captadas por una cámara común. Los modelos de \textbf{estimación de pose} localizan las articulaciones del cuerpo y permiten medir ángulos de movilidad. Los clasificadores entrenados con bancos públicos de imágenes dermatológicas o de grabaciones de tos ofrecen una primera orientación que ayuda a priorizar la atención. Estas técnicas no reemplazan el criterio médico, pero amplían lo que puede evaluarse en una teleconsulta.
+
+A esto se suman requisitos legales y de calidad: el \textbf{consentimiento informado} para la atención a distancia, la \textbf{verificación de identidad} del paciente y la \textbf{interoperabilidad} de la historia clínica entre instituciones mediante el estándar internacional HL7 FHIR.
+
+\subsection*{b. Sistemas similares}\addcontentsline{toc}{section}{b. Sistemas similares}
+
+\textbf{Teladoc Health.} Plataforma de telemedicina integral con consultas de medicina general, especialidades y salud mental por videollamada. Permite el monitoreo continuo de pacientes crónicos y la emisión de recetas digitales.
+
+\textbf{Sword Health y Kaia Health.} Plataformas de fisioterapia digital que utilizan la cámara del teléfono y visión por computadora para guiar ejercicios de rehabilitación y medir el rango de movimiento del paciente en casa.
+
+\textbf{Binah.ai.} Solución que obtiene signos vitales (frecuencia cardiaca, frecuencia respiratoria y saturación estimada) a partir de un video del rostro, sin dispositivos adicionales.
+
+\textbf{Help Lightning.} Sistema de asistencia remota que permite dibujar y señalar sobre el video en tiempo real (telestración), utilizado en contextos técnicos y médicos.
+
+\textbf{Doctoralia.} Plataforma de agendamiento médico con recordatorios multicanal y gestión de cancelaciones para reducir el ausentismo.
+
+\subsection*{c. Casos de estudio}\addcontentsline{toc}{section}{c. Casos de estudio}
+
+\textbf{OpenEMR.} Historia clínica electrónica de código abierto, con soporte para el estándar HL7 FHIR que permite exportar e importar recursos clínicos entre sistemas.
+
+\textbf{rPPG-Toolbox y pyVHR.} Proyectos de código abierto que implementan algoritmos clásicos (CHROM, POS) y modelos de aprendizaje profundo para estimar el pulso desde video, con bancos de datos de validación.
+
+\textbf{CoughSense.} Proyecto de código abierto que clasifica grabaciones de tos mediante coeficientes cepstrales (MFCC) y modelos de aprendizaje automático, expuesto mediante una API REST.
+
+\textbf{ISIC Archive.} Banco público de imágenes dermatoscópicas utilizado para entrenar y evaluar clasificadores de lesiones de piel.
+
+\prelim{Descripción del problema}
+
+Tras cinco sprints de desarrollo, la plataforma permite agendar, pagar y realizar una videoconsulta. Sin embargo, persisten problemas que limitan la calidad y la seguridad de la atención remota:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Falta de respaldo legal y de identidad antes de la teleconsulta.} El paciente ingresa a la videollamada sin aceptar por escrito las condiciones de la atención a distancia, y nada garantiza que la persona frente a la cámara sea el titular de la cuenta. Además, muchas consultas se pierden porque la cámara, el micrófono o la conexión fallan en el último momento.
+\item \textbf{La videollamada es pasiva.} El médico solo puede mirar y conversar. No puede tomar el pulso, medir cuánto se mueve una articulación ni señalar con precisión una zona del cuerpo, por lo que especialidades como traumatología, fisioterapia o dermatología dependen casi por completo de la consulta presencial.
+\item \textbf{Carga de trabajo sin priorización.} Los casos que llegan por fotografía o los síntomas respiratorios se atienden por orden de llegada, sin una primera orientación que permita revisar antes los más preocupantes. Tampoco existe una forma de confirmar que el paciente toma el medicamento correcto.
+\item \textbf{Gestión reactiva de la entidad de salud.} El ausentismo solo se reporta cuando ya ocurrió; los aumentos inusuales de una enfermedad se detectan tarde; y la historia clínica no puede compartirse con otras instituciones en un formato estándar.
+\end{itemize}
+
+\prelim{Objetivos}
+
+\subsection*{Objetivo general}\addcontentsline{toc}{section}{Objetivo general}
+
+Desarrollar el Sprint 5 de la Plataforma Web y Móvil de Telemedicina, incorporando doce casos de uso orientados a una teleconsulta segura, accesible e inteligente, que fortalezcan la preparación de la consulta, amplíen la exploración clínica remota mediante visión por computadora, apoyen la decisión médica con inteligencia artificial y mejoren la gestión de la entidad de salud.
+
+\subsection*{Objetivos específicos}\addcontentsline{toc}{section}{Objetivos específicos}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Asegurar la preparación de la teleconsulta:} implementar el consentimiento informado digital, la sala de espera virtual con prueba de dispositivos y la verificación biométrica de identidad (CU37 al CU39).
+\item \textbf{Ampliar la exploración clínica remota:} medir signos vitales por cámara, permitir anotaciones sobre el video y medir la movilidad articular (CU40 al CU42).
+\item \textbf{Apoyar la decisión médica con inteligencia artificial:} priorizar consultas asíncronas por fotografía, analizar la tos por audio y verificar la toma de medicamentos (CU43 al CU45).
+\item \textbf{Fortalecer la gestión de la entidad de salud:} predecir inasistencias con reasignación de turnos, vigilar brotes epidemiológicos e intercambiar historias clínicas con HL7 FHIR (CU46 al CU48).
+\item \textbf{Mantener la calidad del proyecto:} modelar cada caso de uso en UML 2.5 y Modelo C4, respetar el aislamiento multitenant y validar el incremento con pruebas automatizadas.
+\end{itemize}
+
+\prelim{Alcance}
+
+El Sprint 5 se construye sobre el incremento existente, sin modificar el comportamiento de los casos de uso CU01 al CU36. Sus módulos se distribuyen así:
+
+\textbf{a. Sistema web (panel médico y administrativo)}
+\begin{itemize}[leftmargin=*]
+\item Sala de espera del médico con admisión de pacientes (CU38).
+\item Anotaciones sobre el video de la teleconsulta (CU41).
+\item Bandeja de consultas asíncronas priorizadas (CU43).
+\item Panel de riesgo de inasistencia y reasignación de turnos (CU46).
+\item Panel de vigilancia epidemiológica con alertas (CU47).
+\item Exportación e importación de historias clínicas en HL7 FHIR (CU48).
+\end{itemize}
+
+\textbf{b. Aplicación móvil (paciente)}
+\begin{itemize}[leftmargin=*]
+\item Firma del consentimiento informado con confirmación biométrica del dispositivo (CU37).
+\item Prueba de cámara, micrófono y conexión, y espera en sala virtual (CU38).
+\item Verificación de identidad con selfie y documento (CU39).
+\item Envío de fotografías para consulta asíncrona (CU43), grabación de tos (CU44) y verificación de medicamentos por cámara (CU45).
+\end{itemize}
+
+\textbf{c. Módulos híbridos (web y móvil)}
+\begin{itemize}[leftmargin=*]
+\item Medición de signos vitales por cámara durante la teleconsulta (CU40).
+\item Medición de la movilidad articular por estimación de pose (CU42).
+\end{itemize}
+
+\textbf{Fuera del alcance:} los resultados de inteligencia artificial son orientativos y no constituyen un diagnóstico; no se integran dispositivos médicos certificados ni relojes inteligentes.
+
+\prelim{Elementos del SIBC}
+
+\subsection*{A. Hardware}\addcontentsline{toc}{section}{A. Hardware}
+
+\textbf{Servidor}
+\begin{itemize}[leftmargin=*]
+\item Procesador AMD Ryzen 5 o Intel Core i5, 16 GB de RAM, 256 GB SSD.
+\item Conexión a internet estable.
+\end{itemize}
+
+\textbf{Cliente (computadora)}
+\begin{itemize}[leftmargin=*]
+\item Procesador Intel Core i3 o AMD Ryzen 3, 4 GB de RAM como mínimo.
+\item Cámara web y micrófono (necesarios para la teleconsulta, CU40 al CU42).
+\item Conexión a internet de al menos 2 Mbps.
+\end{itemize}
+
+\textbf{Parte móvil}
+\begin{itemize}[leftmargin=*]
+\item Teléfono Android 8.0 o superior (o iOS 14 o superior), 4 GB de RAM.
+\item Cámara frontal y trasera, micrófono y lector de huella o reconocimiento facial (CU37).
+\end{itemize}
+
+\textbf{Equipos de validación}
+\begin{itemize}[leftmargin=*]
+\item Oxímetro de pulso de dedo, para contrastar la frecuencia cardiaca medida por cámara (CU40).
+\item Goniómetro o transportador, para contrastar los ángulos articulares (CU42).
+\item Soporte o trípode para el teléfono (CU42).
+\end{itemize}
+
+\subsection*{B. Software}\addcontentsline{toc}{section}{B. Software}
+
+\begin{itemize}[leftmargin=*]
+\item Gestor de base de datos PostgreSQL (Neon).
+\item Lenguajes: Python (FastAPI), TypeScript (Angular) y Dart (Flutter).
+\item Bibliotecas de inteligencia artificial: MediaPipe, ML Kit, DeepFace, scikit-learn, librosa, Ultralytics YOLO y ONNX Runtime.
+\item Interoperabilidad: biblioteca \texttt{fhir.resources} y servidor público HAPI FHIR para pruebas.
+\item Control de versiones con Git y repositorio en GitHub.
+\end{itemize}
+
+\subsection*{C. Software adicional}\addcontentsline{toc}{section}{C. Software adicional}
+
+\begin{itemize}[leftmargin=*]
+\item Enterprise Architect (modelado UML 2.5).
+\item \LaTeX{} (documentación y diagramas del Modelo C4).
+\item Google Colab y Roboflow (entrenamiento de modelos).
+\end{itemize}
+
+\prelim{Tecnología}
+
+\textbf{Para el desarrollo.} Se mantiene el marco de trabajo SCRUM y el modelado con UML, a los que se suma la metodología \textit{Spec-Driven Development} con OpenSpec: cada caso de uso se especifica con requisitos RFC~2119 y escenarios Gherkin, se define su contrato de API y solo entonces se implementa. En este sprint individual, una sola persona asume los roles de Product Owner, Scrum Master y Developer.
+
+\textbf{Para la puesta en marcha.} El backend se despliega en Render, el frontend web en Vercel y la base de datos en Neon (PostgreSQL), igual que en los sprints anteriores. Los modelos de inteligencia artificial se exportan a formatos livianos (ONNX y TensorFlow Lite) para ejecutarse en el servidor o en el propio teléfono.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5.5cm}|p{9cm}|}
+\hline
+\textbf{SISTEMA OPERATIVO} & macOS / Windows 10 \\ \hline
+\textbf{GESTOR DE BASE DE DATOS} & PostgreSQL (Neon) \\ \hline
+\textbf{PLATAFORMA DE MODELADO} & Enterprise Architect, \LaTeX{} (TikZ) \\ \hline
+\textbf{FRAMEWORK DE DESARROLLO} & Angular, FastAPI, Flutter \\ \hline
+\textbf{LENGUAJE DE PROGRAMACIÓN} & TypeScript, Python, Dart \\ \hline
+\textbf{INTELIGENCIA ARTIFICIAL} & MediaPipe, ML Kit, DeepFace, scikit-learn, YOLO \\ \hline
+\textbf{EDITOR DE CÓDIGO} & Visual Studio Code, pgAdmin \\ \hline
+\end{tabular}
+\caption{Tecnología utilizada en el Sprint 5}
+\end{table}
+
+\prelim{Costos para la puesta en marcha}
+
+Los costos corresponden al desarrollo individual del Sprint 5 (dos semanas de trabajo).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{10cm}|r|}
+\hline
+\textbf{ITEM} & \textbf{COSTO (\$)} \\ \hline
+\multicolumn{2}{|l|}{\textbf{a. Hardware}} \\ \hline
+Laptop de desarrollo (equipo existente, depreciación del periodo) & 25 \\ \hline
+Oxímetro de pulso de dedo & 10 \\ \hline
+Goniómetro y soporte para teléfono & 8 \\ \hline
+\multicolumn{2}{|l|}{\textbf{b. Software}} \\ \hline
+Enterprise Architect (versión de prueba) & 0 \\ \hline
+Google Colab, Roboflow y bibliotecas de código abierto & 0 \\ \hline
+\multicolumn{2}{|l|}{\textbf{c. Comunicaciones}} \\ \hline
+Internet (medio mes) & 15 \\ \hline
+Hosting (Render, Vercel y Neon en planes gratuitos) & 0 \\ \hline
+\multicolumn{2}{|l|}{\textbf{d. Humanos}} \\ \hline
+Desarrollador (medio mes, \$400 por mes) & 200 \\ \hline
+\multicolumn{2}{|l|}{\textbf{e. Logística}} \\ \hline
+Impresiones y material de escritorio & 7 \\ \hline
+\textbf{TOTAL} & \textbf{265} \\ \hline
+\end{tabular}
+\caption{Costos del Sprint 5}
+\end{table}
+
+\prelim{Beneficios para el cliente}
+
+\textbf{a. Tiempo.} La prueba previa de dispositivos y la sala de espera evitan los minutos perdidos al inicio de cada videollamada. La priorización de consultas asíncronas permite al especialista atender primero los casos más preocupantes, y la reasignación automática de turnos aprovecha los espacios que dejan los pacientes que no confirman.
+
+\textbf{b. Esfuerzo humano.} El médico obtiene mediciones objetivas (pulso, ángulos articulares) sin instrumentos adicionales, y la vigilancia epidemiológica reemplaza el conteo manual de diagnósticos. La exportación en HL7 FHIR evita volver a transcribir historias clínicas.
+
+\textbf{c. Costos.} Se reducen los turnos perdidos por inasistencia y las consultas presenciales evitables, como los controles de fisioterapia. Además, el consentimiento informado y la verificación de identidad disminuyen el riesgo legal de la entidad de salud.
