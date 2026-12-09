@@ -1,0 +1,213 @@
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (5,4.6);
+\node[rotate=90] at (-3.9,2.0) {:Sistema};
+\node[anchor=east] at (-0.1,4) {Pendiente de firma};\draw[black!15] (0,4)--(5,4);
+\node[anchor=east] at (-0.1,3) {Firmado};\draw[black!15] (0,3)--(5,3);
+\node[anchor=east] at (-0.1,2) {Vigente};\draw[black!15] (0,2)--(5,2);
+\node[anchor=east] at (-0.1,1) {Revocado};\draw[black!15] (0,1)--(5,1);
+\node[anchor=east] at (-0.1,0) {Reemplazado};\draw[black!15] (0,0)--(5,0);
+\draw[very thick,c4sistema] (0,4) -- (1,4) -- (1,3) -- (2,3) -- (2,2) -- (3,2) -- (3,1) -- (4,1);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\draw (5,-0.6)--(5,-0.8) node[below]{5};
+\node at (2.5,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU37: Gestionar consentimientos informados}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (3,4.6);
+\node[rotate=90] at (-3.9,2.0) {:Sistema};
+\node[anchor=east] at (-0.1,4) {Probando dispositivos};\draw[black!15] (0,4)--(3,4);
+\node[anchor=east] at (-0.1,3) {Prueba fallida};\draw[black!15] (0,3)--(3,3);
+\node[anchor=east] at (-0.1,2) {En espera};\draw[black!15] (0,2)--(3,2);
+\node[anchor=east] at (-0.1,1) {Admitido};\draw[black!15] (0,1)--(3,1);
+\node[anchor=east] at (-0.1,0) {Abandonó};\draw[black!15] (0,0)--(3,0);
+\draw[very thick,c4sistema] (0,4) -- (1,4) -- (1,3) -- (2,3);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\node at (1.5,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU38: Ingresar a sala de espera virtual y probar dispositivos}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (5,5.6);
+\node[rotate=90] at (-3.9,2.5) {:Sistema};
+\node[anchor=east] at (-0.1,5) {Sin verificar};\draw[black!15] (0,5)--(5,5);
+\node[anchor=east] at (-0.1,4) {Capturando};\draw[black!15] (0,4)--(5,4);
+\node[anchor=east] at (-0.1,3) {Procesando};\draw[black!15] (0,3)--(5,3);
+\node[anchor=east] at (-0.1,2) {Verificado};\draw[black!15] (0,2)--(5,2);
+\node[anchor=east] at (-0.1,1) {En revisión};\draw[black!15] (0,1)--(5,1);
+\node[anchor=east] at (-0.1,0) {Rechazado};\draw[black!15] (0,0)--(5,0);
+\draw[very thick,c4sistema] (0,5) -- (1,5) -- (1,4) -- (2,4) -- (2,3) -- (3,3) -- (3,2) -- (4,2);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\draw (5,-0.6)--(5,-0.8) node[below]{5};
+\node at (2.5,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU39: Verificar identidad del paciente con biometría}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (6,5.6);
+\node[rotate=90] at (-3.9,2.5) {:Sistema};
+\node[anchor=east] at (-0.1,5) {Listo};\draw[black!15] (0,5)--(6,5);
+\node[anchor=east] at (-0.1,4) {Ubicando rostro};\draw[black!15] (0,4)--(6,4);
+\node[anchor=east] at (-0.1,3) {Midiendo};\draw[black!15] (0,3)--(6,3);
+\node[anchor=east] at (-0.1,2) {Calculando};\draw[black!15] (0,2)--(6,2);
+\node[anchor=east] at (-0.1,1) {Resultado registrado};\draw[black!15] (0,1)--(6,1);
+\node[anchor=east] at (-0.1,0) {Calidad baja};\draw[black!15] (0,0)--(6,0);
+\draw[very thick,c4sistema] (0,5) -- (1,5) -- (1,4) -- (2,4) -- (2,3) -- (3,3) -- (3,2) -- (4,2) -- (4,1) -- (5,1);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\draw (5,-0.6)--(5,-0.8) node[below]{5};
+\draw (6,-0.6)--(6,-0.8) node[below]{6};
+\node at (3.0,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU40: Medir signos vitales con la cámara}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (5,3.6);
+\node[rotate=90] at (-3.9,1.5) {:Sistema};
+\node[anchor=east] at (-0.1,3) {Video en vivo};\draw[black!15] (0,3)--(5,3);
+\node[anchor=east] at (-0.1,2) {Fotograma congelado};\draw[black!15] (0,2)--(5,2);
+\node[anchor=east] at (-0.1,1) {Anotando};\draw[black!15] (0,1)--(5,1);
+\node[anchor=east] at (-0.1,0) {Captura guardada};\draw[black!15] (0,0)--(5,0);
+\draw[very thick,c4sistema] (0,3) -- (1,3) -- (1,2) -- (2,2) -- (2,1) -- (3,1) -- (3,0) -- (4,0);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\draw (5,-0.6)--(5,-0.8) node[below]{5};
+\node at (2.5,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU41: Anotar sobre el video de la teleconsulta}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (5,3.6);
+\node[rotate=90] at (-3.9,1.5) {:Sistema};
+\node[anchor=east] at (-0.1,3) {Seleccionando articulación};\draw[black!15] (0,3)--(5,3);
+\node[anchor=east] at (-0.1,2) {Detectando pose};\draw[black!15] (0,2)--(5,2);
+\node[anchor=east] at (-0.1,1) {Midiendo ángulo};\draw[black!15] (0,1)--(5,1);
+\node[anchor=east] at (-0.1,0) {Medición registrada};\draw[black!15] (0,0)--(5,0);
+\draw[very thick,c4sistema] (0,3) -- (1,3) -- (1,2) -- (2,2) -- (2,1) -- (3,1) -- (3,0) -- (4,0);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\draw (5,-0.6)--(5,-0.8) node[below]{5};
+\node at (2.5,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU42: Medir la movilidad articular por visión computacional}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (5,4.6);
+\node[rotate=90] at (-3.9,2.0) {:Sistema};
+\node[anchor=east] at (-0.1,4) {Pendiente};\draw[black!15] (0,4)--(5,4);
+\node[anchor=east] at (-0.1,3) {Priorizada};\draw[black!15] (0,3)--(5,3);
+\node[anchor=east] at (-0.1,2) {En revisión};\draw[black!15] (0,2)--(5,2);
+\node[anchor=east] at (-0.1,1) {Respondida};\draw[black!15] (0,1)--(5,1);
+\node[anchor=east] at (-0.1,0) {Vencida};\draw[black!15] (0,0)--(5,0);
+\draw[very thick,c4sistema] (0,4) -- (1,4) -- (1,3) -- (2,3) -- (2,2) -- (3,2) -- (3,1) -- (4,1);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\draw (5,-0.6)--(5,-0.8) node[below]{5};
+\node at (2.5,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU43: Gestionar teleconsulta asíncrona con priorización por IA}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (5,4.6);
+\node[rotate=90] at (-3.9,2.0) {:Sistema};
+\node[anchor=east] at (-0.1,4) {Grabando};\draw[black!15] (0,4)--(5,4);
+\node[anchor=east] at (-0.1,3) {Validando audio};\draw[black!15] (0,3)--(5,3);
+\node[anchor=east] at (-0.1,2) {Analizando};\draw[black!15] (0,2)--(5,2);
+\node[anchor=east] at (-0.1,1) {Resultado disponible};\draw[black!15] (0,1)--(5,1);
+\node[anchor=east] at (-0.1,0) {Sin tos detectada};\draw[black!15] (0,0)--(5,0);
+\draw[very thick,c4sistema] (0,4) -- (1,4) -- (1,3) -- (2,3) -- (2,2) -- (3,2) -- (3,1) -- (4,1);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\draw (5,-0.6)--(5,-0.8) node[below]{5};
+\node at (2.5,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU44: Analizar la tos por audio}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (4,4.6);
+\node[rotate=90] at (-3.9,2.0) {:Sistema};
+\node[anchor=east] at (-0.1,4) {Dosis pendiente};\draw[black!15] (0,4)--(4,4);
+\node[anchor=east] at (-0.1,3) {Reconociendo};\draw[black!15] (0,3)--(4,3);
+\node[anchor=east] at (-0.1,2) {Toma verificada};\draw[black!15] (0,2)--(4,2);
+\node[anchor=east] at (-0.1,1) {Alerta};\draw[black!15] (0,1)--(4,1);
+\node[anchor=east] at (-0.1,0) {Registro manual};\draw[black!15] (0,0)--(4,0);
+\draw[very thick,c4sistema] (0,4) -- (1,4) -- (1,3) -- (2,3) -- (2,2) -- (3,2);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\node at (2.0,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU45: Verificar la toma de medicamentos con la cámara}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (5,5.6);
+\node[rotate=90] at (-3.9,2.5) {:Sistema};
+\node[anchor=east] at (-0.1,5) {Programada};\draw[black!15] (0,5)--(5,5);
+\node[anchor=east] at (-0.1,4) {Riesgo calculado};\draw[black!15] (0,4)--(5,4);
+\node[anchor=east] at (-0.1,3) {Recordatorio reforzado};\draw[black!15] (0,3)--(5,3);
+\node[anchor=east] at (-0.1,2) {Confirmada};\draw[black!15] (0,2)--(5,2);
+\node[anchor=east] at (-0.1,1) {Ofrecida a lista de espera};\draw[black!15] (0,1)--(5,1);
+\node[anchor=east] at (-0.1,0) {Reasignada};\draw[black!15] (0,0)--(5,0);
+\draw[very thick,c4sistema] (0,5) -- (1,5) -- (1,4) -- (2,4) -- (2,3) -- (3,3) -- (3,2) -- (4,2);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\draw (5,-0.6)--(5,-0.8) node[below]{5};
+\node at (2.5,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU46: Predecir inasistencias y reasignar turnos}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (5,3.6);
+\node[rotate=90] at (-3.9,1.5) {:Sistema};
+\node[anchor=east] at (-0.1,3) {Monitoreando};\draw[black!15] (0,3)--(5,3);
+\node[anchor=east] at (-0.1,2) {Calculando umbral};\draw[black!15] (0,2)--(5,2);
+\node[anchor=east] at (-0.1,1) {Alerta activa};\draw[black!15] (0,1)--(5,1);
+\node[anchor=east] at (-0.1,0) {Alerta atendida};\draw[black!15] (0,0)--(5,0);
+\draw[very thick,c4sistema] (0,3) -- (1,3) -- (1,2) -- (2,2) -- (2,1) -- (3,1) -- (3,0) -- (4,0);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\draw (5,-0.6)--(5,-0.8) node[below]{5};
+\node at (2.5,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU47: Gestionar vigilancia epidemiológica}\end{figure}
+
+\begin{figure}[H]\centering\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=1.6cm,y=0.55cm,font=\scriptsize]
+\draw (-4.2,-0.6) rectangle (4,5.6);
+\node[rotate=90] at (-3.9,2.5) {:Sistema};
+\node[anchor=east] at (-0.1,5) {Solicitada};\draw[black!15] (0,5)--(4,5);
+\node[anchor=east] at (-0.1,4) {Validando consentimiento};\draw[black!15] (0,4)--(4,4);
+\node[anchor=east] at (-0.1,3) {Mapeando recursos};\draw[black!15] (0,3)--(4,3);
+\node[anchor=east] at (-0.1,2) {Validando esquema};\draw[black!15] (0,2)--(4,2);
+\node[anchor=east] at (-0.1,1) {Exportada};\draw[black!15] (0,1)--(4,1);
+\node[anchor=east] at (-0.1,0) {Rechazada};\draw[black!15] (0,0)--(4,0);
+\draw[very thick,c4sistema] (0,5) -- (1,5) -- (1,4) -- (2,4) -- (2,0) -- (3,0);
+\draw (0,-0.6)--(0,-0.8) node[below]{0};
+\draw (1,-0.6)--(1,-0.8) node[below]{1};
+\draw (2,-0.6)--(2,-0.8) node[below]{2};
+\draw (3,-0.6)--(3,-0.8) node[below]{3};
+\draw (4,-0.6)--(4,-0.8) node[below]{4};
+\node at (2.0,-1.9) {tiempo (pasos del escenario principal)};
+\end{tikzpicture}}\caption{Diagrama de tiempo CU48: Intercambiar historias clínicas con HL7 FHIR}\end{figure}
