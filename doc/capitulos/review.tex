@@ -1,0 +1,53 @@
+\section{Sprint Review}
+Revisión del incremento con el docente (Product Owner académico) el 9 de diciembre de 2026.
+
+\begin{longtable}{|p{1.6cm}|p{5.6cm}|p{2.3cm}|p{4.5cm}|}
+\caption{Sprint Review del Sprint 5}\\ \hline
+\rowcolor{teal!15}\textbf{Paquete} & \textbf{Casos de uso} & \textbf{Estado} & \textbf{Observación}\\ \hline\endfirsthead
+\hline\rowcolor{teal!15}\textbf{Paquete} & \textbf{Casos de uso} & \textbf{Estado} & \textbf{Observación}\\ \hline\endhead
+P1 & CU37 Consentimientos, CU38 Sala de espera, CU39 Identidad biométrica & Diseñado & Modelo C4, secuencia, estados y clases completos. \\ \hline
+P2 & CU40 Signos por rPPG, CU41 Telestración, CU42 Movilidad articular & Diseñado & Requiere calibrar con oxímetro y goniómetro. \\ \hline
+P3 & CU43 Consulta asíncrona + piel, CU44 Tos, CU45 Pastillas & Diseñado & Resultados de IA solo orientativos (RNF-19). \\ \hline
+P4 & CU46 Inasistencia, CU47 Epidemiología, CU48 HL7 FHIR & Diseñado & Reutiliza CU07, CU20 y CU28. \\ \hline
+\end{longtable}
+
+El estado de implementación y los resultados del plan de pruebas (tabla de pruebas) se actualizan al ejecutar el código del sprint.
+
+\section{Sprint Retrospective}
+\begin{longtable}{|p{4.6cm}|p{4.6cm}|p{4.6cm}|}
+\caption{Retrospectiva del Sprint 5}\\ \hline
+\rowcolor{teal!15}\textbf{¿Qué salió bien?} & \textbf{¿Qué se puede mejorar?} & \textbf{Acciones}\\ \hline\endfirsthead
+Casos de uso innovadores sin repetir los del grupo ni los de los compañeros. & El backlog (107 h) es exigente para un solo desarrollador en 7 días. & Priorizar P1 y P4, que tienen menor riesgo técnico. \\ \hline
+Diseño generado por scripts (EA y \LaTeX), fácil de regenerar. & La versión de prueba de EA deja marca de agua. & Exportar de nuevo con licencia académica. \\ \hline
+Se reutilizan módulos existentes (CU07, CU14, CU20, CU28). & Hay pocos datos clínicos reales para los modelos de IA. & Usar datasets públicos (ISIC, COUGHVID) y marcar los resultados como orientativos. \\ \hline
+\end{longtable}
+
+\section{Reportes Burnup y Burndown}
+Horas del backlog (107 h) distribuidas en los 7 días del sprint según el cronograma. La línea \emph{planificada} sigue el cronograma; se actualiza con las horas reales al implementar.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.7cm,y=0.045cm,font=\scriptsize]
+\draw[->](0,0)--(7.4,0) node[right]{Día};\draw[->](0,0)--(0,120) node[above]{Horas};
+\foreach \y in {0,20,...,100}{\draw[black!15](0,\y)--(7,\y);\node[left] at (0,\y){\y};}
+\foreach \x/\d in {0/2,1/3,2/4,3/5,4/6,5/7,6/8,7/9}{\node[below] at (\x,0){\d/12};}
+\draw[dashed,black!60,thick](0,107)--(7,0);
+\draw[very thick,c4sistema] (0,107)--(1,98)--(2,84)--(3,70)--(4,52)--(5,33)--(6,14)--(7,0);
+\draw[very thick,orange] (0,0)--(1,9)--(2,23)--(3,37)--(4,55)--(5,74)--(6,93)--(7,107);
+\node[c4sistema,right] at (5.2,60){Burndown (pendiente)};\node[orange,right] at (2.6,112){Burnup (completado)};
+\node[black!60,right] at (1.5,100){Ideal};
+\end{tikzpicture}
+\caption{Burndown y Burnup planificados del Sprint 5}\end{figure}
+
+\section{Gráfica de esfuerzo y datos de esfuerzo}
+\begin{table}[H]\centering\caption{Esfuerzo planificado por paquete}
+\begin{tabular}{|l|c|c|}\hline\rowcolor{teal!15}\textbf{Actividad} & \textbf{Horas} & \textbf{\%}\\\hline
+Planificación y especificación & 10 & 9 \\ P1 Preparación & 20 & 19 \\ P2 Exploración & 22 & 21 \\
+P3 Asistencia IA & 26 & 24 \\ P4 Gestión & 19 & 18 \\ Pruebas y cierre & 10 & 9 \\\hline \textbf{Total} & \textbf{107} & \textbf{100}\\\hline
+\end{tabular}\end{table}
+
+\section{Scrum TaskBoard}
+\begin{table}[H]\centering\caption{TaskBoard al cierre del diseño (9/12)}
+\begin{tabular}{|p{3.2cm}|p{3.2cm}|p{3.2cm}|p{3.2cm}|}\hline
+\rowcolor{teal!15}\textbf{Backlog} & \textbf{To Do} & \textbf{Doing} & \textbf{Done}\\\hline
+Ajustes tras la revisión del docente & Pruebas PR-01 a PR-61 & Implementación P1--P4 & Planificación, historias 3C, C4, UML 2.5 en EA, Daily Scrum \\\hline
+\end{tabular}\end{table}
