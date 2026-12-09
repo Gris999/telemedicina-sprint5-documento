@@ -5,3 +5,11 @@ doc/*.out
 doc/tools/doc-grupal.txt
 __pycache__/
 codigo/
+
+# Datos y entornos de entrenamiento de IA (Sprint 5): pesados, se descargan con los scripts
+ia_datos/
+ia_entrenamiento/.venv/
+ia_entrenamiento/runs_pastillas/
+ia_entrenamiento/*.pt
+ia_entrenamiento/__pycache__/
+runs/

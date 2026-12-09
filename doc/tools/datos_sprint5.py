@@ -103,7 +103,7 @@ TAREAS_CU = {
          ("Frontend Móvil", "Recepción y dibujo de anotaciones del médico", 2),
          ("Backend", "Almacenamiento de capturas anotadas en la ficha (CU09)", 1)],
     42: [("Frontend Móvil", "Estimación de pose con ML Kit y cálculo de ángulos", 3),
-         ("Frontend Web", "Estimación de pose con MediaPipe y gráfico de evolución", 2),
+         ("Frontend Web", "Tabla de evolución de la movilidad por paciente", 2),
          ("Backend", "Registro de mediciones articulares en la HCE (CU28)", 1)],
     43: [("Backend", "Consultas asíncronas, plazo de respuesta y clasificación ONNX de lesiones", 4),
          ("Frontend Móvil", "Envío de fotografías y seguimiento de la respuesta", 2),

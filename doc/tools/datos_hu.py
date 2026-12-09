@@ -82,7 +82,7 @@ HU = [
       "El paciente recibe una notificación cuando el médico responde (CU20)."]),
     (43, "Médico", "Web", 5, 4,
      "Como médico, quiero ver las consultas asíncronas ordenadas por una prioridad sugerida por IA, para atender primero los casos más preocupantes.",
-     "El clasificador (MobileNetV2 entrenado con ISIC) da una probabilidad; el médico siempre puede cambiar la prioridad.",
+     "El clasificador (MobileNetV3-Small ajustado con imágenes de ISIC) da una probabilidad; el médico siempre puede cambiar la prioridad.",
      ["La bandeja muestra prioridad, confianza del modelo y tiempo restante.",
       "El resultado de la IA se rotula como orientativo.",
       "Al responder, la consulta pasa a estado respondida."]),
