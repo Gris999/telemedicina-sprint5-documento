@@ -220,6 +220,16 @@ function exportar(d, archivo, auto) { LOG.WriteLine("exp " + archivo);
               f'c.DiagramID = d.DiagramID; c.Update();')
             if ret:
                 w('try { c.MiscData(3); } catch (e) {} try { r.Execute("UPDATE t_connector SET PDATA4=\'1\' WHERE Connector_ID=" + c.ConnectorID); } catch (e) {}')
+        SUB = {"alt": 0, "opt": 1, "loop": 4}
+        Y = lambda k: 133 + (k - 1) * 35.5
+        for tipo, parts_f in U.FRAGMENTOS.get(n, []):
+            a0, b0 = parts_f[0][1], parts_f[-1][2]
+            top, bot = int(Y(a0) - 24), int(Y(b0) + 17)
+            w(f'var fr = ps.Elements.AddNew("", "InteractionFragment"); fr.Subtype = {SUB[tipo]}; fr.Update();')
+            for g, a1, b1 in parts_f:
+                tam = int((Y(b1) + 17) - (Y(a1) - 24 if a1 == a0 else Y(a1) - 17))
+                w(f'var pt = fr.Partitions.AddNew({js_str(g)}, ""); pt.Size = {tam}; fr.Update();')
+            w(f'poner(d, fr, 10, {top}, {len(parts) * 170 + 10}, {bot - top});')
         w(f'exportar(d, "seq_cu{n}", false);')
 
     # ---------- Estado ----------

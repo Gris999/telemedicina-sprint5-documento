@@ -274,3 +274,19 @@ def pasos_tiempo(cu):
     parts, msgs = SECUENCIAS[cu]
     pasos = [m[2].split("(")[0] if not m[3] else m[2] for m in msgs if not m[3]]
     return pasos[:8]
+
+# Fragmentos combinados por CU: (tipo, [(guarda, primer_msg, ultimo_msg), ...]) — mensajes numerados desde 1
+FRAGMENTOS = {
+    37: [("opt", [("biometría OK", 9, 14)])],
+    38: [("opt", [("médico admite", 6, 11)])],
+    39: [("opt", [("prueba de vida OK", 5, 11)])],
+    40: [("loop", [("cada fotograma durante 20 s", 2, 4)])],
+    41: [("loop", [("mientras el médico dibuja", 2, 4)]), ("opt", [("guardar captura", 6, 8)])],
+    42: [("loop", [("cada fotograma", 2, 5)])],
+    43: [("opt", [("médico responde", 9, 11)])],
+    44: [("opt", [("tos detectada", 5, 9)])],
+    45: [("alt", [("coincide", 7, 7), ("no coincide", 8, 8)])],
+    46: [("loop", [("cada cita de mañana", 4, 7)]), ("opt", [("sin confirmar 2 h antes", 9, 10)])],
+    47: [("opt", [("casos > umbral", 5, 5)])],
+    48: [("opt", [("consentimiento vigente", 5, 9)])],
+}
