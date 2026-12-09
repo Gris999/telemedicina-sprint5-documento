@@ -4,3 +4,4 @@ doc/*.toc
 doc/*.out
 doc/tools/doc-grupal.txt
 __pycache__/
+codigo/
