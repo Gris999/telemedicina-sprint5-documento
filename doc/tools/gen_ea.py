@@ -215,6 +215,25 @@ def casos_de_uso():
         d.exportar()
 
 
+
+# ====================================================================== paquetes y casos de uso (3.9)
+def paquetes_cu():
+    w('var pPK = paquete(raiz, "Paquetes y casos de uso"); var pk = {}; var uk = {};')
+    for p, nombre in D.PAQUETES.items():
+        cus = [n for n in NOMBRE_CU if PAQ_CU[n] == p]
+        d = Diag("pPK", f"{nombre} ({p})", "Package", f"pkg_{p.lower()}")
+        FILA, Y0 = 150, 60
+        alto = FILA * (len(cus) - 1) + 120
+        w(f'pk[{js(p)}] = paquete(pPK, {js(f"{nombre} ({p})")});')
+        d.poner(f'pk[{js(p)}].Element', 40, Y0, 330, alto, p)
+        for i, n in enumerate(cus):
+            w(f'uk[{n}] = elemento(pPK, {js(f"CU{n}. {NOMBRE_CU[n]}")}, "UseCase");')
+            y = Y0 + 60 + FILA * i
+            d.poner(f"uk[{n}]", 620, y - 45, 220, 90, n)
+            conectar(f"uk[{n}]", f'pk[{js(p)}].Element', "Realisation", "", "trace",
+                     ruta=[(500, y)], etiqueta=(0, -12))
+        d.exportar()
+
 # ====================================================================== secuencia y comunicación
 def secuencias():
     w('var pSeq = paquete(raiz, "Lógica de negocio");')
@@ -566,7 +585,7 @@ def arquitectura():
 
 
 def generar():
-    for f in (casos_de_uso, secuencias, estados, datos, navegacion, arquitectura):
+    for f in (casos_de_uso, paquetes_cu, secuencias, estados, datos, navegacion, arquitectura):
         if not SOLO or f.__name__ in SOLO:
             f()
     w('r.CloseFile(); r.Exit(); WScript.Echo(exportados.join("\\n"));')
