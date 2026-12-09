@@ -99,3 +99,60 @@ if __name__ == "__main__":
     lista_cu()
     paquetes()
     print(f"Tablas generadas en {os.path.normpath(SALIDA)} (backlog: {total} h)")
+
+
+# ---- Capítulo 5: historias de usuario, objetivos y plan de pruebas ----
+import datos_hu as H  # noqa: E402
+
+
+def hu_ids():
+    return [f"HU5-{H.PRIMER_HU + i}" for i in range(len(H.HU))]
+
+
+def historias():
+    ids = hu_ids()
+    nombres = {c[0]: c[1] for c in D.CASOS_USO}
+    out = []
+    for hid, (cu, rol, plat, pts, h, hist, conv, crit) in zip(ids, H.HU):
+        crits = "".join(rf"\item {esc(c)}" for c in crit)
+        out.append(rf"""\begin{{table}}[H]
+\centering\small
+\begin{{tabular}}{{|p{{3.2cm}}|p{{11cm}}|}}
+\hline
+\multicolumn{{2}}{{|l|}}{{\cellcolor{{teal!15}}\textbf{{{hid} --- CU{cu}. {esc(nombres[cu])}}}}} \\ \hline
+\textbf{{Rol / Plataforma}} & {esc(rol)} / {esc(plat)} \\ \hline
+\textbf{{Estimación}} & {pts} puntos (Planning Póker) --- {h} horas \\ \hline
+\textbf{{Tarjeta}} & {esc(hist)} \\ \hline
+\textbf{{Conversación}} & {esc(conv)} \\ \hline
+\textbf{{Confirmación}} & \vspace{{-4pt}}\begin{{itemize}}[leftmargin=*,nosep]{crits}\end{{itemize}}\vspace{{-8pt}} \\ \hline
+\end{{tabular}}
+\end{{table}}
+""")
+    escribir("historias.tex", "\n".join(out))
+    # Objetivos del sprint: HU agrupadas por CU
+    por_cu = {}
+    for hid, hu in zip(ids, H.HU):
+        por_cu.setdefault(hu[0], []).append((hid, hu[2]))
+    filas = []
+    for n, nom, *_ in D.CASOS_USO:
+        hs = por_cu[n]
+        plats = sorted({p.strip() for _, pl in hs for p in pl.split("/")})
+        filas.append([r"\newline ".join(h for h, _ in hs), f"CU{n}. {esc(nom)}", " / ".join(plats)])
+    escribir("objetivos.tex", tabla_larga(r"|p{2.2cm}|p{9.4cm}|p{2.6cm}|",
+             ["HU", "Casos de uso", "Plataforma"], filas, "Historias de usuario del Sprint 5"))
+    # Planning póker
+    total_p = sum(hu[3] for hu in H.HU)
+    filas = [[hid, f"CU{hu[0]}", esc(hu[1]), str(hu[3]), f"{hu[4]} h"] for hid, hu in zip(ids, H.HU)]
+    filas.append(["", "", r"\textbf{Total}", rf"\textbf{{{total_p}}}", rf"\textbf{{{sum(hu[4] for hu in H.HU)} h}}"])
+    escribir("poker.tex", tabla_larga(r"|p{2cm}|p{1.4cm}|p{5.4cm}|p{2.2cm}|p{2cm}|",
+             ["HU", "CU", "Rol", "Puntos", "Horas"], filas, "Estimación con Planning Póker (escala Fibonacci)"))
+    # Plan de pruebas a partir de criterios
+    filas, k = [], 1
+    for hid, hu in zip(ids, H.HU):
+        for c in hu[7]:
+            filas.append([f"PR-{k:02d}", hid, esc(c), "Pendiente"]); k += 1
+    escribir("plan_pruebas.tex", tabla_larga(r"|p{1.4cm}|p{1.9cm}|p{9.2cm}|p{1.8cm}|",
+             ["ID", "HU", "Criterio de aceptación", "Resultado"], filas, "Plan de pruebas del Sprint 5"))
+
+
+historias()

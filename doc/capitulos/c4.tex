@@ -1,0 +1,141 @@
+% Modelo C4 del Sprint 5 dibujado con TikZ (colores de la notación C4 estándar)
+\tikzset{
+  c4/.style={rectangle, rounded corners=3pt, draw=none, align=center, text=white,
+             font=\scriptsize, inner sep=5pt, text width=#1},
+  c4/.default=3.2cm,
+  persona/.style={c4=2.6cm, fill=c4persona},
+  sistema/.style={c4, fill=c4sistema},
+  contenedor/.style={c4, fill=c4contenedor},
+  componente/.style={c4=3cm, fill=c4componente, text=black},
+  externo/.style={c4, fill=c4externo},
+  bd/.style={cylinder, shape border rotate=90, aspect=0.18, draw=none, fill=c4contenedor,
+             text=white, align=center, font=\scriptsize, text width=2.6cm, inner sep=4pt},
+  rel/.style={-{Stealth[length=2mm]}, dashed, draw=black!60, font=\tiny, text=black!75},
+  limite/.style={draw=black!45, dashed, rounded corners=4pt, inner sep=10pt},
+  etiq/.style={font=\scriptsize\bfseries, text=black!70, anchor=north west},
+}
+\definecolor{c4persona}{HTML}{08427B}
+\definecolor{c4sistema}{HTML}{1168BD}
+\definecolor{c4contenedor}{HTML}{438DD5}
+\definecolor{c4componente}{HTML}{85BBF0}
+\definecolor{c4externo}{HTML}{8C8496}
+\newcommand{\cfour}[3]{\textbf{#1}\\[-1pt]{\tiny[#2]}\\[2pt]{\tiny #3}}
+
+\paragraph{Nivel 1: diagrama de contexto del sistema.}
+Muestra la plataforma como una caja negra, sus usuarios y los sistemas externos con los que se comunica, incluidos los nuevos servicios del Sprint 5.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.4cm and 1.2cm]
+\node[persona] (pac) {\cfour{Paciente}{Persona}{Agenda, firma su consentimiento, se verifica y se atiende por teleconsulta.}};
+\node[persona, right=of pac] (med) {\cfour{Médico}{Persona}{Atiende, mide signos y movilidad, revisa apoyos de IA.}};
+\node[persona, right=of med] (adm) {\cfour{Administrador / Recepción}{Persona}{Gestiona la entidad, inasistencias y brotes.}};
+\node[sistema, below=1.8cm of med, text width=4.4cm] (sis) {\cfour{Plataforma de Telemedicina}{Sistema de software}{SaaS multitenant web y móvil con teleconsulta segura, accesible e inteligente.}};
+\node[externo, below left=1.8cm and 0.4cm of sis] (stun) {\cfour{Servidores STUN/TURN}{Sistema externo}{Conexión WebRTC.}};
+\node[externo, left=0.6cm of stun] (notif) {\cfour{FCM / SMS / Correo}{Sistema externo}{Notificaciones y recordatorios.}};
+\node[externo, below right=1.8cm and 0.4cm of sis] (fhir) {\cfour{Servidor HL7 FHIR}{Sistema externo}{Otra institución (HAPI FHIR).}};
+\node[externo, right=0.6cm of fhir] (r2) {\cfour{Almacenamiento R2}{Sistema externo}{Imágenes, audios y capturas.}};
+\node[externo, below=1.8cm of sis] (os) {\cfour{Biometría del dispositivo}{Sistema externo}{Huella o rostro (Android / iOS).}};
+\draw[rel] (pac) -- node[left, pos=0.4]{Usa (HTTPS)} (sis);
+\draw[rel] (med) -- node[right]{Usa (HTTPS)} (sis);
+\draw[rel] (adm) -- node[right, pos=0.4]{Usa (HTTPS)} (sis);
+\draw[rel] (sis) -- node[left]{Envía avisos} (notif);
+\draw[rel] (sis) -- node[left]{ICE} (stun);
+\draw[rel] (sis) -- node[right]{Intercambia FHIR} (fhir);
+\draw[rel] (sis) -- node[right]{Guarda archivos} (r2);
+\draw[rel] (sis) -- node[right]{Confirma firma} (os);
+\end{tikzpicture}}
+\caption{C4 nivel 1: contexto del sistema}
+\end{figure}
+
+\paragraph{Nivel 2: diagrama de contenedores.}
+Descompone la plataforma en sus aplicaciones y almacenes de datos. En el Sprint 5 se agrega el \textbf{servicio de inferencia de IA} dentro del backend y los modelos que se ejecutan en el teléfono.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.3cm and 1.1cm]
+\node[persona] (pac) {\cfour{Paciente}{Persona}{}};
+\node[persona, right=3.2cm of pac] (med) {\cfour{Médico / Admin.}{Persona}{}};
+\node[contenedor, below=1.4cm of pac] (movil) {\cfour{Aplicación móvil}{Flutter, Dart, ML Kit}{Consentimiento, prueba de dispositivos, selfie, pose, tos y pastillas.}};
+\node[contenedor, below=1.4cm of med] (web) {\cfour{Aplicación web}{Angular 21, MediaPipe}{Sala de espera, rPPG, anotaciones, bandejas y paneles.}};
+\node[contenedor, below=1.6cm of $(movil)!0.5!(web)$, text width=4cm] (api) {\cfour{API backend}{FastAPI, SQLAlchemy}{Reglas de negocio, multitenancy, WebSocket de sala y señalización WebRTC.}};
+\node[contenedor, right=1.2cm of api] (ia) {\cfour{Servicio de inferencia IA}{Python, ONNX, scikit-learn, YOLO}{Rostros, rPPG, piel, tos, pastillas, inasistencia.}};
+\node[contenedor, left=1.2cm of api] (job) {\cfour{Tareas programadas}{APScheduler}{Riesgo de inasistencia y detección de brotes.}};
+\node[bd, below=1.5cm of api] (db) {\textbf{Base de datos}\\{\tiny[PostgreSQL, Neon]}\\{\tiny Datos clínicos por entidad.}};
+\node[externo, right=1.2cm of db] (r2) {\cfour{Almacenamiento R2}{Sistema externo}{Archivos binarios.}};
+\node[externo, left=1.2cm of db] (fhir) {\cfour{Servidor FHIR}{Sistema externo}{Intercambio HL7.}};
+\begin{scope}[on background layer]
+\node[limite, fit=(movil)(web)(api)(ia)(job)(db)] (lim) {};
+\end{scope}
+\node[etiq] at (lim.north west) {Plataforma de Telemedicina [Sistema de software]};
+\draw[rel] (pac) -- node[left]{Usa} (movil);
+\draw[rel] (med) -- node[right]{Usa} (web);
+\draw[rel] (movil) -- node[left]{REST / WSS} (api);
+\draw[rel] (web) -- node[right]{REST / WSS} (api);
+\draw[rel, <->] (movil) -- node[above]{WebRTC (video y DataChannel)} (web);
+\draw[rel] (api) -- node[above]{Inferencia} (ia);
+\draw[rel] (job) -- node[above]{Usa} (api);
+\draw[rel] (api) -- node[right]{SQL} (db);
+\draw[rel] (api) -- (r2);
+\draw[rel] (api) -- (fhir);
+\end{tikzpicture}}
+\caption{C4 nivel 2: contenedores}
+\end{figure}
+
+\paragraph{Nivel 3: diagrama de componentes del backend.}
+Muestra los módulos nuevos del Sprint 5 dentro de la API y su relación con los módulos existentes del proyecto grupal (en gris claro).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.9cm and 0.8cm]
+\node[contenedor] (cli) {\cfour{Aplicaciones web y móvil}{Angular / Flutter}{}};
+\node[componente, below left=1.3cm and 2.6cm of cli] (cons) {\cfour{consentimientos}{Router, servicio}{CU37: firma, sello y revocación.}};
+\node[componente, right=of cons] (sala) {\cfour{sala\_espera}{WebSocket}{CU38: espera y admisión.}};
+\node[componente, right=of sala] (ident) {\cfour{verificacion\_identidad}{Servicio}{CU39: rostro y prueba de vida.}};
+\node[componente, right=of ident] (expl) {\cfour{exploracion\_remota}{Servicio}{CU40–CU42: signos, anotaciones, ángulos.}};
+\node[componente, below=of cons] (asin) {\cfour{consulta\_asincrona}{Servicio}{CU43: fotos, prioridad y plazo.}};
+\node[componente, right=of asin] (tos) {\cfour{analisis\_tos}{Servicio}{CU44: MFCC y clasificación.}};
+\node[componente, right=of tos] (med) {\cfour{verificacion\_medicamento}{Servicio}{CU45: detección YOLO.}};
+\node[componente, right=of med] (inas) {\cfour{prediccion\_inasistencia}{Servicio}{CU46: riesgo y reasignación.}};
+\node[componente, below=of asin] (epi) {\cfour{vigilancia\_epidemiologica}{Servicio}{CU47: alertas de brotes.}};
+\node[componente, right=of epi] (fhir) {\cfour{interoperabilidad\_fhir}{Servicio}{CU48: exportar e importar.}};
+\node[componente, right=of fhir, fill=black!12] (exist) {\cfour{Módulos existentes}{CU07, CU14, CU17, CU20, CU21, CU28}{Teleconsulta, HCE, tratamientos, avisos.}};
+\node[componente, right=of exist, fill=c4contenedor, text=white] (ia) {\cfour{Motor de inferencia}{ONNX, sklearn, YOLO}{Modelos cargados al iniciar.}};
+\node[bd, below=1.3cm of fhir] (db) {\textbf{Base de datos}\\{\tiny[PostgreSQL]}};
+\begin{scope}[on background layer]
+\node[limite, fit=(cons)(expl)(epi)(ia)] (lim) {};
+\end{scope}
+\node[etiq] at (lim.north west) {API backend [Contenedor: FastAPI]};
+\draw[rel] (cli) -- node[right]{JSON / HTTPS} (lim.north);
+\draw[rel] (lim.south) -- node[right]{SQLAlchemy} (db);
+\draw[rel] (expl.south) -- (ia.north);
+\draw[rel] (inas.south) -- (exist.north);
+\end{tikzpicture}}
+\caption{C4 nivel 3: componentes del backend}
+\end{figure}
+
+\paragraph{Nivel 4: diagrama de código.}
+Detalla la estructura interna de un componente representativo, \texttt{consentimientos} (CU37). Los demás módulos siguen el mismo patrón del proyecto: \texttt{router}, \texttt{service}, \texttt{schemas} y \texttt{models}. Las clases completas del sprint se presentan en el diseño de la lógica de negocio.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+  clase/.style={rectangle split, rectangle split parts=3, draw=c4sistema, fill=c4componente!35,
+                font=\scriptsize, text width=4.3cm, align=left, rectangle split part fill={c4componente,white,white}},
+  node distance=1.2cm and 1.4cm]
+\node[clase] (router) {\textbf{\centering ConsentimientoRouter}\nodepart{second}\texttt{prefix = /consentimientos}\nodepart{third}\texttt{+ firmar(dto)}\\\texttt{+ listar\_paciente(id)}\\\texttt{+ revocar(id, motivo)}\\\texttt{+ vigente(id\_paciente)}};
+\node[clase, right=of router] (serv) {\textbf{ConsentimientoService}\nodepart{second}\texttt{- session: Session}\\\texttt{- auditoria: AuditService}\nodepart{third}\texttt{+ firmar(...): Consentimiento}\\\texttt{+ revocar(...)}\\\texttt{+ exigir\_vigente(...)}\\\texttt{- sellar(contenido, firma): str}};
+\node[clase, below=of router] (schema) {\textbf{FirmaConsentimientoIn}\nodepart{second}\texttt{id\_plantilla: int}\\\texttt{firma\_png: str}\\\texttt{biometria\_ok: bool}\\\texttt{dispositivo: str}\nodepart{third}\texttt{<<Pydantic>>}};
+\node[clase, below=of serv] (model) {\textbf{Consentimiento}\nodepart{second}\texttt{id, id\_clinica, id\_paciente}\\\texttt{version, estado, sello\_sha256}\\\texttt{firmado\_en, revocado\_en}\nodepart{third}\texttt{<<SQLAlchemy>>}};
+\node[clase, right=of serv] (tele) {\textbf{TeleconsultaService}\nodepart{second}\texttt{(CU14, existente)}\nodepart{third}\texttt{+ crear\_sesion(...)}};
+\draw[-{Stealth}] (router) -- node[above, font=\tiny]{usa} (serv);
+\draw[-{Stealth}, dashed] (router) -- node[left, font=\tiny]{valida} (schema);
+\draw[-{Stealth}] (serv) -- node[right, font=\tiny]{persiste} (model);
+\draw[-{Stealth}, dashed] (tele) -- node[above, font=\tiny]{exigir\_vigente()} (serv);
+\end{tikzpicture}}
+\caption{C4 nivel 4: código del componente de consentimientos}
+\end{figure}

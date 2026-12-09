@@ -1,25 +1,95 @@
 \chapter{PROCESO DE DESARROLLO DE SOFTWARE: SPRINT 5}
+
 \section{Sprint Planning}
-\subsection{Objetivos del sprint} \textit{(Sección en desarrollo.)}
-\subsection{Historias de usuario (tarjetas 3C, Planning Póker, prototipos)} \textit{(Sección en desarrollo.)}
-\subsection{Contexto del sistema} \textit{(Sección en desarrollo.)}
-\subsection{Sprint backlog} \textit{(Sección en desarrollo.)}
-\subsection{Equipo SCRUM} \textit{(Sección en desarrollo.)}
+
+\subsection{Objetivos del sprint}
+
+Desarrollar y probar, en la plataforma web y móvil de telemedicina, doce casos de uso orientados a una \textbf{teleconsulta segura, accesible e inteligente}: preparar la teleconsulta con respaldo legal y de identidad, ampliar la exploración clínica remota con la cámara, apoyar la decisión médica con inteligencia artificial y hacer proactiva la gestión de la entidad de salud. El sprint incluye la implementación de los siguientes casos de uso:
+
+{\small
+\input{capitulos/gen/objetivos}
+}
+
+\subsection{Historias de usuario (tarjetas 3C, Planning Póker, prototipos)}
+
+Cada historia se documenta con el formato de las \textbf{3C}: la \textit{tarjeta} (quién, qué y para qué), la \textit{conversación} (detalles acordados) y la \textit{confirmación} (criterios de aceptación). La numeración continúa desde la última historia del proyecto grupal (HU4-132).
+
+\subsubsection{Estimación con Planning Póker}
+
+Las historias se estimaron en puntos con la escala de Fibonacci (1, 2, 3, 5, 8). Como el sprint es individual, la estimación se realizó comparando cada historia con historias de referencia ya implementadas por el grupo: CU14 (teleconsulta) como 5 puntos y CU20 (notificaciones) como 3 puntos.
+
+{\small
+\input{capitulos/gen/poker}
+}
+
+\subsubsection{Tarjetas de historias de usuario}
+
+\input{capitulos/gen/historias}
+
+\subsection{Contexto del sistema}
+
+El Sprint 5 se integra con el sistema existente sin cambiar su arquitectura: los nuevos casos de uso se agregan como módulos del backend FastAPI, pantallas de Angular y funcionalidades de Flutter, y reutilizan la teleconsulta WebRTC (CU14), la historia clínica (CU28), los tratamientos (CU17), las notificaciones (CU20) y la lista de espera (CU07). Los modelos de inteligencia artificial se ejecutan en el servidor (ONNX, scikit-learn) o en el teléfono (ML Kit), según la sensibilidad de los datos y la latencia requerida. El diagrama de contexto del Modelo C4 (sección \ref{sec:c4}) muestra estas relaciones.
+
+\subsection{Sprint backlog}
+
+El Sprint Backlog está compuesto por los ítems I-133 al I-177 del Product Backlog (sección 3.6), organizados por caso de uso y capa.
+
+\subsection{Equipo SCRUM}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5.2cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Integrante} & \textbf{Rol} & \textbf{Casos de uso} \\ \hline
+Sandoval Sánchez Gustavo Antonio & Product Owner, Scrum Master y Developer & CU37 al CU48 \\ \hline
+\end{tabular}
+\caption{Equipo SCRUM del Sprint 5}
+\end{table}
+
 \section{Proceso/patrón de desarrollo por historia de usuario}
+
 \subsection{Diseño}
-\subsubsection{Diseño de la arquitectura (Modelo C4)} \textit{(Sección en desarrollo.)}
-\subsubsection{Diseño de la arquitectura (UML 2.5)} \textit{(Sección en desarrollo.)}
-\subsubsection{Diseño de datos} \textit{(Sección en desarrollo.)}
-\subsubsection{Diagrama de navegación} \textit{(Sección en desarrollo.)}
-\subsubsection{Diagramas de secuencia} \textit{(Sección en desarrollo.)}
-\subsubsection{Diagramas de tiempo} \textit{(Sección en desarrollo.)}
-\subsubsection{Diagramas de estado} \textit{(Sección en desarrollo.)}
-\subsubsection{Diseño de la lógica de negocio} \textit{(Sección en desarrollo.)}
+
+\subsubsection{Diseño de la arquitectura (Modelo C4)}\label{sec:c4}
+\input{capitulos/c4}
+
+\subsubsection{Diseño de la arquitectura (UML 2.5)}
+\IfFileExists{capitulos/uml-arquitectura.tex}{\input{capitulos/uml-arquitectura}}{\textit{(En desarrollo.)}}
+
+\subsubsection{Diseño de datos}
+\IfFileExists{capitulos/datos.tex}{\input{capitulos/datos}}{\textit{(En desarrollo.)}}
+
+\subsubsection{Diagramas de casos de uso}
+\IfFileExists{capitulos/gen/uml_casos.tex}{\input{capitulos/gen/uml_casos}}{\textit{(En desarrollo.)}}
+
+\subsubsection{Diagrama de navegación}
+\IfFileExists{capitulos/gen/uml_navegacion.tex}{\input{capitulos/gen/uml_navegacion}}{\textit{(En desarrollo.)}}
+
+\subsubsection{Diagramas de secuencia}
+\IfFileExists{capitulos/gen/uml_secuencia.tex}{\input{capitulos/gen/uml_secuencia}}{\textit{(En desarrollo.)}}
+
+\subsubsection{Diagramas de tiempo}
+\IfFileExists{capitulos/gen/uml_tiempo.tex}{\input{capitulos/gen/uml_tiempo}}{\textit{(En desarrollo.)}}
+
+\subsubsection{Diagramas de estado}
+\IfFileExists{capitulos/gen/uml_estado.tex}{\input{capitulos/gen/uml_estado}}{\textit{(En desarrollo.)}}
+
+\subsubsection{Diseño de la lógica de negocio}
+\IfFileExists{capitulos/gen/uml_clases.tex}{\input{capitulos/gen/uml_clases}}{\textit{(En desarrollo.)}}
+
 \subsection{Implementación}
 \subsubsection{Componentes y artefactos generados} \textit{(Sección en desarrollo.)}
+
 \subsection{Pruebas}
-\subsubsection{Plan de pruebas (criterios de aceptación)} \textit{(Sección en desarrollo.)}
+\subsubsection{Plan de pruebas (criterios de aceptación)}
+Cada criterio de aceptación de las historias de usuario se convierte en un caso de prueba. El resultado se actualiza al ejecutar las pruebas del sprint.
+
+{\small
+\input{capitulos/gen/plan_pruebas}
+}
+
 \subsubsection{Reporte de prueba} \textit{(Sección en desarrollo.)}
+
 \section{Daily Scrum (del 3 al 9 de diciembre de 2026)} \textit{(Sección en desarrollo.)}
 \section{Sprint Review} \textit{(Sección en desarrollo.)}
 \section{Sprint Retrospective} \textit{(Sección en desarrollo.)}

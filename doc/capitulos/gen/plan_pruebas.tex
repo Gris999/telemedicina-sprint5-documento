@@ -1,0 +1,68 @@
+\begin{longtable}{|p{1.4cm}|p{1.9cm}|p{9.2cm}|p{1.8cm}|}
+\caption{Plan de pruebas del Sprint 5}\\ \hline
+\textbf{ID} & \textbf{HU} & \textbf{Criterio de aceptación} & \textbf{Resultado} \\ \hline
+\endfirsthead
+\hline \textbf{ID} & \textbf{HU} & \textbf{Criterio de aceptación} & \textbf{Resultado} \\ \hline
+\endhead
+PR-01 & HU5-133 & El paciente visualiza el texto completo antes de firmar. & Pendiente \\ \hline
+PR-02 & HU5-133 & La firma requiere trazo manuscrito y confirmación biométrica del dispositivo. & Pendiente \\ \hline
+PR-03 & HU5-133 & Se guarda la versión, la fecha, el dispositivo y un sello SHA-256. & Pendiente \\ \hline
+PR-04 & HU5-133 & El paciente puede revocar su consentimiento; la revocación queda auditada (CU21). & Pendiente \\ \hline
+PR-05 & HU5-134 & Sin consentimiento vigente, la API responde 403 y la interfaz explica el motivo. & Pendiente \\ \hline
+PR-06 & HU5-134 & El médico ve la versión y fecha del consentimiento en la ficha del paciente. & Pendiente \\ \hline
+PR-07 & HU5-134 & Solo se ven consentimientos de la propia entidad de salud. & Pendiente \\ \hline
+PR-08 & HU5-135 & Se solicita permiso de cámara y micrófono y se informa si se deniega. & Pendiente \\ \hline
+PR-09 & HU5-135 & Se muestra el resultado de cada prueba (correcto, advertencia o error). & Pendiente \\ \hline
+PR-10 & HU5-135 & Al finalizar, el paciente entra a la sala de espera de su cita. & Pendiente \\ \hline
+PR-11 & HU5-136 & El panel lista a los pacientes en espera con su hora de cita y el resultado de su prueba. & Pendiente \\ \hline
+PR-12 & HU5-136 & Al admitir, ambos ingresan a la videollamada de CU14. & Pendiente \\ \hline
+PR-13 & HU5-136 & Si el paciente sale, desaparece de la lista en menos de 5 segundos. & Pendiente \\ \hline
+PR-14 & HU5-137 & Se capturan el anverso del documento y una selfie con prueba de vida. & Pendiente \\ \hline
+PR-15 & HU5-137 & El resultado indica coincidencia y nivel de similitud. & Pendiente \\ \hline
+PR-16 & HU5-137 & Tras tres intentos fallidos, la verificación pasa a revisión manual. & Pendiente \\ \hline
+PR-17 & HU5-138 & El perfil del paciente muestra: no verificado, verificado o en revisión. & Pendiente \\ \hline
+PR-18 & HU5-138 & La aprobación o rechazo manual queda registrada en la bitácora (CU21). & Pendiente \\ \hline
+PR-19 & HU5-139 & El médico inicia la medición y ve una barra de progreso. & Pendiente \\ \hline
+PR-20 & HU5-139 & Se muestra la frecuencia cardiaca (lpm), la respiratoria y un indicador de calidad de señal. & Pendiente \\ \hline
+PR-21 & HU5-139 & Si la calidad es baja, se pide repetir la medición. & Pendiente \\ \hline
+PR-22 & HU5-140 & Se muestra un marco guía para ubicar el rostro. & Pendiente \\ \hline
+PR-23 & HU5-140 & La medición queda registrada en la consulta con fecha y hora. & Pendiente \\ \hline
+PR-24 & HU5-141 & El médico puede dibujar, cambiar de color y borrar. & Pendiente \\ \hline
+PR-25 & HU5-141 & Las anotaciones aparecen en la pantalla del paciente en menos de 300 ms. & Pendiente \\ \hline
+PR-26 & HU5-141 & El médico puede guardar la captura anotada en la ficha (CU09). & Pendiente \\ \hline
+PR-27 & HU5-142 & Las anotaciones del médico se ven sobre mi imagen. & Pendiente \\ \hline
+PR-28 & HU5-142 & Desaparecen cuando el médico las borra. & Pendiente \\ \hline
+PR-29 & HU5-143 & Se dibuja el esqueleto del paciente sobre el video. & Pendiente \\ \hline
+PR-30 & HU5-143 & Se muestra el ángulo máximo alcanzado en grados. & Pendiente \\ \hline
+PR-31 & HU5-143 & La medición se guarda en la HCE (CU28) y se grafica su evolución. & Pendiente \\ \hline
+PR-32 & HU5-144 & La aplicación guía la postura y el movimiento a realizar. & Pendiente \\ \hline
+PR-33 & HU5-144 & El resultado se envía al historial del paciente. & Pendiente \\ \hline
+PR-34 & HU5-145 & El envío crea una consulta asíncrona en estado pendiente. & Pendiente \\ \hline
+PR-35 & HU5-145 & El paciente recibe una notificación cuando el médico responde (CU20). & Pendiente \\ \hline
+PR-36 & HU5-146 & La bandeja muestra prioridad, confianza del modelo y tiempo restante. & Pendiente \\ \hline
+PR-37 & HU5-146 & El resultado de la IA se rotula como orientativo. & Pendiente \\ \hline
+PR-38 & HU5-146 & Al responder, la consulta pasa a estado respondida. & Pendiente \\ \hline
+PR-39 & HU5-147 & La aplicación guía la grabación y permite repetirla. & Pendiente \\ \hline
+PR-40 & HU5-147 & Si no se detecta tos, se pide grabar de nuevo. & Pendiente \\ \hline
+PR-41 & HU5-148 & Se muestra la clasificación, la confianza y el espectrograma. & Pendiente \\ \hline
+PR-42 & HU5-148 & El resultado se guarda en la consulta y se rotula como orientativo. & Pendiente \\ \hline
+PR-43 & HU5-149 & Si coincide, la dosis se marca como tomada. & Pendiente \\ \hline
+PR-44 & HU5-149 & Si no coincide, se muestra una alerta y no se registra la toma. & Pendiente \\ \hline
+PR-45 & HU5-149 & Si no se reconoce, se permite el registro manual. & Pendiente \\ \hline
+PR-46 & HU5-150 & El historial de tomas distingue verificada, manual y omitida. & Pendiente \\ \hline
+PR-47 & HU5-150 & Las alertas de medicamento incorrecto se notifican al médico. & Pendiente \\ \hline
+PR-48 & HU5-151 & Cada cita muestra un riesgo bajo, medio o alto con su probabilidad. & Pendiente \\ \hline
+PR-49 & HU5-151 & Una tarea programada recalcula los riesgos cada día. & Pendiente \\ \hline
+PR-50 & HU5-152 & Las citas de riesgo alto reciben un recordatorio adicional por push y SMS. & Pendiente \\ \hline
+PR-51 & HU5-152 & Sin confirmación dos horas antes, el turno se ofrece al primero de la lista de espera. & Pendiente \\ \hline
+PR-52 & HU5-152 & Toda reasignación queda auditada. & Pendiente \\ \hline
+PR-53 & HU5-153 & Se genera una alerta si los casos superan el promedio más dos desviaciones. & Pendiente \\ \hline
+PR-54 & HU5-153 & La alerta indica el diagnóstico, los casos y la tendencia. & Pendiente \\ \hline
+PR-55 & HU5-154 & El panel muestra un gráfico semanal por diagnóstico. & Pendiente \\ \hline
+PR-56 & HU5-154 & Solo incluye datos de la propia entidad de salud. & Pendiente \\ \hline
+PR-57 & HU5-155 & Se genera un Bundle FHIR R4 con Patient, Encounter, Condition, Observation y MedicationRequest. & Pendiente \\ \hline
+PR-58 & HU5-155 & El Bundle valida contra el esquema oficial. & Pendiente \\ \hline
+PR-59 & HU5-155 & La exportación queda registrada en la bitácora (CU21). & Pendiente \\ \hline
+PR-60 & HU5-156 & Un archivo inválido se rechaza con un mensaje que indica el error. & Pendiente \\ \hline
+PR-61 & HU5-156 & Los datos importados quedan marcados con su institución de origen. & Pendiente \\ \hline
+\end{longtable}
